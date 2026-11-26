@@ -23,7 +23,7 @@ class BatchPipeline:
                  max_workers: int = 4):
         os.environ['DARK_EYE_EXPERT_MODE'] = 'true' if expert_mode else 'false'
 
-        from dark-eye_core import DarkEye
+        from dark_eye_core import DarkEye
         from modules.performance.parallel_analyzer import ParallelAnalyzer
         from modules.reporting.sarif_export import SARIFExporter
         from modules.reporting.bugbounty_report import BugBountyReportGenerator
@@ -31,7 +31,7 @@ class BatchPipeline:
         from modules.yara.yara_engine import YARAEngine
         from modules.cache.incremental_cache import IncrementalCache
 
-        self.dark-eye       = DarkEye(verbose=False)
+        self.dark_eye = DarkEye(verbose=False)
         self.parallel    = ParallelAnalyzer(max_workers=max_workers)
         self.sarif       = SARIFExporter()
         self.bounty      = BugBountyReportGenerator()
@@ -235,7 +235,7 @@ class BatchPipeline:
         if target_p.is_file():
             try:
                 code   = target_p.read_text(errors='ignore')
-                result = self.dark-eye.analyze_source(
+                result = self.dark_eye.analyze_source(
                     code, filename=str(target_p), save_to_db=True)
                 return result
             except Exception as e:
