@@ -1,7 +1,7 @@
 """
-r3con - CI Runner
+dark-eye - CI Runner
 Point d'entrée pour les pipelines CI/CD.
-Usage: python -m r3con_ci --target . --format sarif --output results.sarif
+Usage: python -m darkeye_ci --target . --format sarif --output results.sarif
 """
 
 import sys
@@ -15,14 +15,14 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 def main():
     parser = argparse.ArgumentParser(
-        description='r3con CI/CD Security Scanner',
+        description='dark-eye CI/CD Security Scanner',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  python -m r3con_ci --target ./src --format sarif --output results.sarif
-  python -m r3con_ci --target ./app.apk --format json
-  python -m r3con_ci --target . --fail-on CRITICAL
-  python -m r3con_ci --target . --format all --output ./reports/
+  python -m darkeye_ci --target ./src --format sarif --output results.sarif
+  python -m darkeye_ci --target ./app.apk --format json
+  python -m darkeye_ci --target . --fail-on CRITICAL
+  python -m darkeye_ci --target . --format all --output ./reports/
         """
     )
 
@@ -49,10 +49,10 @@ Examples:
     args = parser.parse_args()
 
     # Setup
-    os.environ['R3CON_EXPERT_MODE'] = 'true'
+    os.environ['DARK_EYE_EXPERT_MODE'] = 'true'
 
     if not args.quiet:
-        print("\n\033[36m r3con CI Scanner v4.3.0\033[0m")
+        print("\n\033[36m dark-eye CI Scanner v4.3.0\033[0m")
         print(f" Target: {args.target}")
         print(f" Format: {args.format}")
         print(f" Scan:   {args.scan}\n")
@@ -145,7 +145,7 @@ def _json_output(findings, summary, args):
         out_path = Path(args.output)
         if out_path.is_dir() or str(args.output).endswith('/'):
             out_path.mkdir(parents=True, exist_ok=True)
-            out_file = out_path / 'r3con_results.json'
+            out_file = out_path / 'dark-eye_results.json'
         else:
             out_file = out_path
         out_file.write_text(json.dumps(data, indent=2))

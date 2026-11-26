@@ -1,5 +1,5 @@
 """
-r3con - Crypto Checker v2
+dark-eye - Crypto Checker v2
 """
 import re
 from typing import List, Dict

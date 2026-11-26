@@ -1,5 +1,5 @@
 """
-r3con v6.2 - TLS Analyzer PRO
+dark-eye v6.2 - TLS Analyzer PRO
 JA3 fingerprint, cert analysis, weak ciphers, suspicious TLS
 """
 from __future__ import annotations

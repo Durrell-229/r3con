@@ -1,5 +1,5 @@
 """
-r3con v7.0 - Distributed Performance PRO
+dark-eye v7.0 - Distributed Performance PRO
 Task queue, Elasticsearch, PostgreSQL backends for large-scale analysis
 """
 from __future__ import annotations
@@ -75,7 +75,7 @@ class TaskQueue:
 class ElasticsearchBackend:
     """Elasticsearch backend for findings storage."""
 
-    def __init__(self, es_url: str = "http://localhost:9200", index: str = "r3con-findings"):
+    def __init__(self, es_url: str = "http://localhost:9200", index: str = "dark-eye-findings"):
         self.es_url = es_url
         self.index = index
         self.available = False
@@ -131,7 +131,7 @@ class ElasticsearchBackend:
 class PostgresBackend:
     """PostgreSQL backend for findings."""
 
-    def __init__(self, dsn: str = "postgresql://r3con:r3con@localhost/r3con"):
+    def __init__(self, dsn: str = "postgresql://dark-eye:dark-eye@localhost/dark-eye"):
         self.dsn = dsn
         self.available = False
         try:

@@ -1,5 +1,5 @@
 """
-r3con v6.0 Titan-Omega - Fuzzing CLI
+dark-eye v6.0 Titan-Omega - Fuzzing CLI
 Lab de fuzzing complet avec workspaces fédérés
 
 Commands:
@@ -105,9 +105,9 @@ def fuzz_create(name, target, engine, workspace_name, corpus_dir, output_dir, ta
         ))
         ok(f"Corpus initial: {len(list(Path(campaign.corpus_dir).glob('*')))} fichiers")
         info("Prochaines étapes:")
-        info(f"  r3con fuzzing stats {name}" + (f" --workspace {workspace_name}" if workspace_name else ""))
-        info(f"  r3con fuzzing corpus {name} --generate 100 --strategy radamsa")
-        info(f"  r3con fuzzing triage {name} (après fuzzing)")
+        info(f"  dark-eye fuzzing stats {name}" + (f" --workspace {workspace_name}" if workspace_name else ""))
+        info(f"  dark-eye fuzzing corpus {name} --generate 100 --strategy radamsa")
+        info(f"  dark-eye fuzzing triage {name} (après fuzzing)")
         if engine == "afl":
             info(f"  Pour lancer AFL++: afl-fuzz -i {campaign.corpus_dir} -o {campaign.output_dir} -- {target} @@")
     except Exception as e:
@@ -126,7 +126,7 @@ def fuzz_list(workspace_name, json_output):
         return
 
     if not campaigns:
-        info("Aucune campagne. Crée avec: r3con fuzzing create my-camp ./binary --engine afl --workspace my-ws")
+        info("Aucune campagne. Crée avec: dark-eye fuzzing create my-camp ./binary --engine afl --workspace my-ws")
         return
 
     t = Table(box=box.SIMPLE_HEAVY, title=f"Campagnes Fuzzing ({len(campaigns)})")
@@ -340,7 +340,7 @@ def fuzz_delete(name, workspace_name, force):
 @click.option("--workspace", "workspace_name", default=None)
 @click.option("--json-output", is_flag=True)
 def fuzz_export_findings(name, workspace_name, json_output):
-    """Exporte les crashs triés d'une campagne en findings r3con (contrat v2.1)."""
+    """Exporte les crashs triés d'une campagne en findings dark-eye (contrat v2.1)."""
     mgr = FuzzingManager()
     try:
         result = mgr.export_findings(name, workspace=workspace_name)

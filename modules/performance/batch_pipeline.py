@@ -1,5 +1,5 @@
 """
-r3con - Batch Pipeline
+dark-eye - Batch Pipeline
 Pipeline automatique pour analyser plusieurs cibles en séquence.
 Orchestre toutes les couches : analyse → enrichissement → rapport.
 """
@@ -21,9 +21,9 @@ class BatchPipeline:
     def __init__(self, expert_mode: bool = True,
                  use_cache: bool = True,
                  max_workers: int = 4):
-        os.environ['R3CON_EXPERT_MODE'] = 'true' if expert_mode else 'false'
+        os.environ['DARK_EYE_EXPERT_MODE'] = 'true' if expert_mode else 'false'
 
-        from r3con_core import R3con
+        from dark-eye_core import DarkEye
         from modules.performance.parallel_analyzer import ParallelAnalyzer
         from modules.reporting.sarif_export import SARIFExporter
         from modules.reporting.bugbounty_report import BugBountyReportGenerator
@@ -31,7 +31,7 @@ class BatchPipeline:
         from modules.yara.yara_engine import YARAEngine
         from modules.cache.incremental_cache import IncrementalCache
 
-        self.r3con       = R3con(verbose=False)
+        self.dark-eye       = DarkEye(verbose=False)
         self.parallel    = ParallelAnalyzer(max_workers=max_workers)
         self.sarif       = SARIFExporter()
         self.bounty      = BugBountyReportGenerator()
@@ -40,7 +40,7 @@ class BatchPipeline:
         self.cache       = IncrementalCache()
         self.use_cache   = use_cache
 
-        self.output_dir = Path.home() / '.r3con' / 'batch'
+        self.output_dir = Path.home() / '.dark-eye' / 'batch'
         self.output_dir.mkdir(parents=True, exist_ok=True)
 
     def _validate_target(self, target: str) -> bool:
@@ -87,7 +87,7 @@ class BatchPipeline:
         ts = datetime.now().strftime('%Y%m%d_%H%M%S')
 
         print(f"\n\033[36m{'='*56}\033[0m")
-        print(f"  r3con Batch Pipeline — {target_p.name}")
+        print(f"  dark-eye Batch Pipeline — {target_p.name}")
         print(f"\033[36m{'='*56}\033[0m\n")
 
         pipeline_result = {
@@ -130,7 +130,7 @@ class BatchPipeline:
         # ── Stage 4 : SARIF Export ─────────────────────────────
         if generate_sarif:
             print("  \033[36m[4/5]\033[0m SARIF export...")
-            sarif_path = str(self.output_dir / f"r3con_{ts}.sarif")
+            sarif_path = str(self.output_dir / f"dark-eye_{ts}.sarif")
             self.sarif.export(all_findings, target=target, output_path=sarif_path)
             pipeline_result['outputs']['sarif'] = sarif_path
             print(f"        → {sarif_path}")
@@ -216,7 +216,7 @@ class BatchPipeline:
         results = []
         total   = len(targets)
 
-        print(f"\n\033[36m r3con Batch Mode — {total} targets\033[0m\n")
+        print(f"\n\033[36m dark-eye Batch Mode — {total} targets\033[0m\n")
 
         for i, target in enumerate(targets, 1):
             print(f"\033[36m[{i}/{total}]\033[0m {target}")
@@ -235,7 +235,7 @@ class BatchPipeline:
         if target_p.is_file():
             try:
                 code   = target_p.read_text(errors='ignore')
-                result = self.r3con.analyze_source(
+                result = self.dark-eye.analyze_source(
                     code, filename=str(target_p), save_to_db=True)
                 return result
             except Exception as e:

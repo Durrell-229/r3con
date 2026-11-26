@@ -1,5 +1,5 @@
 """
-r3con - Advanced Hypothesis Engine
+dark-eye - Advanced Hypothesis Engine
 Rule-based vulnerability hypothesis generation (no AI required).
 Formulates complex exploitation chains and attack paths.
 """

@@ -7,7 +7,7 @@ from core.plugin_system import PluginRegistry, PluginSpec, CommandPlugin, defaul
 class PluginSystemTests(unittest.TestCase):
     def test_missing_tool_is_skipped_without_install(self):
         registry = PluginRegistry()
-        registry.register(CommandPlugin(PluginSpec("missing", "test", "r3con-tool-that-does-not-exist", ["test"]), lambda t: ["r3con-tool-that-does-not-exist", t]))
+        registry.register(CommandPlugin(PluginSpec("missing", "test", "dark-eye-tool-that-does-not-exist", ["test"]), lambda t: ["dark-eye-tool-that-does-not-exist", t]))
         with tempfile.NamedTemporaryFile() as target:
             result = registry.run(["missing"], target.name)
         self.assertEqual(result["plugins"][0]["status"], "skipped")

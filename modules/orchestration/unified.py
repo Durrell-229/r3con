@@ -1,7 +1,7 @@
 """
-r3con v5.1.0 PRO - Unified Orchestrator
+dark-eye v5.1.0 PRO - Unified Orchestrator
 Fusion de classic + enhanced + pipeline en un seul orchestrateur efficace et utile
-Remplace orchestrator.py, enhanced_orchestrator.py, et r3con_core.py
+Remplace orchestrator.py, enhanced_orchestrator.py, et dark-eye_core.py
 """
 from __future__ import annotations
 
@@ -96,7 +96,7 @@ class UnifiedOrchestrator:
         self.max_bytes = self.config.get_int("analysis.max_file_size_mb", 500) * 1024 * 1024
         self.max_workers = max(1, min(self.config.get_int("analysis.max_workers", 4), 16))
         self.cache_enabled = self.config.get_bool("analysis.cache_enabled", True)
-        self.cache_dir = Path(self.config.get("analysis.cache_dir", str(Path.home() / ".cache" / "r3con")))
+        self.cache_dir = Path(self.config.get("analysis.cache_dir", str(Path.home() / ".cache" / "dark-eye")))
         self.chaining = self.config.get_bool("external_tools.chaining.enabled", True)
 
         self.tool_manager = ToolManager(config=self.config.to_dict())
@@ -132,7 +132,7 @@ class UnifiedOrchestrator:
 
         # Artifacts
         artifact_dir = self.resume_dir or Path(os.environ.get(
-            "R3CON_ARTIFACT_DIR", str(self.cache_dir / "runs"))) / run_id
+            "DARK_EYE_ARTIFACT_DIR", str(self.cache_dir / "runs"))) / run_id
         try:
             artifact_dir.mkdir(parents=True, exist_ok=True)
         except OSError:
@@ -446,8 +446,8 @@ class UnifiedOrchestrator:
             spec = EXTERNAL_TASKS.get(task)
             entry: Dict[str, Any] = {
                 "task": task,
-                "reason": spec["reason"] if spec else "analyse interne r3con",
-                "tool": spec["tool"] if spec else "r3con",
+                "reason": spec["reason"] if spec else "analyse interne dark-eye",
+                "tool": spec["tool"] if spec else "dark-eye",
                 "tool_available": True,
                 "fallback": None,
                 "profile": profile,
@@ -478,7 +478,7 @@ class UnifiedOrchestrator:
             packages = getattr(spec, "packages", None) if spec is not None else None
             if packages:
                 mgr, pkg = sorted(packages.items())[0]
-                return f"installez via {mgr}: {pkg} (optionnel ; r3con reste fonctionnel sans)"
+                return f"installez via {mgr}: {pkg} (optionnel ; dark-eye reste fonctionnel sans)"
         except Exception:  # noqa: BLE001
             pass
         return f"outil optionnel '{tool_key}' absent ; installez-le pour enrichir l'analyse"

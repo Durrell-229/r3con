@@ -1,5 +1,5 @@
 """
-r3con v7.0 - Web Analyzer PRO
+dark-eye v7.0 - Web Analyzer PRO
 DAST: SQLi, XSS, SSTI, LFI, RCE detection via heuristics + payloads
 """
 from __future__ import annotations

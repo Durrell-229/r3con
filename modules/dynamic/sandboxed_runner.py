@@ -33,8 +33,14 @@ from core.result_schema import Status, make_result, normalize_findings
 
 MAX_CAPTURE_BYTES = 1024 * 1024
 MAX_TRACKED_FILES = 200
-CRASH_SIGNALS = {signal.SIGSEGV, signal.SIGABRT, signal.SIGBUS, signal.SIGILL,
-                 signal.SIGFPE, getattr(signal, "SIGSYS", signal.SIGXCPU)}
+CRASH_SIGNALS = {
+    getattr(signal, name)
+    for name in ("SIGSEGV", "SIGABRT", "SIGBUS", "SIGILL", "SIGFPE", "SIGSYS", "SIGXCPU")
+    if hasattr(signal, name)
+}
+# Windows does not define POSIX signals; an empty set keeps the crash predicate false.
+if not CRASH_SIGNALS:  # pragma: no cover - platform dependent
+    CRASH_SIGNALS = {-1}
 
 
 @dataclass
@@ -175,7 +181,7 @@ class SandboxedRunner:
                                     "ou installez un noyau autorisant unshare -n")
 
         resource = _try_import_resource()
-        workdir = Path(tempfile.mkdtemp(prefix="r3con-sbx-", dir=str(self.workdir_parent)
+        workdir = Path(tempfile.mkdtemp(prefix="dark-eye-sbx-", dir=str(self.workdir_parent)
                                         if self.workdir_parent else None))
         os.chmod(workdir, 0o700)
         findings: list[dict] = []
@@ -213,7 +219,7 @@ class SandboxedRunner:
         prefix = [shutil.which("unshare"), "-n", "--"] if (not limits.allow_network and net_ok) else []
         strace_log: Path | None = None
         if limits.strace and shutil.which("strace"):
-            strace_log = workdir / "r3con-strace.log"
+            strace_log = workdir / "dark-eye-strace.log"
             prefix = prefix + [shutil.which("strace"), "-f", "-qq", "-tt", "-o", str(strace_log)]
         elif limits.strace:
             warnings.append("strace demandé mais absent : capture syscalls ignorée (fallback)")
@@ -249,7 +255,7 @@ class SandboxedRunner:
 
         after = self._snapshot(workdir)
         created = {k: v for k, v in after.items() if k not in before or before[k] != v}
-        created.pop("r3con-strace.log", None)
+        created.pop("dark-eye-strace.log", None)
         crash_signal = None
         if returncode is not None and returncode < 0:
             try:
@@ -276,7 +282,7 @@ class SandboxedRunner:
                 "finding_type": "runtime-crash",
                 "severity": "HIGH" if crash_signal in {s.name for s in CRASH_SIGNALS} else "MEDIUM",
                 "confidence": 0.9, "status": "observation", "exploitability": "unknown",
-                "tool": "r3con-sandbox", "tool_version": "1.0",
+                "tool": "dark-eye-sandbox", "tool_version": "1.0",
                 "target": str(self.target),
                 "description": f"Crash du processus local sous exécution isolée : signal {crash_signal}",
                 "recommendation": "Reproduire sous gdb/ASAN avant toute conclusion ; ne jamais conclure à "
@@ -288,7 +294,7 @@ class SandboxedRunner:
         if timed_out:
             findings.append({
                 "finding_type": "runtime-timeout", "severity": "INFO", "confidence": 0.95,
-                "status": "observation", "tool": "r3con-sandbox", "tool_version": "1.0",
+                "status": "observation", "tool": "dark-eye-sandbox", "tool_version": "1.0",
                 "target": str(self.target),
                 "description": f"Exécution interrompue après {limits.wall_timeout_s}s (arbre de processus tué)",
                 "evidence": {"wall_timeout_s": limits.wall_timeout_s},
@@ -309,6 +315,6 @@ class SandboxedRunner:
             stderr_tail=stderr.decode("utf-8", "replace")[-2000:],
             files_created=created, syscall_summary=syscall_summary,
             network_hints=network_hints, warnings=warnings,
-            findings=normalize_findings(findings, target=str(self.target), tool="r3con-sandbox",
+            findings=normalize_findings(findings, target=str(self.target), tool="dark-eye-sandbox",
                                         tool_version="1.0"),
         )

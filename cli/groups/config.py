@@ -23,7 +23,7 @@ def config_show(profile, json_output):
     if json_output:
         click.echo(json.dumps(cfg.to_dict(), indent=2, ensure_ascii=False))
         return
-    console.print(Panel(f"[bold cyan]r3con v{cfg.get('version')} - Profile: {cfg.profile_name}[/]\nConfig: {cfg.config_path or 'defaults only'}", title="Configuration", border_style="cyan"))
+    console.print(Panel(f"[bold cyan]dark-eye v{cfg.get('version')} - Profile: {cfg.profile_name}[/]\nConfig: {cfg.config_path or 'defaults only'}", title="Configuration", border_style="cyan"))
     t = Table(box=box.SIMPLE_HEAVY, title="Analyse")
     t.add_column("Paramètre", style="cyan")
     t.add_column("Valeur", style="white")
@@ -56,10 +56,10 @@ def config_profiles():
         style = "bold green" if name == cfg.profile_name else "white"
         t.add_row(f"[{style}]{name}[/{style}]", desc, workers, timeout)
     console.print(t)
-    console.print("\n[dim]Usage: r3con analyze --profile full ./binary[/]")
+    console.print("\n[dim]Usage: dark-eye analyze --profile full ./binary[/]")
 
 @config.command("init")
-@click.option("--output", default="~/.r3con/config.yaml", help="Fichier de sortie")
+@click.option("--output", default="~/.dark-eye/config.yaml", help="Fichier de sortie")
 @click.option("--profile", default="deep", type=click.Choice(["quick", "deep", "full", "binary", "firmware", "apk", "network", "bugbounty"]), help="Profil de base")
 def config_init(output, profile):
     import shutil
@@ -76,11 +76,11 @@ def config_init(output, profile):
 
 @config.command("env")
 def config_env():
-    t = Table(box=box.SIMPLE_HEAVY, title="Variables d'environnement R3CON_*")
+    t = Table(box=box.SIMPLE_HEAVY, title="Variables d'environnement DARK_EYE_*")
     t.add_column("Variable", style="cyan", width=32)
     t.add_column("Description", style="white")
     t.add_column("Exemple", style="dim")
-    env_vars = [("R3CON_CONFIG", "Chemin config YAML", "~/.r3con/config.yaml"),("R3CON_PROFILE", "Profil actif", "full, deep, quick..."),("R3CON_TIMEOUT", "Timeout global", "300"),("R3CON_TOOL_GHIDRA", "Chemin Ghidra", "/opt/ghidra/..."),("R3CON_TOOL_JADX", "Chemin JADX", "/opt/jadx/bin/jadx"),("R3CON_EXPERT_MODE", "Mode expert", "true/false"),("R3CON_ANALYSIS_MAX_FILE_SIZE_MB", "Taille max", "1024")]
+    env_vars = [("DARK_EYE_CONFIG", "Chemin config YAML", "~/.dark-eye/config.yaml"),("DARK_EYE_PROFILE", "Profil actif", "full, deep, quick..."),("DARK_EYE_TIMEOUT", "Timeout global", "300"),("DARK_EYE_TOOL_GHIDRA", "Chemin Ghidra", "/opt/ghidra/..."),("DARK_EYE_TOOL_JADX", "Chemin JADX", "/opt/jadx/bin/jadx"),("DARK_EYE_EXPERT_MODE", "Mode expert", "true/false"),("DARK_EYE_ANALYSIS_MAX_FILE_SIZE_MB", "Taille max", "1024")]
     for var, desc, ex in env_vars:
         t.add_row(var, desc, ex)
     console.print(t)

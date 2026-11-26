@@ -1,5 +1,5 @@
 """
-r3con v6.1 - IoC Correlator PRO renforcé
+dark-eye v6.1 - IoC Correlator PRO renforcé
 Corrélation firmware strings ↔ PCAP IoCs ↔ YARA hits ↔ findings
 """
 from __future__ import annotations

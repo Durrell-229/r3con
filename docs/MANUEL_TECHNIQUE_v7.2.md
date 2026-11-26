@@ -1,4 +1,4 @@
-# r3con v7.2 — Manuel Technique Complet
+# dark-eye v7.2 — Manuel Technique Complet
 
 > **Titan-Omega-Full-Rival-Plus-RealTime-ML** — Outil de recherche en sécurité unifié offline-first
 > Binary · Malware · Network · Web · Cloud · Container · Secrets · Decompiler · AI/ML · Reporting
@@ -48,11 +48,11 @@
 
 ## 1. Vue d'ensemble v7.2
 
-### Qu'est-ce que r3con v7.2 ?
+### Qu'est-ce que dark-eye v7.2 ?
 
-r3con est un **outil unifié offline-first** qui remplace 15+ outils spécialisés en un seul binaire CLI:
+dark-eye est un **outil unifié offline-first** qui remplace 15+ outils spécialisés en un seul binaire CLI:
 
-| Outil Remplacé | Domaine r3con | Note v7.2 |
+| Outil Remplacé | Domaine dark-eye | Note v7.2 |
 |----------------|---------------|-----------|
 | Ghidra, IDA, Binary Ninja | Decompiler + Disasm | 7/10 offline pseudo, 10/10 avec Ghidra |
 | Cuckoo Sandbox, capa, VirusTotal | Malware 8 moteurs | 9/10 offline, sandbox émulé 5 cats |
@@ -127,7 +127,7 @@ r3con est un **outil unifié offline-first** qui remplace 15+ outils spécialis�
 ### Structure Dossiers
 
 ```
-r3con/
+dark-eye/
 ├── cli/
 │   ├── main.py (192L - 27 groupes)
 │   └── groups/
@@ -171,15 +171,15 @@ r3con/
 ### 3.1 Minimal — 95% offline, 90% fonctionnel
 
 ```bash
-git clone -b arena/01a083e6-r3con https://github.com/nsaagent120-droid/r3con.git
-cd r3con
+git clone -b arena/01a083e6-dark-eye https://github.com/Durrell-229/r3con.git
+cd dark-eye
 pip install -e .
 
 # Dépendances minimales
 pip install click rich capstone pefile lief
 
 # Test
-r3con --help  # 27 groupes
+dark-eye --help  # 27 groupes
 python -m pytest tests/ -v  # 24 passed
 ```
 
@@ -213,11 +213,11 @@ pip install angr z3-solver  # 2GB - symbolic exec 9/10
 # Docker services (ES, PG, Redis)
 docker-compose up -d elasticsearch postgres redis
 # ou
-docker-compose up r3con-dashboard  # dashboard + ES + PG + Redis + r3con
+docker-compose up dark-eye-dashboard  # dashboard + ES + PG + Redis + dark-eye
 
 # Test full
-r3con dashboard test
-r3con ml embeddings "test query" --method hybrid
+dark-eye dashboard test
+dark-eye ml embeddings "test query" --method hybrid
 ```
 
 **Fonctionnel full:**
@@ -234,23 +234,23 @@ r3con ml embeddings "test query" --method hybrid
 
 ```bash
 # Build
-docker build -t r3con:7.2.0 .
+docker build -t dark-eye:7.2.0 .
 
 # Run CLI
-docker run --rm -v $(pwd)/samples:/home/r3con/samples:ro r3con:7.2.0 --help
-docker run --rm -v $(pwd)/myapp:/home/r3con/target:ro r3con:7.2.0 ai agent /home/r3con/target --iterations 3
+docker run --rm -v $(pwd)/samples:/home/dark-eye/samples:ro dark-eye:7.2.0 --help
+docker run --rm -v $(pwd)/myapp:/home/dark-eye/target:ro dark-eye:7.2.0 ai agent /home/dark-eye/target --iterations 3
 
 # Compose full stack
-docker-compose up r3con-dashboard
+docker-compose up dark-eye-dashboard
 # → http://localhost:5000 dashboard real-time
 # → http://localhost:9200 elasticsearch
-# → postgres:5432 r3con/r3con
+# → postgres:5432 dark-eye/dark-eye
 
 # Services
-# r3con: CLI
-# r3con-dashboard: Flask + WebSocket :5000
+# dark-eye: CLI
+# dark-eye-dashboard: Flask + WebSocket :5000
 # elasticsearch: 8.11.0 single-node 512m :9200
-# postgres: 15-alpine r3con/r3con :5432
+# postgres: 15-alpine dark-eye/dark-eye :5432
 # redis: 7-alpine :6379
 ```
 
@@ -258,7 +258,7 @@ docker-compose up r3con-dashboard
 - Base `python:3.11-slim`
 - Apt: binutils/file/strings/objdump/readelf/nm/hexdump/upx-ucl/binwalk/exiftool/tshark/tcpdump/nmap + optional radare2/gdb/strace
 - Pip: capstone/pefile/yara-python/requests/markdown/lief/rich/click + optional angr/z3-solver
-- User r3con + ENV PYTHONPATH + ENTRYPOINT cli.main
+- User dark-eye + ENV PYTHONPATH + ENTRYPOINT cli.main
 
 ---
 
@@ -268,7 +268,7 @@ docker-compose up r3con-dashboard
 
 ```bash
 # Agent autonome OODA qui fait tout
-r3con ai agent ./my-app --iterations 3 --workspace my-audit
+dark-eye ai agent ./my-app --iterations 3 --workspace my-audit
 
 # Ce que fait l'agent:
 # 1. Observe: magic PE/ELF/PCAP/source/container/terraform + size + type
@@ -278,8 +278,8 @@ r3con ai agent ./my-app --iterations 3 --workspace my-audit
 # → Génère findings + risk score + OWASP + MITRE + recommendations P1/P2
 
 # Avec dashboard real-time
-r3con dashboard start --host 0.0.0.0 --port 5000 &
-r3con ai agent ./my-app --iterations 3
+dark-eye dashboard start --host 0.0.0.0 --port 5000 &
+dark-eye ai agent ./my-app --iterations 3
 # → http://localhost:5000 voir real-time logs + findings + chart
 ```
 
@@ -287,81 +287,81 @@ r3con ai agent ./my-app --iterations 3
 
 ```bash
 # 🦠 Malware - 8 moteurs
-r3con malware analyze /bin/ls
-r3con malware pe ./malware.exe --json-output
-r3con malware elf ./malware.elf
-r3con malware behavior ./suspicious.bin
-r3con malware classifier ./sample --json-output
-r3con malware ioc ./sample --json-output
-r3con malware unpack ./packed.exe
-r3con malware anti ./sample
+dark-eye malware analyze /bin/ls
+dark-eye malware pe ./malware.exe --json-output
+dark-eye malware elf ./malware.elf
+dark-eye malware behavior ./suspicious.bin
+dark-eye malware classifier ./sample --json-output
+dark-eye malware ioc ./sample --json-output
+dark-eye malware unpack ./packed.exe
+dark-eye malware anti ./sample
 
 # 🌐 Network - 6 analyseurs + pcap_parser
-r3con network analyze ./capture.pcap --engine all --json-output
-r3con network threat ./pcap_summary.json
-r3con network flow ./flows.json
-r3con network dns ./dns_logs.json
-r3con network tools --help
+dark-eye network analyze ./capture.pcap --engine all --json-output
+dark-eye network threat ./pcap_summary.json
+dark-eye network flow ./flows.json
+dark-eye network dns ./dns_logs.json
+dark-eye network tools --help
 
 # 🌐 Web - SAST 6 cats + Nuclei
-r3con web analyze ./app.py --json-output
-r3con web nuclei https://target.com --severity critical --templates cves
+dark-eye web analyze ./app.py --json-output
+dark-eye web nuclei https://target.com --severity critical --templates cves
 
 # ☁️ Cloud - 23 règles
-r3con cloud docker ./Dockerfile --json-output
-r3con cloud k8s ./pod.yaml
-r3con cloud terraform ./main.tf
-r3con cloud scan ./my-app --json-output  # auto-detect Dockerfile/K8s/TF
+dark-eye cloud docker ./Dockerfile --json-output
+dark-eye cloud k8s ./pod.yaml
+dark-eye cloud terraform ./main.tf
+dark-eye cloud scan ./my-app --json-output  # auto-detect Dockerfile/K8s/TF
 
 # 📦 Container
-r3con container scan ./Dockerfile --json-output
-r3con container scan ./image.tar --dockerfile --compose --env
+dark-eye container scan ./Dockerfile --json-output
+dark-eye container scan ./image.tar --dockerfile --compose --env
 
 # 🔑 Secrets - 20 patterns
-r3con secrets scan ./src/ --entropy 4.5 --json-output
-r3con secrets scan ./secrets.env
+dark-eye secrets scan ./src/ --entropy 4.5 --json-output
+dark-eye secrets scan ./secrets.env
 
 # 🔧 Decompiler
-r3con decompile ghidra /bin/ls --json-output
-r3con decompile all /bin/ls  # ghidra+retdec+pseudo + best selection
+dark-eye decompile ghidra /bin/ls --json-output
+dark-eye decompile all /bin/ls  # ghidra+retdec+pseudo + best selection
 
 # 🧠 AI/ML
-r3con ai query "show critical vulnerabilities" --context-file findings.json --format json
-r3con ai agent /bin/suspicious --iterations 3 --workspace test
-r3con ai summarize ./findings.json
+dark-eye ai query "show critical vulnerabilities" --context-file findings.json --format json
+dark-eye ai agent /bin/suspicious --iterations 3 --workspace test
+dark-eye ai summarize ./findings.json
 
 # 🧠 ML Embeddings v7.2
-r3con ml embeddings "buffer overflow" --top-k 5 --method hybrid --json-output
-r3con ml cluster --k 3 --docs findings.json
-r3con ml rag "how to fix SQL injection" --findings findings.json
+dark-eye ml embeddings "buffer overflow" --top-k 5 --method hybrid --json-output
+dark-eye ml cluster --k 3 --docs findings.json
+dark-eye ml rag "how to fix SQL injection" --findings findings.json
 
 # 📄 Reporting
-r3con report jira findings.json --project SEC --output jira.json
-r3con report defectdojo findings.json
-r3con report mitre findings.json --output layer.json  # import https://mitre-attack.github.io/attack-navigator/
-r3con report pdf findings.json --target myapp --format pdf  # pdf/html/md
+dark-eye report jira findings.json --project SEC --output jira.json
+dark-eye report defectdojo findings.json
+dark-eye report mitre findings.json --output layer.json  # import https://mitre-attack.github.io/attack-navigator/
+dark-eye report pdf findings.json --target myapp --format pdf  # pdf/html/md
 
 # 📊 Dashboard Real-time v7.2
-r3con dashboard start --host 0.0.0.0 --port 5000
-r3con dashboard test --json-output
+dark-eye dashboard start --host 0.0.0.0 --port 5000
+dark-eye dashboard test --json-output
 
 # 🔬 Disasm & Audit
-r3con disasm file ./binary --arch auto --max-instructions 1000
-r3con audit file ./vuln.c --lang c --focus all
-r3con audit dir ./src/ --recursive
+dark-eye disasm file ./binary --arch auto --max-instructions 1000
+dark-eye audit file ./vuln.c --lang c --focus all
+dark-eye audit dir ./src/ --recursive
 
 # 💥 Exploitation
-r3con exploit rop ./binary --json-output
-r3con exploit template bof --arch x86_64 --offset 72
+dark-eye exploit rop ./binary --json-output
+dark-eye exploit template bof --arch x86_64 --offset 72
 
 # 🛠️ Tools
-r3con tools status --json-output  # 35+ tools detection
-r3con tools plan
+dark-eye tools status --json-output  # 35+ tools detection
+dark-eye tools plan
 
 # 📁 Workspaces fédérés
-r3con workspace list
-r3con workspace create my-audit --target ./my-app --profile full
-r3con workspace federate my-audit other-workspace --share findings
+dark-eye workspace list
+dark-eye workspace create my-audit --target ./my-app --profile full
+dark-eye workspace federate my-audit other-workspace --share findings
 ```
 
 ---
@@ -403,9 +403,9 @@ r3con workspace federate my-audit other-workspace --share findings
 ### 5.2 Options Globales
 
 ```bash
-r3con --help
-r3con --version  # 7.2.0
-r3con --no-banner --theme matrix/cyber/amber/mono --no-color
+dark-eye --help
+dark-eye --version  # 7.2.0
+dark-eye --no-banner --theme matrix/cyber/amber/mono --no-color
 ```
 
 - `--no-banner`: Pas de banner
@@ -416,25 +416,25 @@ r3con --no-banner --theme matrix/cyber/amber/mono --no-color
 
 ```bash
 # Audit avec profil full + chain + workspaces
-r3con analyze-pro --profile full ./binary --chain --workspace my-audit --json-output
+dark-eye analyze-pro --profile full ./binary --chain --workspace my-audit --json-output
 
 # Corrélation cross-workspaces
-r3con correlate --workspaces ws1,ws2 --output correlated.json
+dark-eye correlate --workspaces ws1,ws2 --output correlated.json
 
 # Benchmark
-r3con benchmark ./binary --iterations 5
+dark-eye benchmark ./binary --iterations 5
 
 # Diff binaires
-r3con diff ./binary_v1 ./binary_v2 --json-output
+dark-eye diff ./binary_v1 ./binary_v2 --json-output
 
 # Fuzzing
-r3con fuzzing afl ./binary --input ./corpus --output ./findings
+dark-eye fuzzing afl ./binary --input ./corpus --output ./findings
 
 # Agent autonome
-r3con agent run ./target --max-iterations 5 --profile full
+dark-eye agent run ./target --max-iterations 5 --profile full
 
 # Interactive AI shell
-r3con interactive
+dark-eye interactive
 > Explique cette fonction ASM
 > Analyse ce code pour heap vulns
 ```
@@ -498,14 +498,14 @@ r = MalwareExtractor().analyze_file("/bin/ls")
 #### CLI
 
 ```bash
-r3con malware analyze /bin/ls --json-output
-r3con malware pe ./malware.exe
-r3con malware elf ./malware.elf
-r3con malware behavior ./suspicious.bin
-r3con malware classifier ./sample
-r3con malware ioc ./sample
-r3con malware unpack ./packed.exe
-r3con malware anti ./sample
+dark-eye malware analyze /bin/ls --json-output
+dark-eye malware pe ./malware.exe
+dark-eye malware elf ./malware.elf
+dark-eye malware behavior ./suspicious.bin
+dark-eye malware classifier ./sample
+dark-eye malware ioc ./sample
+dark-eye malware unpack ./packed.exe
+dark-eye malware anti ./sample
 ```
 
 #### Forces / Faiblesses Honnêtes
@@ -556,12 +556,12 @@ r = PcapParser().parse_file("./capture.pcap")
 #### CLI
 
 ```bash
-r3con network analyze ./capture.pcap --engine all --json-output
+dark-eye network analyze ./capture.pcap --engine all --json-output
 # engine: internal/tshark/zeek/all
-r3con network threat ./iocs.json
-r3con network flow ./flows.json
-r3con network dns ./dns_logs.json
-r3con network tools
+dark-eye network threat ./iocs.json
+dark-eye network flow ./flows.json
+dark-eye network dns ./dns_logs.json
+dark-eye network tools
 ```
 
 #### Forces / Faiblesses
@@ -607,8 +607,8 @@ r = NucleiWrapper().scan("https://target.com", templates=["cves"], severity="cri
 #### CLI
 
 ```bash
-r3con web analyze ./app.py --json-output
-r3con web nuclei https://target.com --severity critical --templates cves,exposures,misconfig
+dark-eye web analyze ./app.py --json-output
+dark-eye web nuclei https://target.com --severity critical --templates cves,exposures,misconfig
 ```
 
 #### Forces / Faiblesses
@@ -651,10 +651,10 @@ r = ca.analyze_directory("./my-app")
 #### CLI
 
 ```bash
-r3con cloud docker ./Dockerfile --json-output
-r3con cloud k8s ./pod.yaml
-r3con cloud terraform ./main.tf
-r3con cloud scan ./my-app --json-output
+dark-eye cloud docker ./Dockerfile --json-output
+dark-eye cloud k8s ./pod.yaml
+dark-eye cloud terraform ./main.tf
+dark-eye cloud scan ./my-app --json-output
 ```
 
 #### Forces / Faiblesses
@@ -690,8 +690,8 @@ r = ContainerScanner().scan_image_tar("./image.tar")
 #### CLI
 
 ```bash
-r3con container scan ./Dockerfile --json-output
-r3con container scan ./image.tar --dockerfile --compose --env
+dark-eye container scan ./Dockerfile --json-output
+dark-eye container scan ./image.tar --dockerfile --compose --env
 ```
 
 #### Forces / Faiblesses
@@ -735,8 +735,8 @@ r = SecretScanner().scan_directory("./src/")
 #### CLI
 
 ```bash
-r3con secrets scan ./src/ --entropy 4.5 --json-output
-r3con secrets scan ./secrets.env
+dark-eye secrets scan ./src/ --entropy 4.5 --json-output
+dark-eye secrets scan ./secrets.env
 ```
 
 #### Forces / Faiblesses
@@ -778,8 +778,8 @@ r = GhidraDecompiler("/bin/ls").decompile()
 #### CLI
 
 ```bash
-r3con decompile ghidra /bin/ls --json-output
-r3con decompile all /bin/ls  # ghidra+retdec+pseudo + best
+dark-eye decompile ghidra /bin/ls --json-output
+dark-eye decompile all /bin/ls  # ghidra+retdec+pseudo + best
 ```
 
 #### Forces / Faiblesses
@@ -876,15 +876,15 @@ autonomous = agent.run_autonomous(target_path="/bin/ls", max_iterations=3)
 #### CLI
 
 ```bash
-r3con ai query "show critical vulnerabilities" --context-file findings.json --format json
-r3con ai agent /bin/suspicious --iterations 3 --workspace test
-r3con ai summarize ./findings.json
+dark-eye ai query "show critical vulnerabilities" --context-file findings.json --format json
+dark-eye ai agent /bin/suspicious --iterations 3 --workspace test
+dark-eye ai summarize ./findings.json
 
 # ML v7.2
-r3con ml embeddings "buffer overflow" --top-k 5 --method hybrid --json-output
-r3con ml embeddings "SQL injection" --docs findings.json --method tfidf
-r3con ml cluster --k 3 --docs findings.json --json-output
-r3con ml rag "how to fix SQL injection" --findings findings.json --json-output
+dark-eye ml embeddings "buffer overflow" --top-k 5 --method hybrid --json-output
+dark-eye ml embeddings "SQL injection" --docs findings.json --method tfidf
+dark-eye ml cluster --k 3 --docs findings.json --json-output
+dark-eye ml rag "how to fix SQL injection" --findings findings.json --json-output
 ```
 
 #### Forces / Faiblesses
@@ -932,8 +932,8 @@ r = ROPChainGenerator("/bin/ls").generate()
 #### CLI
 
 ```bash
-r3con exploit rop ./binary --json-output
-r3con exploit template bof --arch x86_64 --offset 72
+dark-eye exploit rop ./binary --json-output
+dark-eye exploit template bof --arch x86_64 --offset 72
 ```
 
 #### Forces / Faiblesses
@@ -984,10 +984,10 @@ r = SARIFExporter().export(findings, "target")
 #### CLI
 
 ```bash
-r3con report jira findings.json --project SEC --output jira.json
-r3con report defectdojo findings.json --json-output
-r3con report mitre findings.json --output layer.json  # import https://mitre-attack.github.io/attack-navigator/
-r3con report pdf findings.json --target myapp --format pdf  # pdf/html/md
+dark-eye report jira findings.json --project SEC --output jira.json
+dark-eye report defectdojo findings.json --json-output
+dark-eye report mitre findings.json --output layer.json  # import https://mitre-attack.github.io/attack-navigator/
+dark-eye report pdf findings.json --target myapp --format pdf  # pdf/html/md
 ```
 
 #### Forces / Faiblesses
@@ -1064,8 +1064,8 @@ socketio.emit('log', {message, level, timestamp}, broadcast=True)
 ### 7.4 CLI
 
 ```bash
-r3con dashboard start --host 0.0.0.0 --port 5000 --no-websocket --debug
-r3con dashboard test --json-output
+dark-eye dashboard start --host 0.0.0.0 --port 5000 --no-websocket --debug
+dark-eye dashboard test --json-output
 
 # Test
 # http://localhost:5000
@@ -1095,13 +1095,13 @@ pip install flask  # polling fallback 30s si pas flask-socketio
 ### 8.2 CLI
 
 ```bash
-r3con workspace list
-r3con workspace create my-audit --target ./my-app --profile full
-r3con workspace show my-audit
-r3con workspace federate my-audit other-ws --share findings,targets
-r3con workspace merge ws1 ws2 --output merged
-r3con workspace fork my-audit --name my-audit-fork
-r3con workspace delete my-audit
+dark-eye workspace list
+dark-eye workspace create my-audit --target ./my-app --profile full
+dark-eye workspace show my-audit
+dark-eye workspace federate my-audit other-ws --share findings,targets
+dark-eye workspace merge ws1 ws2 --output merged
+dark-eye workspace fork my-audit --name my-audit-fork
+dark-eye workspace delete my-audit
 ```
 
 ### 8.3 Core
@@ -1120,7 +1120,7 @@ core/workspace_manager.py - WorkspaceManager
 
 - `config.yaml` (default)
 - `config.pro.yaml` (pro 300+ opts)
-- `~/.r3con/config.yaml` (user override)
+- `~/.dark-eye/config.yaml` (user override)
 - Layered: default < pro < user < CLI args
 
 ### 9.2 Profils — 10 profils
@@ -1139,10 +1139,10 @@ core/workspace_manager.py - WorkspaceManager
 ### 9.3 CLI
 
 ```bash
-r3con config list --json-output
-r3con config set profile full
-r3con config set tools.capstone.enabled true
-r3con config profile full --json-output
+dark-eye config list --json-output
+dark-eye config set profile full
+dark-eye config set tools.capstone.enabled true
+dark-eye config profile full --json-output
 ```
 
 ### 9.4 Options — 300+ opts
@@ -1182,7 +1182,7 @@ cache:
 distributed:
   task_queue: memory  # memory/es/pg
   es_host: http://localhost:9200
-  pg_dsn: postgresql://r3con:r3con@localhost:5432/r3con
+  pg_dsn: postgresql://dark-eye:dark-eye@localhost:5432/dark-eye
 ```
 
 ---
@@ -1199,7 +1199,7 @@ distributed:
 # ├── binary (ELF)
 # └── k8s/pod.yaml (privileged: true)
 
-r3con ai agent ./my-app --iterations 3 --workspace my-audit --json-output > findings.json
+dark-eye ai agent ./my-app --iterations 3 --workspace my-audit --json-output > findings.json
 
 # Résultats:
 # - Secrets: 3 secrets AWS AKIA + password + GitHub PAT CRITICAL
@@ -1211,46 +1211,46 @@ r3con ai agent ./my-app --iterations 3 --workspace my-audit --json-output > find
 # → Total 10+ findings, risk score, OWASP, MITRE, P1/P2 recommendations
 
 # Avec dashboard real-time
-r3con dashboard start --host 0.0.0.0 --port 5000 &
-r3con ai agent ./my-app --iterations 3
+dark-eye dashboard start --host 0.0.0.0 --port 5000 &
+dark-eye ai agent ./my-app --iterations 3
 # → http://localhost:5000 voir real-time logs + chart + findings
 
 # Reporting
-r3con report pdf findings.json --target my-app --format pdf --output report.pdf
-r3con report mitre findings.json --output layer.json
+dark-eye report pdf findings.json --target my-app --format pdf --output report.pdf
+dark-eye report mitre findings.json --output layer.json
 # → Import layer.json dans https://mitre-attack.github.io/attack-navigator/
-r3con report jira findings.json --project SEC --output jira.json
+dark-eye report jira findings.json --project SEC --output jira.json
 ```
 
 ### 10.2 Bug Bounty Triage
 
 ```bash
 # Recon + secrets + web + cloud
-r3con secrets scan ./target/ --entropy 4.5 --json-output > secrets.json
-r3con web analyze ./target/app.py --json-output > web.json
-r3con cloud scan ./target/ --json-output > cloud.json
+dark-eye secrets scan ./target/ --entropy 4.5 --json-output > secrets.json
+dark-eye web analyze ./target/app.py --json-output > web.json
+dark-eye cloud scan ./target/ --json-output > cloud.json
 
 # Merge
 cat secrets.json web.json cloud.json | jq -s '{findings: [.[].findings[]]}' > all.json
 
 # RAG ML
-r3con ml rag "show critical secrets and SQL injection" --findings all.json --json-output
-r3con ml embeddings "AWS key leaked" --docs all.json --method hybrid --top-k 5
+dark-eye ml rag "show critical secrets and SQL injection" --findings all.json --json-output
+dark-eye ml embeddings "AWS key leaked" --docs all.json --method hybrid --top-k 5
 
 # Report
-r3con report pdf all.json --target target.com --format html --output report.html
+dark-eye report pdf all.json --target target.com --format html --output report.html
 ```
 
 ### 10.3 Malware Analysis
 
 ```bash
-r3con malware analyze ./malware.exe --json-output > malware.json
-r3con malware pe ./malware.exe
-r3con malware behavior ./malware.exe
-r3con malware classifier ./malware.exe
-r3con malware ioc ./malware.exe
-r3con malware unpack ./malware.exe
-r3con malware anti ./malware.exe
+dark-eye malware analyze ./malware.exe --json-output > malware.json
+dark-eye malware pe ./malware.exe
+dark-eye malware behavior ./malware.exe
+dark-eye malware classifier ./malware.exe
+dark-eye malware ioc ./malware.exe
+dark-eye malware unpack ./malware.exe
+dark-eye malware anti ./malware.exe
 
 # Avec sandbox + capa + VT
 # → api_calls 5 cats + behaviors dropper/injector/ransomware/C2 + capabilities 12 namespaces + VT verdict
@@ -1262,7 +1262,7 @@ python -c "from modules.malware.extractor import MalwareExtractor; print(Malware
 ### 10.4 Network Forensics
 
 ```bash
-r3con network analyze ./capture.pcap --engine all --json-output > network.json
+dark-eye network analyze ./capture.pcap --engine all --json-output > network.json
 # → protocol + threat beaconing/DGA + flow beacons + DNS DGA + TLS JA3 + HTTP
 
 # Pcap parser v7.2
@@ -1274,7 +1274,7 @@ python -c "from modules.network.pcap_parser import PcapParser; print(PcapParser(
 
 ```bash
 # Decompiler
-r3con decompile all /bin/ls --json-output
+dark-eye decompile all /bin/ls --json-output
 # → ghidra/retdec/pseudo + best selection + decompiled 5000 chars
 
 # Symbolic (nécessite angr)
@@ -1293,30 +1293,30 @@ python -c "from modules.analysis_deep.symbolic_angr import SymbolicEngine; print
 FROM python:3.11-slim
 # Apt: binutils/file/strings/objdump/readelf/nm/hexdump/upx-ucl/binwalk/exiftool/tshark/tcpdump/nmap + optional radare2/gdb/strace
 # Pip: capstone/pefile/yara-python/requests/markdown/lief/rich/click + optional angr/z3-solver
-# User r3con + ENV PYTHONPATH + ENTRYPOINT cli.main
+# User dark-eye + ENV PYTHONPATH + ENTRYPOINT cli.main
 ```
 
 ### 11.2 docker-compose.yml — 5 services
 
 ```yaml
 services:
-  r3con: CLI (build . + volumes samples/cache/reports + VT_API_KEY)
-  r3con-dashboard: Dashboard :5000 (Flask + WebSocket + volumes cache/reports + depends_on ES/PG)
+  dark-eye: CLI (build . + volumes samples/cache/reports + VT_API_KEY)
+  dark-eye-dashboard: Dashboard :5000 (Flask + WebSocket + volumes cache/reports + depends_on ES/PG)
   elasticsearch: 8.11.0 single-node 512m :9200 + es-data volume
-  postgres: 15-alpine r3con/r3con r3con DB :5432 + pg-data volume
+  postgres: 15-alpine dark-eye/dark-eye dark-eye DB :5432 + pg-data volume
   redis: 7-alpine :6379 + redis-data volume
-volumes: r3con-cache, es-data, pg-data, redis-data
-networks: r3con-net bridge
+volumes: dark-eye-cache, es-data, pg-data, redis-data
+networks: dark-eye-net bridge
 ```
 
 ### 11.3 Usage
 
 ```bash
-docker build -t r3con:7.2.0 .
-docker run --rm r3con:7.2.0 --help
-docker run --rm -v $(pwd)/samples:/home/r3con/samples:ro r3con:7.2.0 malware analyze /home/r3con/samples/malware.exe
+docker build -t dark-eye:7.2.0 .
+docker run --rm dark-eye:7.2.0 --help
+docker run --rm -v $(pwd)/samples:/home/dark-eye/samples:ro dark-eye:7.2.0 malware analyze /home/dark-eye/samples/malware.exe
 
-docker-compose up r3con-dashboard
+docker-compose up dark-eye-dashboard
 # → http://localhost:5000 dashboard real-time + ES :9200 + PG :5432 + Redis :6379
 
 docker-compose up elasticsearch postgres redis  # only backends
@@ -1367,7 +1367,7 @@ core/pipeline.py - graphe dépendances + niveaux + priorités
 
 ### 13.1 vs Outils Spécialisés
 
-| Domaine | Outil Spécialisé | r3con v7.2 | Verdict |
+| Domaine | Outil Spécialisé | dark-eye v7.2 | Verdict |
 |---------|------------------|------------|---------|
 | Decompiler | Ghidra 10/10 | 7/10 pseudo offline, 10/10 avec Ghidra | 70% de Ghidra, mais fait aussi 14 autres domaines |
 | Malware Sandbox | Cuckoo 10/10 | 9/10 sandbox émulé 5 cats | 80% Cuckoo basique, offline rapide |
@@ -1383,14 +1383,14 @@ core/pipeline.py - graphe dépendances + niveaux + priorités
 ### 13.2 vs 15 Outils Combinés
 
 - **15 outils combinés:** Ghidra+Wireshark+Cuckoo+Burp+Nuclei+Checkov+Trivy+Trufflehog+angr+JIRA+DefectDojo+MITRE Navigator+Dradis+ChromaDB+Grafana
-- **r3con v7.2:** 1 outil qui fait 80% de chaque, USP = unified offline-first + 1 commande + rapide + 95% offline
+- **dark-eye v7.2:** 1 outil qui fait 80% de chaque, USP = unified offline-first + 1 commande + rapide + 95% offline
 
 ### 13.3 Cas d'Usage
 
-| Cas | r3con v7.2 | Recommandation |
+| Cas | dark-eye v7.2 | Recommandation |
 |-----|------------|----------------|
-| Audit rapide complet my-app (code+Dockerfile+K8s+secrets+binaire) 1 commande `ai agent` | **9.5/10 EXCELLENT** | Utiliser r3con seul |
-| Bug bounty triage / CI/CD / pentest rapide / audit offline | **9.5/10 EXCELLENT** | Utiliser r3con seul |
+| Audit rapide complet my-app (code+Dockerfile+K8s+secrets+binaire) 1 commande `ai agent` | **9.5/10 EXCELLENT** | Utiliser dark-eye seul |
+| Bug bounty triage / CI/CD / pentest rapide / audit offline | **9.5/10 EXCELLENT** | Utiliser dark-eye seul |
 | Decompilation précise malware packé + symbolic exec profonde + DAST crawling | **6/10** | Compléter avec Ghidra+angr+Burp vrais |
 | Reverse profond / malware avancé / exploit dev | **7/10 BON** | Compléter avec Ghidra/angr/Burp |
 | Remplacer 15 outils | **9/10 Très bon** | Compromis unified |
@@ -1453,21 +1453,21 @@ core/pipeline.py - graphe dépendances + niveaux + priorités
 ### A. CLI Help Complet v7.2
 
 ```bash
-r3con --help
+dark-eye --help
 # 27 commandes:
 # advanced, agent, ai, analyze, analyze-pro, apk, audit, benchmark, cloud, config, container, correlate, dashboard, decompile, diff, disasm, dynamic, exploit, firmware, fuzzing, gdb, interactive, malware, ml, network, plugins, r2, report, research, secrets, session, tools, web, workspace
 
-r3con malware --help  # 8 commandes
-r3con network --help  # 6 commandes + full engine
-r3con web --help  # analyze + nuclei
-r3con cloud --help  # docker/k8s/terraform/scan
-r3con container --help  # scan
-r3con ai --help  # query/agent/summarize
-r3con decompile --help  # ghidra/all
-r3con secrets --help  # scan
-r3con report --help  # jira/defectdojo/mitre/pdf
-r3con dashboard --help  # start/test
-r3con ml --help  # embeddings/cluster/rag
+dark-eye malware --help  # 8 commandes
+dark-eye network --help  # 6 commandes + full engine
+dark-eye web --help  # analyze + nuclei
+dark-eye cloud --help  # docker/k8s/terraform/scan
+dark-eye container --help  # scan
+dark-eye ai --help  # query/agent/summarize
+dark-eye decompile --help  # ghidra/all
+dark-eye secrets --help  # scan
+dark-eye report --help  # jira/defectdojo/mitre/pdf
+dark-eye dashboard --help  # start/test
+dark-eye ml --help  # embeddings/cluster/rag
 ```
 
 ### B. Version
@@ -1481,9 +1481,9 @@ __codename__ = "Titan-Omega-Full-Rival-Plus-RealTime-ML"
 
 ### C. Liens
 
-- Repo: https://github.com/nsaagent120-droid/r3con
-- Branche v7.2: https://github.com/nsaagent120-droid/r3con/tree/arena/01a083e6-r3con
-- Commit v7.2: https://github.com/nsaagent120-droid/r3con/commit/f1a7c014e35be96274efcee833b490001c9546cc
+- Repo: https://github.com/Durrell-229/r3con
+- Branche v7.2: https://github.com/Durrell-229/r3con/tree/arena/01a083e6-dark-eye
+- Commit v7.2: https://github.com/Durrell-229/r3con/commit/f1a7c014e35be96274efcee833b490001c9546cc
 - MITRE Navigator: https://mitre-attack.github.io/attack-navigator/
 - Ghidra: https://ghidra-sre.org/
 - Nuclei: https://github.com/projectdiscovery/nuclei
@@ -1500,7 +1500,7 @@ __codename__ = "Titan-Omega-Full-Rival-Plus-RealTime-ML"
 
 ---
 
-*Manuel technique généré par r3con v7.2 — 2026-09-09 — 100% offline-first unified security toolkit*
+*Manuel technique généré par dark-eye v7.2 — 2026-09-09 — 100% offline-first unified security toolkit*
 *Pour pentest rapide / audit offline / bug bounty triage / CI/CD: 9.5/10 EXCELLENT*
 *Pour reverse profond: 7/10 BON, compléter avec Ghidra/angr/Burp*
 
@@ -1522,7 +1522,7 @@ __codename__ = "Titan-Omega-Full-Rival-Plus-RealTime-ML"
 | IA/analyse | `ai_engine` providers | **`core/explainer.py`** : `explain`/`summarize`/`ask` déterministes avec `citations` + `uncertainty`, IA = commentaire optionnel non probant |
 | Reporting | SARIF figé | SARIF version réelle + `metadata` du run, Markdown « Métadonnées d'audit », `--fail-on` (exit 2) sur `scan` et `supply-chain` |
 
-## 2. Flux d'une exécution `r3con scan`
+## 2. Flux d'une exécution `dark-eye scan`
 
 ```
 TARGET → detect_target() (magic + structure ; indicators)

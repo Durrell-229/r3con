@@ -1,5 +1,5 @@
 """
-r3con v6.2 - Network External Tools Integration PRO
+dark-eye v6.2 - Network External Tools Integration PRO
 Wrappers pour tshark, tcpdump, suricata, zeek, nmap, etc.
 """
 from __future__ import annotations
@@ -215,7 +215,7 @@ class SuricataWrapper:
         if not _validate_pcap(str(self.pcap)):
             return {"status": "invalid", "error": "invalid_pcap"}
 
-        with tempfile.TemporaryDirectory(prefix="r3con-suricata-") as outdir:
+        with tempfile.TemporaryDirectory(prefix="dark-eye-suricata-") as outdir:
             cmd = [self.bin, "-r", str(self.pcap), "-l", outdir]
             try:
                 proc = subprocess.run(cmd, capture_output=True, text=True, timeout=self.timeout)
@@ -274,7 +274,7 @@ class ZeekWrapper:
         if not _validate_pcap(str(self.pcap)):
             return {"status": "invalid", "error": "invalid_pcap"}
 
-        with tempfile.TemporaryDirectory(prefix="r3con-zeek-") as outdir:
+        with tempfile.TemporaryDirectory(prefix="dark-eye-zeek-") as outdir:
             cmd = [self.bin, "-C", "-r", str(self.pcap)]
             try:
                 proc = subprocess.run(cmd, cwd=outdir, capture_output=True, text=True, timeout=self.timeout)

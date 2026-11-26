@@ -1,5 +1,5 @@
 """
-r3con v6.1 - Performance Module PRO
+dark-eye v6.1 - Performance Module PRO
 Cache Redis optionnel + SQLite + metrics + parallel
 """
 from __future__ import annotations
@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Dict, Any, Optional, List
 from datetime import datetime, timedelta
 
-CACHE_DIR = Path.home() / ".r3con" / "cache"
+CACHE_DIR = Path.home() / ".dark-eye" / "cache"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
 SQLITE_DB = CACHE_DIR / "performance.db"
 
@@ -69,7 +69,7 @@ class PerformanceCache:
         # Try Redis first
         if self.use_redis and self.redis_client:
             try:
-                val = self.redis_client.get(f"r3con:{key}")
+                val = self.redis_client.get(f"dark-eye:{key}")
                 if val:
                     return json.loads(val)
             except Exception:
@@ -103,7 +103,7 @@ class PerformanceCache:
 
         if self.use_redis and self.redis_client:
             try:
-                self.redis_client.setex(f"r3con:{key}", ttl_seconds, value_json)
+                self.redis_client.setex(f"dark-eye:{key}", ttl_seconds, value_json)
             except Exception:
                 pass
 
@@ -150,7 +150,7 @@ class PerformanceCache:
     def clear(self):
         if self.use_redis and self.redis_client:
             try:
-                keys = self.redis_client.keys("r3con:*")
+                keys = self.redis_client.keys("dark-eye:*")
                 if keys:
                     self.redis_client.delete(*keys)
             except Exception:

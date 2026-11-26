@@ -1,5 +1,5 @@
 """
-r3con v7.0 - Nuclei Wrapper PRO
+dark-eye v7.0 - Nuclei Wrapper PRO
 Integration Nuclei templates pour web scanning
 """
 from __future__ import annotations

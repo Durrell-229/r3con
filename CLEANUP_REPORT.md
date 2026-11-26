@@ -1,4 +1,4 @@
-# r3con v6.0 Titan-Omega - Rapport Ménage Complet
+# dark-eye v6.0 Titan-Omega - Rapport Ménage Complet
 
 ## 🧹 Ménage effectué
 
@@ -7,7 +7,7 @@
 | Fichier | Taille | Raison | Remplacement |
 |---------|--------|--------|--------------|
 | `cli/main_legacy.py` | 90KB | Backup monolithe 1986L | `cli/main.py` 150L lean + `cli/groups/` |
-| `r3con_core.py` | 17KB | Orchestrateur v4 legacy | `modules/orchestration/unified.py` |
+| `dark-eye_core.py` | 17KB | Orchestrateur v4 legacy | `modules/orchestration/unified.py` |
 | `layers/` | 121KB | Architecture v4 en couches | Profils YAML dans `config.pro.yaml` + `core/pipeline.py` |
 | `cli/config_cli.py` | 7KB | Duplicate config | `cli/groups/config.py` |
 | `modules/cache/` | - | Cache JSON simple | `core/cache.py` unifié |
@@ -28,7 +28,7 @@
 ### Structure propre v6.0
 
 ```
-r3con/
+dark-eye/
 ├── cli/
 │   ├── main.py (150L) - lean root
 │   └── groups/ (15 modules <300L chacun)
@@ -79,7 +79,7 @@ r3con/
 ### .gitignore amélioré
 
 Avant: 13 lignes basiques
-Après: 50+ lignes couvrant Python, testing, linting, IDE, r3con specific (r3con-runs, fw_extracted, .cache, .fuzzing, .workspaces), OS, archives
+Après: 50+ lignes couvrant Python, testing, linting, IDE, dark-eye specific (dark-eye-runs, fw_extracted, .cache, .fuzzing, .workspaces), OS, archives
 
 ### Tests
 
@@ -95,53 +95,53 @@ python -m pytest tests/ -q
 
 ```bash
 # Structure modulaire
-r3con --help  # 23 commandes: disasm, audit, advanced, apk, firmware, research, network, tools, dynamic, config, workspace, fuzzing, agent, exploit, analyze, analyze-pro, benchmark, correlate, diff, r2, gdb, session, interactive
+dark-eye --help  # 23 commandes: disasm, audit, advanced, apk, firmware, research, network, tools, dynamic, config, workspace, fuzzing, agent, exploit, analyze, analyze-pro, benchmark, correlate, diff, r2, gdb, session, interactive
 
 # Workspaces fédérés + auto (ta demande)
-r3con workspace create pentagone-phase_1-lundi --type bugbounty --tags phase1,lundi
-r3con workspace list
-r3con workspace info pentagone-phase_1-lundi --tools
-r3con workspace show pentagone-phase_1-lundi
-r3con workspace graph
+dark-eye workspace create pentagone-phase_1-lundi --type bugbounty --tags phase1,lundi
+dark-eye workspace list
+dark-eye workspace info pentagone-phase_1-lundi --tools
+dark-eye workspace show pentagone-phase_1-lundi
+dark-eye workspace graph
 
 # Analyze avec dossier + workspace auto (ta commande)
-r3con analyze /home/pentagone/phase_1/lundi --profile auto --workspace auto --ws auto
+dark-eye analyze /home/pentagone/phase_1/lundi --profile auto --workspace auto --ws auto
 # → Ancien: --workspace auto = tmux auto (legacy, toujours supporté)
 # → Nouveau: --ws auto = fédéré auto (génère nom depuis path, auto-crée workspace bugbounty, analyse tous fichiers dossier, sauvegarde targets/findings/artifacts)
 
-r3con analyze-pro /home/pentagone/phase_1/lundi --profile auto --workspace auto
+dark-eye analyze-pro /home/pentagone/phase_1/lundi --profile auto --workspace auto
 # → Workspace auto: pentagone-phase_1-lundi (généré depuis path)
 # → Type: bugbounty (détecté depuis "pentagone"), Profile: bugbounty
 # → Tous 35+ outils disponibles, priorité checksec,r2,ghidra,strings,yara
 # → Sauvegarde auto dans workspace + partage possible
 
 # Fuzzing Lab v6.0
-r3con fuzzing engines
-r3con fuzzing create my-camp ./binary --engine afl --workspace pentagone-phase_1-lundi
-r3con fuzzing corpus my-camp --generate 100 --strategy radamsa
-r3con fuzzing triage my-camp
+dark-eye fuzzing engines
+dark-eye fuzzing create my-camp ./binary --engine afl --workspace pentagone-phase_1-lundi
+dark-eye fuzzing corpus my-camp --generate 100 --strategy radamsa
+dark-eye fuzzing triage my-camp
 
 # Agent autonome
-r3con agent plan ./binary
-r3con agent run ./binary --workspace pentagone-phase_1-lundi --max-iterations 5
+dark-eye agent plan ./binary
+dark-eye agent run ./binary --workspace pentagone-phase_1-lundi --max-iterations 5
 
 # Exploitation
-r3con exploit rop ./binary
-r3con exploit template ./binary --type bof
+dark-eye exploit rop ./binary
+dark-eye exploit template ./binary --type bof
 ```
 
 ### Réponse à ta question: "c'est toujours ça maintenant ?"
 
 **OUI, mais amélioré:**
 
-- **Ancien** `r3con analyze /path --profile auto --workspace auto`:
+- **Ancien** `dark-eye analyze /path --profile auto --workspace auto`:
   - `--workspace auto` = tmux four-pane auto (si profil binary/dynamic/firmware/network)
   - Toujours supporté pour compatibilité
 
 - **Nouveau v6.0** (recommandé):
-  - `r3con analyze /home/pentagone/phase_1/lundi --profile auto --ws auto`
+  - `dark-eye analyze /home/pentagone/phase_1/lundi --profile auto --ws auto`
   - `--ws auto` = workspace fédéré auto (génère nom `pentagone-phase_1-lundi` depuis path, type `bugbounty` auto-détecté, crée workspace, analyse tous fichiers dossier, sauvegarde cloisonnée)
-  - `r3con analyze-pro /home/pentagone/phase_1/lundi --profile auto --workspace auto`
+  - `dark-eye analyze-pro /home/pentagone/phase_1/lundi --profile auto --workspace auto`
   - `--workspace auto` en analyze-pro = fédéré auto (pas tmux)
 
 **Les deux coexistent:**
@@ -150,7 +150,7 @@ r3con exploit template ./binary --type bof
 
 ### Gains ménage
 
-- **-228KB** legacy supprimés (main_legacy, r3con_core, layers, config_cli, cache, docs obsolètes)
+- **-228KB** legacy supprimés (main_legacy, dark-eye_core, layers, config_cli, cache, docs obsolètes)
 - **-50%** fichiers doublons unifiés en wrappers deprecated
 - **+100%** clarté structure: 1 main lean + 15 groupes + core unifié + modules spécialisés
 - **0** erreur tests après ménage

@@ -1,5 +1,5 @@
 """
-r3con - ROP Gadget Finder
+dark-eye - ROP Gadget Finder
 Trouve les gadgets ROP/JOP dans les binaires pour évaluer l'exploitabilité.
 Fonctionne sans dépendances externes (fallback si Capstone absent).
 """
@@ -393,7 +393,7 @@ class ROPGadgetFinder:
     def _gadgets_to_findings(self, gadgets: List[Dict],
                               analysis: Dict,
                               filepath: str) -> List[Dict]:
-        """Convert gadget analysis to r3con findings."""
+        """Convert gadget analysis to dark-eye findings."""
         findings = []
         score    = analysis.get("score", 0)
 

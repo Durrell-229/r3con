@@ -1,5 +1,5 @@
 """
-r3con - Static Analyzer - FIXED VERSION
+dark-eye - Static Analyzer - FIXED VERSION
 Fixes: buffer size tracking, better TOCTOU, command injection, null deref, improved patterns
 """
 

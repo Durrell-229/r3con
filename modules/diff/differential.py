@@ -349,7 +349,7 @@ def build_diff_findings(old_scan: dict, new_scan: dict) -> list[dict]:
                              "recommendation": "Relire le finding : ses attributs ont changé entre les deux versions.",
                              "provenance": {"source_task": "diff", "diff_key": key,
                                             "changed_fields": sorted(fields)}})
-    return deduplicate_findings(normalize_findings(findings, tool="r3con-diff", tool_version="unknown"))
+    return deduplicate_findings(normalize_findings(findings, tool="dark-eye-diff", tool_version="unknown"))
 
 
 # ── Exports ────────────────────────────────────────────────────────
@@ -359,8 +359,8 @@ def render_markdown(diff_payload: dict) -> str:
     comparison = diff_payload.get("comparison") or diff_payload
     counts = comparison.get("counts")
     lines = [
-        "# r3con — Analyse différentielle",
-        f"_Généré : {comparison.get('generated_utc', 'n/a')} · version r3con locale, aucune donnée envoyée_",
+        "# dark-eye — Analyse différentielle",
+        f"_Généré : {comparison.get('generated_utc', 'n/a')} · version dark-eye locale, aucune donnée envoyée_",
         "",
     ]
     if counts:
@@ -414,7 +414,7 @@ def to_sarif(diff_payload: dict) -> str:
     results = []
     rules: dict[str, dict] = {}
     for finding in sarif_findings:
-        rule_id = f"r3con-diff/{finding.get('finding_type', 'change')}"
+        rule_id = f"dark-eye-diff/{finding.get('finding_type', 'change')}"
         rules.setdefault(rule_id, {
             "id": rule_id,
             "name": rule_id,
@@ -438,9 +438,9 @@ def to_sarif(diff_payload: dict) -> str:
         "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
         "version": "2.1.0",
         "runs": [{
-            "tool": {"driver": {"name": "r3con diff", "version": version, "rules": list(rules.values())}},
+            "tool": {"driver": {"name": "dark-eye diff", "version": version, "rules": list(rules.values())}},
             "results": results,
-            "automationDetails": {"description": {"text": "r3con differential analysis (offline)"}},
+            "automationDetails": {"description": {"text": "dark-eye differential analysis (offline)"}},
         }],
     }
     return json.dumps(payload, ensure_ascii=False, indent=2)

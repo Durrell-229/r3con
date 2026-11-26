@@ -1,5 +1,5 @@
 """
-r3con - GDB CLI Runner
+dark-eye - GDB CLI Runner
 Interface ligne de commande pour l'analyse dynamique.
 Usage: python -m modules.dynamic.gdb_cli --binary ./vuln [options]
 """
@@ -32,7 +32,7 @@ def cmd_status(args):
 
     def _mark(available: bool, missing: str = "") -> str:
         return ok_mark if available else (missing or bad_mark)
-    print("\n\033[36m r3con Dynamic Analysis — Environment Status\033[0m\n")
+    print("\n\033[36m dark-eye Dynamic Analysis — Environment Status\033[0m\n")
     print(f"  GDB available  : {_mark(s['gdb_available'], bad_gdb)}")
     print(f"  Framework      : \033[33m{s['framework']}\033[0m")
     print(f"  pwndbg         : {_mark(s['pwndbg_available'])}")
@@ -255,7 +255,7 @@ def cmd_cheatsheet(args):
 
 def main():
     parser = argparse.ArgumentParser(
-        description='r3con Dynamic Analysis — GDB + pwndbg',
+        description='dark-eye Dynamic Analysis — GDB + pwndbg',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:

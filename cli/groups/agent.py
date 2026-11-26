@@ -1,5 +1,5 @@
 """
-r3con v6.0 Titan-Omega - Agent CLI
+dark-eye v6.0 Titan-Omega - Agent CLI
 Agent autonome qui enchaîne outils, décide next steps
 """
 from __future__ import annotations

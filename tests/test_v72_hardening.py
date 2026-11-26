@@ -23,14 +23,14 @@ def test_elf_disassembly_uses_only_executable_sections():
 
 
 def test_dashboard_secret_is_not_predictable(monkeypatch):
-    assert dashboard_v2.app.config["SECRET_KEY"] != "r3con-v7.2-secret-key"
+    assert dashboard_v2.app.config["SECRET_KEY"] != "dark-eye-v7.2-secret-key"
 
-    monkeypatch.setenv("R3CON_DASHBOARD_SECRET", "test-stable-secret")
+    monkeypatch.setenv("DARK_EYE_DASHBOARD_SECRET", "test-stable-secret")
     import importlib
 
     reloaded = importlib.reload(dashboard_v2)
     assert reloaded.app.config["SECRET_KEY"] == "test-stable-secret"
-    monkeypatch.delenv("R3CON_DASHBOARD_SECRET", raising=False)
+    monkeypatch.delenv("DARK_EYE_DASHBOARD_SECRET", raising=False)
     importlib.reload(dashboard_v2)
 
 

@@ -1,5 +1,5 @@
 """
-r3con - Heap Analyzer v2
+dark-eye - Heap Analyzer v2
 """
 import re
 from typing import List, Dict

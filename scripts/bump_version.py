@@ -48,7 +48,7 @@ def main():
     # Update Dockerfile
     docker = DOCKERFILE.read_text()
     docker = re.sub(r'org\.opencontainers\.image\.version="[^"]+"', f'org.opencontainers.image.version="{new}"', docker)
-    docker = re.sub(r'r3con v[0-9.]+', f'r3con v{new}', docker)
+    docker = re.sub(r'dark-eye v[0-9.]+', f'dark-eye v{new}', docker)
     DOCKERFILE.write_text(docker)
 
     # Update cli/main.py VERSION constant

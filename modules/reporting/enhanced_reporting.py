@@ -1,5 +1,5 @@
 """
-r3con v6.1 - Enhanced Reporting PRO renforcé
+dark-eye v6.1 - Enhanced Reporting PRO renforcé
 Rapports bug bounty, compliance, executive summary, PDF avec graphs
 """
 from __future__ import annotations
@@ -67,7 +67,7 @@ class EnhancedReporting:
         # Detailed findings for bug bounty
         for f in sorted(findings, key=lambda x: {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3}.get(x.get("severity", "INFO"), 99))[:50]:
             report["findings"].append({
-                "id": f.get("cve_id") or f"R3CON-{hashlib.md5(str(f).encode()).hexdigest()[:8]}",
+                "id": f.get("cve_id") or f"DARK-EYE-{hashlib.md5(str(f).encode()).hexdigest()[:8]}",
                 "title": f.get("type", "Unknown"),
                 "severity": f.get("severity", "INFO"),
                 "cvss": f.get("cvss", 0),
@@ -265,9 +265,9 @@ Prioritize remediation of CRITICAL and HIGH severity findings. Implement secure 
             "runs": [{
                 "tool": {
                     "driver": {
-                        "name": "r3con",
+                        "name": "dark-eye",
                         "version": "6.1.0",
-                        "informationUri": "https://github.com/nsaagent120-droid/r3con",
+                        "informationUri": "https://github.com/Durrell-229/r3con",
                         "rules": rules,
                     }
                 },

@@ -1,5 +1,5 @@
 """
-r3con v6.0 Titan-Omega - Fuzzing Manager PRO
+dark-eye v6.0 Titan-Omega - Fuzzing Manager PRO
 Lab de fuzzing complet: AFL++, libFuzzer, honggfuzz, Radamsa, QEMU, crash triage, coverage, corpus
 
 Features:
@@ -129,9 +129,9 @@ class FuzzingManager:
     """Gestionnaire de campagnes de fuzzing - intégré workspaces."""
 
     def __init__(self, base_dir: Optional[Path] = None, workspace_base: Optional[Path] = None):
-        self.base_dir = base_dir or Path.home() / ".r3con" / "fuzzing"
+        self.base_dir = base_dir or Path.home() / ".dark-eye" / "fuzzing"
         self.base_dir.mkdir(parents=True, exist_ok=True)
-        self.workspace_base = workspace_base or Path.home() / ".r3con" / "workspaces"
+        self.workspace_base = workspace_base or Path.home() / ".dark-eye" / "workspaces"
 
     def _campaign_path(self, name: str) -> Path:
         return self.base_dir / name
@@ -580,7 +580,7 @@ class FuzzingManager:
         }
 
 
-    # ── v7.3 : export des crashs vers le contrat Finding r3con ──────
+    # ── v7.3 : export des crashs vers le contrat Finding dark-eye ──────
 
     def export_findings(self, campaign_name: str, workspace: Optional[str] = None) -> Dict[str, Any]:
         """Convertit les crashs triés d'une campagne en findings normalisés.

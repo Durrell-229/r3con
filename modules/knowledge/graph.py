@@ -1,5 +1,5 @@
 """
-r3con v6.1 - Knowledge Graph PRO renforcé
+dark-eye v6.1 - Knowledge Graph PRO renforcé
 Graphe de connaissances: findings, IoCs, workspaces, CVEs, ATT&CK
 """
 from __future__ import annotations
@@ -14,7 +14,7 @@ class KnowledgeGraph:
     """Graphe de connaissances PRO."""
 
     def __init__(self, base_dir: Path = None):
-        self.base_dir = base_dir or Path.home() / ".r3con" / "knowledge"
+        self.base_dir = base_dir or Path.home() / ".dark-eye" / "knowledge"
         self.base_dir.mkdir(parents=True, exist_ok=True)
         self.graph_file = self.base_dir / "knowledge_graph.json"
         self.nodes: Dict[str, Dict] = {}

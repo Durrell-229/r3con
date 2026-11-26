@@ -186,8 +186,8 @@ class ToolManager:
             if found:
                 return found
 
-        # Check env var R3CON_TOOL_<KEY>
-        env_key = f"R3CON_TOOL_{spec.key.upper()}"
+        # Check env var DARK_EYE_TOOL_<KEY>
+        env_key = f"DARK_EYE_TOOL_{spec.key.upper()}"
         env_path = os.environ.get(env_key)
         if env_path:
             p = Path(env_path)

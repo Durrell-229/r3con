@@ -97,7 +97,7 @@ class R2Adapter:
     def __init__(self, target: str, timeout: int = 60):
         self.target = str(target)
         self.timeout = max(1, min(timeout, 300))  # Cap timeout
-        requested = os.environ.get("R3CON_REVERSE_ENGINE", "radare2").lower()
+        requested = os.environ.get("DARK_EYE_REVERSE_ENGINE", "radare2").lower()
         candidates = ["r2", "radare2", "rizin", "rz"] if requested in ("radare2", "r2") else ["rizin", "rz", "r2", "radare2"]
         self.executable = next((shutil.which(name) for name in candidates if shutil.which(name)), None)
 
@@ -194,8 +194,8 @@ class GhidraAdapter:
         if not _validate_target(self.target):
             return make_result(Status.INVALID, engine="ghidra", error="invalid_target")
 
-        with tempfile.TemporaryDirectory(prefix="r3con-ghidra-") as work:
-            project = Path(work) / "r3con-project"
+        with tempfile.TemporaryDirectory(prefix="dark-eye-ghidra-") as work:
+            project = Path(work) / "dark-eye-project"
             script_dir = Path(__file__).resolve().parent / "ghidra_scripts"
             # Validate script_dir exists and is not symlink attack
             try:
@@ -209,9 +209,9 @@ class GhidraAdapter:
             except (OSError, RuntimeError):
                 return make_result(Status.ERROR, engine="ghidra", error="script_dir_check_failed")
 
-            export_path = Path(work) / "r3con_ghidra_export.json"
-            cmd = [self.executable, work, "r3con-project", "-import", self.target,
-                   "-scriptPath", str(script_dir), "-postScript", "R3conExport.java",
+            export_path = Path(work) / "dark-eye_ghidra_export.json"
+            cmd = [self.executable, work, "dark-eye-project", "-import", self.target,
+                   "-scriptPath", str(script_dir), "-postScript", "DarkEyeExport.java",
                    str(export_path), "-deleteProject"]
             try:
                 env = os.environ.copy()

@@ -1,5 +1,5 @@
 """
-r3con v6.2 - Network Threat Detector PRO
+dark-eye v6.2 - Network Threat Detector PRO
 IDS-like detection: C2, exfil, scanning, tunneling, malicious patterns
 """
 from __future__ import annotations

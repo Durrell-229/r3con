@@ -1,5 +1,5 @@
 """
-r3con - Symbolic Execution Light - FIXED P3
+dark-eye - Symbolic Execution Light - FIXED P3
 Fixes: input validation, ReDoS protection, limits, resource guards
 """
 
@@ -403,7 +403,7 @@ class SymbolicExecutor:
         return min(round(confidence, 2), 1.0)
 
     def _paths_to_findings(self, vulnerable_paths: List[Dict], filename: str) -> List[Dict]:
-        """Convertir les chemins vulnérables en findings r3con - FIXED limits."""
+        """Convertir les chemins vulnérables en findings dark-eye - FIXED limits."""
         findings = []
         for vp in vulnerable_paths[:MAX_PATHS]:
             for sink in vp.get("sinks", [])[:5]:

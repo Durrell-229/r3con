@@ -1,5 +1,5 @@
 """
-r3con v6.0 - Advanced Cache - Unified wrapper
+dark-eye v6.0 - Advanced Cache - Unified wrapper
 DEPRECATED: Use core.cache instead
 This file now wraps core.cache for backward compatibility
 """
@@ -25,7 +25,7 @@ try:
             try:
                 import sqlite3
                 from pathlib import Path
-                db_path = Path.home() / ".r3con" / "advanced_cache.db"
+                db_path = Path.home() / ".dark-eye" / "advanced_cache.db"
                 if db_path.exists():
                     # If old DB exists, keep it for stats
                     self._sqlite_db_path = db_path
@@ -68,7 +68,7 @@ except ImportError:
     from typing import Dict, Optional, List
     from datetime import datetime, timedelta
 
-    ADVANCED_CACHE_DB = Path.home() / ".r3con" / "advanced_cache.db"
+    ADVANCED_CACHE_DB = Path.home() / ".dark-eye" / "advanced_cache.db"
     CACHE_VERSION = "6.0-unified-fallback"
     MAX_ENTRIES = 5000
     MAX_ANALYTICS = 10000

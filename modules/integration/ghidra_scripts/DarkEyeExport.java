@@ -7,7 +7,7 @@ import java.io.File;
 import java.io.PrintWriter;
 import java.util.Set;
 
-public class R3conExport extends ghidra.app.script.GhidraScript {
+public class DarkEyeExport extends ghidra.app.script.GhidraScript {
     private String esc(String value) {
         if (value == null) return "";
         return value.replace("\\", "\\\\").replace("\"", "\\\"")
@@ -55,6 +55,6 @@ public class R3conExport extends ghidra.app.script.GhidraScript {
         out.println("],\"function_count\":" + count + "}");
         out.close();
         decompiler.dispose();
-        println("R3CON_EXPORT=" + output.getAbsolutePath());
+        println("DARK_EYE_EXPORT=" + output.getAbsolutePath());
     }
 }

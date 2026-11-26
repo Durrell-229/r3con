@@ -1,8 +1,8 @@
 """
-r3con - External Tools Integration
+dark-eye - External Tools Integration
 Wrappers pour Ghidra, Radare2, GDB, AFL++, strings, file, nm.
 Détecte automatiquement les outils disponibles.
-100% optionnel — r3con fonctionne sans.
+100% optionnel — dark-eye fonctionne sans.
 """
 
 import os
@@ -339,7 +339,7 @@ class GDBWrapper:
     def generate_exploit_script(self, offset: int,
                                  ret_addr: str) -> str:
         """Générer un script GDB pour tester un BOF."""
-        return f"""# r3con GDB exploit test script
+        return f"""# dark-eye GDB exploit test script
 # Usage: gdb -x exploit_test.gdb ./binary
 set pagination off
 set logging on exploit_test.log
@@ -486,7 +486,7 @@ class AFLWrapper:
     def __init__(self, target_path: str,
                  output_dir: str = None):
         self.target    = target_path
-        self.output    = output_dir or tempfile.mkdtemp(prefix="r3con-afl-")
+        self.output    = output_dir or tempfile.mkdtemp(prefix="dark-eye-afl-")
         self.available = tool_exists("afl-fuzz")
 
     def generate_harness(self, target_func: str = None,
@@ -498,7 +498,7 @@ class AFLWrapper:
                     else "/* Call your target function here */"
 
         if input_type == "file":
-            harness = f"""/* r3con AFL++ Harness — File input */
+            harness = f"""/* dark-eye AFL++ Harness — File input */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -532,7 +532,7 @@ int main(int argc, char *argv[]) {{
 /* Fuzz:    afl-fuzz -i seeds/ -o {self.output}/ ./harness @@ */
 """
         else:
-            harness = f"""/* r3con AFL++ Harness — Stdin input */
+            harness = f"""/* dark-eye AFL++ Harness — Stdin input */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -562,7 +562,7 @@ int main(void) {{
         """Générer un harnais libFuzzer."""
         func_call = f"{target_func}(Data, Size);" if target_func \
                     else "/* Call your target function here */"
-        return f"""/* r3con libFuzzer Harness */
+        return f"""/* dark-eye libFuzzer Harness */
 #include <stdint.h>
 #include <stddef.h>
 

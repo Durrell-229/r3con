@@ -1,5 +1,5 @@
 """
-r3con - AI Engine
+dark-eye - AI Engine
 Multi-provider support: Anthropic Claude, DeepSeek, Google Gemini, Groq
 Plus complete offline fallback mode.
 """
@@ -61,16 +61,16 @@ class AIEngine:
 
     def _detect_provider(self) -> str:
         """Detect the provider, honoring explicit user configuration first."""
-        forced = os.environ.get("R3CON_AI_PROVIDER", "").strip().lower()
+        forced = os.environ.get("DARK_EYE_AI_PROVIDER", "").strip().lower()
         if forced in {"offline", "openai", "openai_compatible", "anthropic", "deepseek", "gemini", "groq", "together"}:
             return "openai_compatible" if forced == "openai" else forced
-        if os.environ.get("R3CON_AI_OFFLINE", "").lower() in {"1", "true", "yes", "on"}:
+        if os.environ.get("DARK_EYE_AI_OFFLINE", "").lower() in {"1", "true", "yes", "on"}:
             return "offline"
         # A proxy OpenAI-compatible n'est activé que par choix explicite.
         # Cela évite qu'un environnement hérité (CI, sandbox, IDE) ne rende
         # les commandes locales bloquantes ou non déterministes.
         if os.environ.get("OPENAI_API_BASE") and os.environ.get("OPENAI_API_KEY"):
-            if os.environ.get("R3CON_AI_PROVIDER", "").strip().lower() in {"openai", "openai_compatible"}:
+            if os.environ.get("DARK_EYE_AI_PROVIDER", "").strip().lower() in {"openai", "openai_compatible"}:
                 return "openai_compatible"
         # Direct external providers.
         if os.environ.get("ANTHROPIC_API_KEY"):
@@ -95,14 +95,14 @@ class AIEngine:
                     base_url=os.environ.get("OPENAI_API_BASE"),
                     timeout=20.0,
                 )
-                self.model = os.environ.get("R3CON_AI_MODEL", "gpt-5-mini")
+                self.model = os.environ.get("DARK_EYE_AI_MODEL", "gpt-5-mini")
                 self.offline = False
 
         elif self.provider == "anthropic":
             if ANTHROPIC_AVAILABLE:
                 self.api_key = os.environ.get("ANTHROPIC_API_KEY")
                 self.client  = anthropic.Anthropic(api_key=self.api_key)
-                self.model   = os.environ.get("R3CON_AI_MODEL", "claude-opus-5")
+                self.model   = os.environ.get("DARK_EYE_AI_MODEL", "claude-opus-5")
                 self.offline = False
         
         elif self.provider == "deepseek":
@@ -113,14 +113,14 @@ class AIEngine:
                     base_url="https://api.deepseek.com",
                     timeout=20.0,
                 )
-                self.model   = os.environ.get("R3CON_AI_MODEL", "deepseek-chat")
+                self.model   = os.environ.get("DARK_EYE_AI_MODEL", "deepseek-chat")
                 self.offline = False
         
         elif self.provider == "gemini":
             if GEMINI_AVAILABLE:
                 self.api_key = os.environ.get("GEMINI_API_KEY")
                 genai.configure(api_key=self.api_key)
-                self.model   = os.environ.get("R3CON_AI_MODEL", "gemini-2.5-flash")
+                self.model   = os.environ.get("DARK_EYE_AI_MODEL", "gemini-2.5-flash")
                 self.offline = False
         
         elif self.provider == "groq":
@@ -132,15 +132,15 @@ class AIEngine:
                     timeout=20.0,
                 )
                 # mixtral-8x7b-32768 was decommissioned by Groq; llama-3.3-70b-versatile
-                # is the current general-purpose default. Override via R3CON_AI_MODEL.
-                self.model   = os.environ.get("R3CON_AI_MODEL", "llama-3.3-70b-versatile")
+                # is the current general-purpose default. Override via DARK_EYE_AI_MODEL.
+                self.model   = os.environ.get("DARK_EYE_AI_MODEL", "llama-3.3-70b-versatile")
                 self.offline = False
         
         elif self.provider == "together":
             if TOGETHER_AVAILABLE:
                 self.api_key = os.environ.get("TOGETHER_API_KEY")
                 self.client  = Together(api_key=self.api_key)
-                self.model   = os.environ.get("R3CON_AI_MODEL", "nvidia/nemotron-3-super-120b-a12b:free")
+                self.model   = os.environ.get("DARK_EYE_AI_MODEL", "nvidia/nemotron-3-super-120b-a12b:free")
                 self.offline = False
 
     def is_online(self) -> bool:
@@ -161,7 +161,7 @@ class AIEngine:
                 }
                 if self.model.startswith("gpt-5"):
                     kwargs["max_completion_tokens"] = max_tokens
-                    effort = os.environ.get("R3CON_AI_REASONING", "low").lower()
+                    effort = os.environ.get("DARK_EYE_AI_REASONING", "low").lower()
                     if effort in {"minimal", "low", "medium", "high"}:
                         kwargs["extra_body"] = {"reasoning": {"effort": effort}}
                 else:
@@ -236,7 +236,7 @@ class AIEngine:
                 }
                 if self.model.startswith("gpt-5"):
                     kwargs["max_completion_tokens"] = 2048
-                    effort = os.environ.get("R3CON_AI_REASONING", "low").lower()
+                    effort = os.environ.get("DARK_EYE_AI_REASONING", "low").lower()
                     if effort in {"minimal", "low", "medium", "high"}:
                         kwargs["extra_body"] = {"reasoning": {"effort": effort}}
                 else:
@@ -482,7 +482,7 @@ class AIEngine:
     def _offline_chat(self, msg: str) -> str:
         return (
             "[OFFLINE MODE — No AI API key detected]\n\n"
-            "r3con is running in offline mode. Static analysis modules are fully functional.\n\n"
+            "dark-eye is running in offline mode. Static analysis modules are fully functional.\n\n"
             "To enable AI analysis, set one of:\n"
             "  export ANTHROPIC_API_KEY=sk-ant-...\n"
             "  export DEEPSEEK_API_KEY=sk-...\n"

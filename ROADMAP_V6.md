@@ -1,4 +1,4 @@
-# r3con v6.0 Titan-Omega - Roadmap & Capacités Étendues
+# dark-eye v6.0 Titan-Omega - Roadmap & Capacités Étendues
 
 ## 🎯 Vision v6.0: L'outil le plus puissant - Fuzzing Lab + Agent Autonome + Exploitation Factory + Knowledge Engine
 
@@ -12,7 +12,7 @@ Tu as demandé **fuzzing lab en priorité + tout pour v6.0**. Voici ce qui a ét
 
 - **6 Engines**: AFL++, AFL++ QEMU (binaires sans source), libFuzzer, honggfuzz, Radamsa, custom
 - **Détection auto**: `fuzzing engines` → liste avec present/path/version/supports_qemu/coverage
-- **Campagnes par workspace** (fédération): `~/.r3con/workspaces/<ws>/fuzzing/<camp>` ou global `~/.r3con/fuzzing/`
+- **Campagnes par workspace** (fédération): `~/.dark-eye/workspaces/<ws>/fuzzing/<camp>` ou global `~/.dark-eye/fuzzing/`
 - **Corpus management**: input/output/crashes/hangs/queue/artifacts, génération via Radamsa ou mutations simples (bit flips, insertions), minimisation par déduplication sha256
 - **Crash triage**: détection type (stack-buffer-overflow, heap-buffer-overflow, use-after-free, double-free, segv, timeout, oom), sévérité CRITICAL/HIGH/MEDIUM/LOW, stack_hash pour déduplication, comptage, exploitabilité
 - **Stats**: corpus, crashes, hangs, queue, execs, coverage, pid, status
@@ -20,15 +20,15 @@ Tu as demandé **fuzzing lab en priorité + tout pour v6.0**. Voici ce qui a ét
 **CLI: `cli/groups/fuzzing.py` (300L)**
 
 ```bash
-r3con fuzzing engines                    # liste engines disponibles
-r3con fuzzing create my-camp ./binary --engine afl --workspace my-ws --corpus ./corpus --tags bof
-r3con fuzzing list [--workspace my-ws]
-r3con fuzzing show my-camp [--workspace my-ws]
-r3con fuzzing stats my-camp
-r3con fuzzing corpus my-camp --generate 100 --strategy radamsa  # ou --strategy mutate
-r3con fuzzing corpus my-camp --minimize
-r3con fuzzing triage my-camp [--workspace my-ws]  # déduplication + classification
-r3con fuzzing delete my-camp --force
+dark-eye fuzzing engines                    # liste engines disponibles
+dark-eye fuzzing create my-camp ./binary --engine afl --workspace my-ws --corpus ./corpus --tags bof
+dark-eye fuzzing list [--workspace my-ws]
+dark-eye fuzzing show my-camp [--workspace my-ws]
+dark-eye fuzzing stats my-camp
+dark-eye fuzzing corpus my-camp --generate 100 --strategy radamsa  # ou --strategy mutate
+dark-eye fuzzing corpus my-camp --minimize
+dark-eye fuzzing triage my-camp [--workspace my-ws]  # déduplication + classification
+dark-eye fuzzing delete my-camp --force
 ```
 
 **Adapters: `modules/fuzzing/adapters.py`**
@@ -53,8 +53,8 @@ r3con fuzzing delete my-camp --force
 **CLI: `cli/groups/agent.py`**
 
 ```bash
-r3con agent plan ./binary --profile auto          # dry-run: montre plan
-r3con agent run ./binary --workspace my-ws --profile auto --max-iterations 5 --json
+dark-eye agent plan ./binary --profile auto          # dry-run: montre plan
+dark-eye agent run ./binary --workspace my-ws --profile auto --max-iterations 5 --json
 ```
 
 #### 3. ⚔️ Exploitation Factory PRO
@@ -70,11 +70,11 @@ r3con agent run ./binary --workspace my-ws --profile auto --max-iterations 5 --j
 **CLI: `cli/groups/exploit.py`**
 
 ```bash
-r3con exploit rop ./binary --json
-r3con exploit template ./binary --type bof
-r3con exploit template ./binary --type rop
-r3con exploit template ./binary --type format
-r3con exploit template ./binary --type heap
+dark-eye exploit rop ./binary --json
+dark-eye exploit template ./binary --type bof
+dark-eye exploit template ./binary --type rop
+dark-eye exploit template ./binary --type format
+dark-eye exploit template ./binary --type heap
 ```
 
 #### 4. 🧠 Knowledge Engine (début)
@@ -103,7 +103,7 @@ r3con exploit template ./binary --type heap
 - [ ] Mémoire long terme: agent apprend des workspaces précédents, knowledge graph
 - [ ] Auto-exploitation: si BOF + ROP gadgets → génère exploit complet et teste dans QEMU
 - [ ] Collaboration multi-agents: un agent par workspace, partagent findings via fédération
-- [ ] Interactive: `r3con agent chat` → chat avec agent qui explique ses décisions
+- [ ] Interactive: `dark-eye agent chat` → chat avec agent qui explique ses décisions
 
 #### C. Exploitation Factory Avancée
 
@@ -125,7 +125,7 @@ r3con exploit template ./binary --type heap
 
 #### E. Web Dashboard & Visualisation (v6.0)
 
-- [ ] Flask/FastAPI dashboard: `r3con web --port 8080`
+- [ ] Flask/FastAPI dashboard: `dark-eye web --port 8080`
 - [ ] Workspace graph interactif avec D3.js ou Cytoscape
 - [ ] Binary CFG visualization: graphe de fonctions, call graph, data flow
 - [ ] Findings timeline: chronologie découvertes par workspace
@@ -147,11 +147,11 @@ r3con exploit template ./binary --type heap
 - [ ] Cloud offloading: option pour offloader analyses lourdes (Ghidra, angr) sur cloud
 - [ ] Cache avancé: Redis ou SQLite pour cache partagé entre workspaces
 - [ ] Streaming: analyse gros fichiers sans charger tout en RAM
-- [ ] Profiling: `r3con benchmark` amélioré avec mémoire, CPU, I/O
+- [ ] Profiling: `dark-eye benchmark` amélioré avec mémoire, CPU, I/O
 
 #### H. CI/CD & Bug Bounty
 
-- [ ] GitHub Action: `r3con-action` pour analyse PRs
+- [ ] GitHub Action: `dark-eye-action` pour analyse PRs
 - [ ] SARIF upload: upload findings vers GitHub Security tab
 - [ ] Bug bounty templates: HackerOne, Bugcrowd, YesWeScan rapports auto
 - [ ] Jira integration: création tickets depuis findings
@@ -174,44 +174,44 @@ r3con exploit template ./binary --type heap
 
 ```bash
 # Fuzzing Lab (NOUVEAU - priorité)
-r3con fuzzing engines
-r3con fuzzing create my-camp ./binary --engine afl --workspace my-ws --corpus ./corpus --tags bof
-r3con fuzzing list --workspace my-ws
-r3con fuzzing corpus my-camp --generate 100 --strategy radamsa
-r3con fuzzing stats my-camp
-r3con fuzzing triage my-camp --workspace my-ws
-r3con fuzzing delete my-camp --force
+dark-eye fuzzing engines
+dark-eye fuzzing create my-camp ./binary --engine afl --workspace my-ws --corpus ./corpus --tags bof
+dark-eye fuzzing list --workspace my-ws
+dark-eye fuzzing corpus my-camp --generate 100 --strategy radamsa
+dark-eye fuzzing stats my-camp
+dark-eye fuzzing triage my-camp --workspace my-ws
+dark-eye fuzzing delete my-camp --force
 
 # Agent Autonome (NOUVEAU)
-r3con agent plan ./binary --profile auto
-r3con agent run ./binary --workspace my-ws --max-iterations 5 --json
+dark-eye agent plan ./binary --profile auto
+dark-eye agent run ./binary --workspace my-ws --max-iterations 5 --json
 
 # Exploitation Factory (NOUVEAU)
-r3con exploit rop ./binary --json
-r3con exploit template ./binary --type bof
-r3con exploit template ./binary --type rop
-r3con exploit template ./binary --type format
-r3con exploit template ./binary --type heap
+dark-eye exploit rop ./binary --json
+dark-eye exploit template ./binary --type bof
+dark-eye exploit template ./binary --type rop
+dark-eye exploit template ./binary --type format
+dark-eye exploit template ./binary --type heap
 
 # Workspaces fédérés (v5.2)
-r3con workspace create my-ws --type binary --profile exploit --tags bof,rop
-r3con workspace info my-ws --tools  # tous outils par tâche
-r3con workspace link my-ws other-ws --relation correlates_with --bidirectional
-r3con workspace share my-ws other-ws --items findings,targets
-r3con workspace graph --related my-ws --depth 2
+dark-eye workspace create my-ws --type binary --profile exploit --tags bof,rop
+dark-eye workspace info my-ws --tools  # tous outils par tâche
+dark-eye workspace link my-ws other-ws --relation correlates_with --bidirectional
+dark-eye workspace share my-ws other-ws --items findings,targets
+dark-eye workspace graph --related my-ws --depth 2
 
 # Analyse PRO avec workspace + pipeline + fuzzing
-r3con analyze-pro ./binary --profile exploit --workspace my-ws --chain --use-pipeline
-r3con analyze-pro ./binary --profile exploit --workspace my-ws --with-ghidra --chain
+dark-eye analyze-pro ./binary --profile exploit --workspace my-ws --chain --use-pipeline
+dark-eye analyze-pro ./binary --profile exploit --workspace my-ws --with-ghidra --chain
 
 # Tools 35+ + chaining
-r3con tools summary
-r3con tools enhanced ./binary --profile binary
+dark-eye tools summary
+dark-eye tools enhanced ./binary --profile binary
 ```
 
 ### 💡 Suggestions pour encore plus puissant (au-delà v6.0)
 
-1. **AI Copilot Chat**: `r3con chat ./binary` → chat avec binaire, pose questions "où est BOF ?", "génère exploit"
+1. **AI Copilot Chat**: `dark-eye chat ./binary` → chat avec binaire, pose questions "où est BOF ?", "génère exploit"
 2. **Auto-Patch**: détecte vuln → génère patch → teste → propose PR
 3. **Decompiler Diff**: compare Ghidra vs R2 vs angr decompilation, choisit meilleure
 4. **Taint Analysis**: suivi flux données depuis entrée utilisateur jusqu'à sink dangereux

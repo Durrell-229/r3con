@@ -1,4 +1,4 @@
-# r3con v5.1.0 PRO - Titan - Capacités Étendues
+# dark-eye v5.1.0 PRO - Titan - Capacités Étendues
 
 > **35+ outils externes intégrés, config puissante, chaînage automatique, profils**
 
@@ -8,23 +8,23 @@
 
 **Système en couches :** `defaults < YAML < env vars < CLI overrides`
 
-- **YAML** : `config.yaml`, `~/.r3con/config.yaml`, `/etc/r3con/config.yaml`, `$R3CON_CONFIG`
-- **ENV** : Toutes les options via `R3CON_*` (ex: `R3CON_ANALYSIS_TIMEOUT=300`, `R3CON_TOOL_GHIDRA=/opt/...`)
+- **YAML** : `config.yaml`, `~/.dark-eye/config.yaml`, `/etc/dark-eye/config.yaml`, `$DARK_EYE_CONFIG`
+- **ENV** : Toutes les options via `DARK_EYE_*` (ex: `DARK_EYE_ANALYSIS_TIMEOUT=300`, `DARK_EYE_TOOL_GHIDRA=/opt/...`)
 - **Profils** : 10 profils prédéfinis + custom
 - **Validation** : Clamp automatique, type conversion
 
 ```bash
-r3con config show
-r3con config show --profile full
-r3con config profiles
-r3con config init --output ~/.r3con/config.yaml --profile full
-r3con config env  # liste toutes les env vars
+dark-eye config show
+dark-eye config show --profile full
+dark-eye config profiles
+dark-eye config init --output ~/.dark-eye/config.yaml --profile full
+dark-eye config env  # liste toutes les env vars
 
 # Env overrides
-export R3CON_PROFILE=full
-export R3CON_ANALYSIS_TIMEOUT=300
-export R3CON_TOOL_GHIDRA=/opt/ghidra/support/analyzeHeadless
-export R3CON_EXTERNAL_TOOLS_ENABLED_GHIDRA=true
+export DARK_EYE_PROFILE=full
+export DARK_EYE_ANALYSIS_TIMEOUT=300
+export DARK_EYE_TOOL_GHIDRA=/opt/ghidra/support/analyzeHeadless
+export DARK_EYE_EXTERNAL_TOOLS_ENABLED_GHIDRA=true
 ```
 
 **Profils PRO :**
@@ -97,18 +97,18 @@ export R3CON_EXTERNAL_TOOLS_ENABLED_GHIDRA=true
 
 ```bash
 # Status
-r3con tools status
-r3con tools summary
-r3con tools check r2
-r3con tools check ghidra
+dark-eye tools status
+dark-eye tools summary
+dark-eye tools check r2
+dark-eye tools check ghidra
 
 # Plan d'installation (jamais auto-install)
-r3con tools plan
-r3con tools plan r2 ghidra jadx binwalk
+dark-eye tools plan
+dark-eye tools plan r2 ghidra jadx binwalk
 
 # Chaînage automatique PRO
-r3con tools enhanced ./binary --profile binary
-r3con tools enhanced ./firmware.bin --profile firmware --json-output
+dark-eye tools enhanced ./binary --profile binary
+dark-eye tools enhanced ./firmware.bin --profile firmware --json-output
 ```
 
 ### 3. Adapters Avancés (advanced_adapters.py)
@@ -145,17 +145,17 @@ Chaque outil a son adapter avec :
 
 ```bash
 # Classic (v5.0)
-r3con analyze ./binary --profile binary
+dark-eye analyze ./binary --profile binary
 
 # PRO (v5.1) - avec config puissante
-r3con analyze-pro ./binary --profile full --with-ghidra --with-angr --chain
-r3con analyze-pro ./binary --profile exploit --json-output report.json
-r3con analyze-pro ./firmware.bin --profile firmware --config ~/.r3con/config.yaml
-r3con analyze-pro ./app.apk --profile apk --with-jadx
+dark-eye analyze-pro ./binary --profile full --with-ghidra --with-angr --chain
+dark-eye analyze-pro ./binary --profile exploit --json-output report.json
+dark-eye analyze-pro ./firmware.bin --profile firmware --config ~/.dark-eye/config.yaml
+dark-eye analyze-pro ./app.apk --profile apk --with-jadx
 
 # Env overrides
-R3CON_PROFILE=full R3CON_ANALYSIS_TIMEOUT=300 r3con analyze-pro ./binary
-R3CON_TOOL_GHIDRA=/opt/ghidra/support/analyzeHeadless r3con analyze-pro ./binary --with-ghidra
+DARK_EYE_PROFILE=full DARK_EYE_ANALYSIS_TIMEOUT=300 dark-eye analyze-pro ./binary
+DARK_EYE_TOOL_GHIDRA=/opt/ghidra/support/analyzeHeadless dark-eye analyze-pro ./binary --with-ghidra
 ```
 
 ### 5. Limites Extensibles
@@ -182,53 +182,53 @@ external_tools:
 ```
 
 ```bash
-export R3CON_LIMITS_MAX_FINDINGS=50000
-export R3CON_ANALYSIS_MAX_FILE_SIZE_MB=1024
-export R3CON_EXTERNAL_TOOLS_TIMEOUT_GHIDRA=300
+export DARK_EYE_LIMITS_MAX_FINDINGS=50000
+export DARK_EYE_ANALYSIS_MAX_FILE_SIZE_MB=1024
+export DARK_EYE_EXTERNAL_TOOLS_TIMEOUT_GHIDRA=300
 ```
 
 ## 📦 Installation PRO
 
 ```bash
 # Minimal
-pip install r3con
+pip install dark-eye
 
 # PRO full (35+ tools support)
-pip install "r3con[full]"
+pip install "dark-eye[full]"
 
 # Avec outils système
 sudo apt-get install binutils checksec binwalk tshark zeek gdb strace ltrace file
 pip install ropper angr yara-python jadx  # etc.
 
 # Vérifier
-r3con tools summary
-r3con config show --profile full
+dark-eye tools summary
+dark-eye config show --profile full
 ```
 
 ## 🎯 Exemples d'usage PRO
 
 ```bash
 # Binaire avec chaîne complète
-r3con analyze-pro ./vuln_binary --profile full --with-ghidra --chain
+dark-eye analyze-pro ./vuln_binary --profile full --with-ghidra --chain
 # → checksec + strings + readelf + objdump + ropper + one_gadget + r2 + ghidra + angr
 
 # Firmware avec extraction
-r3con analyze-pro ./router.bin --profile firmware --config config.pro.yaml
+dark-eye analyze-pro ./router.bin --profile firmware --config config.pro.yaml
 # → binwalk extract + strings + entropy + secrets + backdoors
 
 # APK avec decompilation
-r3con analyze-pro ./app.apk --profile apk --with-jadx
+dark-eye analyze-pro ./app.apk --profile apk --with-jadx
 # → apktool + jadx + strings + manifest + permissions
 
 # Bug bounty - secrets + vulns
-r3con analyze-pro ./target --profile bugbounty --workers 8 --timeout 300
+dark-eye analyze-pro ./target --profile bugbounty --workers 8 --timeout 300
 
 # Exploit dev
-r3con analyze-pro ./binary --profile exploit --chain
-r3con tools enhanced ./binary --profile binary --json-output
+dark-eye analyze-pro ./binary --profile exploit --chain
+dark-eye tools enhanced ./binary --profile binary --json-output
 
 # Stealth (offline, pas de réseau)
-r3con analyze-pro ./binary --profile stealth
+dark-eye analyze-pro ./binary --profile stealth
 ```
 
 ## 🔧 Config PRO complète
@@ -243,7 +243,7 @@ Voir `config.pro.yaml` (300+ lignes) pour toutes les options :
 - AI + expert mode
 - Dashboard + logging + performance + security
 
-Copier vers `~/.r3con/config.yaml` et éditer.
+Copier vers `~/.dark-eye/config.yaml` et éditer.
 
 ## 📊 Comparaison v5.0 vs v5.1 PRO
 

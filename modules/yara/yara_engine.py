@@ -1,5 +1,5 @@
 """
-r3con - YARA Engine
+dark-eye - YARA Engine
 Pattern matching pour malware, backdoors, et vulnérabilités.
 Fonctionne avec ou sans la librairie YARA installée.
 Inclut une base de règles intégrée.
@@ -188,7 +188,7 @@ rule Mirai_Botnet
     meta:
         description = "Detects Mirai botnet strings"
         severity = "CRITICAL"
-        author = "r3con"
+        author = "dark-eye"
     strings:
         $s1 = "/bin/busybox"
         $s2 = "MIRAI"
@@ -203,7 +203,7 @@ rule Hardcoded_Credentials
     meta:
         description = "Hardcoded credentials in binary"
         severity = "CRITICAL"
-        author = "r3con"
+        author = "dark-eye"
     strings:
         $c1 = "admin:admin" nocase
         $c2 = "root:root"
@@ -218,7 +218,7 @@ rule Remote_Shell
     meta:
         description = "Remote shell setup strings"
         severity = "CRITICAL"
-        author = "r3con"
+        author = "dark-eye"
     strings:
         $s1 = "bash -i"
         $s2 = "/bin/bash -c"
@@ -232,7 +232,7 @@ rule SSL_Bypass
     meta:
         description = "SSL certificate validation bypass"
         severity = "HIGH"
-        author = "r3con"
+        author = "dark-eye"
     strings:
         $s1 = "verify=False"
         $s2 = "TrustAllCerts"
@@ -247,7 +247,7 @@ rule Private_Key_Material
     meta:
         description = "Embedded private key material"
         severity = "CRITICAL"
-        author = "r3con"
+        author = "dark-eye"
     strings:
         $p1 = "-----BEGIN RSA PRIVATE KEY-----"
         $p2 = "-----BEGIN PRIVATE KEY-----"
@@ -261,7 +261,7 @@ rule Ransomware_Strings
     meta:
         description = "Ransomware behavioral strings"
         severity = "CRITICAL"
-        author = "r3con"
+        author = "dark-eye"
     strings:
         $r1 = "YOUR FILES ARE ENCRYPTED" nocase
         $r2 = "bitcoin" nocase
@@ -275,7 +275,7 @@ rule Debug_Interface
     meta:
         description = "Debug/maintenance backdoor"
         severity = "HIGH"
-        author = "r3con"
+        author = "dark-eye"
     strings:
         $d1 = "BACKDOOR_KEY"
         $d2 = "debug_mode" nocase

@@ -42,9 +42,9 @@ coverage.xml
 .DS_Store
 Thumbs.db
 
-# r3con specific
+# dark-eye specific
 *.log
-r3con-runs/
+dark-eye-runs/
 fw_extracted/
 *.bin
 *.elf

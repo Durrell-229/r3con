@@ -1,5 +1,5 @@
 """
-r3con v5.2.0 PRO - Workspace Manager
+dark-eye v5.2.0 PRO - Workspace Manager
 Système d'espaces de travail intelligents, cloisonnés, fédérés et connectés
 
 Concepts:
@@ -83,7 +83,7 @@ class Workspace:
 
     def __init__(self, name: str, base_dir: Optional[Path] = None):
         self.name = name
-        self.base_dir = base_dir or Path.home() / ".r3con" / "workspaces"
+        self.base_dir = base_dir or Path.home() / ".dark-eye" / "workspaces"
         self.path = self.base_dir / name
         self.meta_path = self.path / "workspace.json"
         self.targets_path = self.path / "targets.json"
@@ -532,7 +532,7 @@ class WorkspaceManager:
     """Gestionnaire global des workspaces."""
 
     def __init__(self, base_dir: Optional[Path] = None):
-        self.base_dir = base_dir or Path.home() / ".r3con" / "workspaces"
+        self.base_dir = base_dir or Path.home() / ".dark-eye" / "workspaces"
         self.base_dir.mkdir(parents=True, exist_ok=True)
 
     def list_workspaces(self) -> List[Dict[str, Any]]:

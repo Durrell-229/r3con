@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
-# r3con 7.2.0 - installation complète reproductible
+# dark-eye 7.2.0 - installation complète reproductible
 # Usage: bash scripts/install_full.sh [options]
 set -Eeuo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VENV_DIR="${R3CON_VENV:-${PROJECT_ROOT}/.venv}"
+VENV_DIR="${DARK_EYE_VENV:-${PROJECT_ROOT}/.venv}"
 INSTALL_SYSTEM=1
 INSTALL_DOCKER=0
 INSTALL_EXTRA_TOOLS=1
 RUN_TESTS=1
 NONINTERACTIVE=0
 
-log() { printf '\033[1;36m[r3con]\033[0m %s\n' "$*"; }
-warn() { printf '\033[1;33m[r3con][WARN]\033[0m %s\n' "$*" >&2; }
-fail() { printf '\033[1;31m[r3con][ERROR]\033[0m %s\n' "$*" >&2; exit 1; }
+log() { printf '\033[1;36m[dark-eye]\033[0m %s\n' "$*"; }
+warn() { printf '\033[1;33m[dark-eye][WARN]\033[0m %s\n' "$*" >&2; }
+fail() { printf '\033[1;31m[dark-eye][ERROR]\033[0m %s\n' "$*" >&2; exit 1; }
 
 usage() {
     cat <<'EOF'
-Installation complète de r3con 7.2.0.
+Installation complète de dark-eye 7.2.0.
 
 Options:
   --no-system       Ne pas installer de paquets système avec apt/dnf/pacman.
@@ -31,7 +31,7 @@ Options:
 Exemples:
   bash scripts/install_full.sh
   bash scripts/install_full.sh --docker --yes
-  bash scripts/install_full.sh --no-system --venv ~/.venvs/r3con
+  bash scripts/install_full.sh --no-system --venv ~/.venvs/dark-eye
 EOF
 }
 
@@ -93,7 +93,7 @@ install_system_tools() {
         file binutils gdb strace ltrace xxd p7zip-full unzip gzip bzip2 xz-utils \
         libpcap-dev
 
-    # Ces paquets varient fortement selon les distributions. Leur absence ne bloque pas r3con.
+    # Ces paquets varient fortement selon les distributions. Leur absence ne bloque pas dark-eye.
     optional_install tshark tcpdump yara clamav upx-ucl
     if [[ "$INSTALL_DOCKER" -eq 1 ]]; then
         optional_install docker.io docker-compose-v2
@@ -114,27 +114,27 @@ install_python_environment() {
     # shellcheck disable=SC1091
     source "${VENV_DIR}/bin/activate"
     python -m pip install --upgrade pip setuptools wheel
-    log "Installation r3con avec tous les extras Python"
+    log "Installation dark-eye avec tous les extras Python"
     python -m pip install -e "${PROJECT_ROOT}[full,dev]"
 }
 
 configure_local_environment() {
-    mkdir -p "${HOME}/.r3con" "${HOME}/.r3con/cache" "${HOME}/.r3con/reports" \
-        "${HOME}/.r3con/sessions" "${HOME}/.r3con/workspaces" "${PROJECT_ROOT}/reports"
-    if [[ ! -f "${HOME}/.r3con/.env.example" ]]; then
-        cat > "${HOME}/.r3con/.env.example" <<'EOF'
-# Copier vers ~/.r3con/.env et remplir uniquement les variables nécessaires.
+    mkdir -p "${HOME}/.dark-eye" "${HOME}/.dark-eye/cache" "${HOME}/.dark-eye/reports" \
+        "${HOME}/.dark-eye/sessions" "${HOME}/.dark-eye/workspaces" "${PROJECT_ROOT}/reports"
+    if [[ ! -f "${HOME}/.dark-eye/.env.example" ]]; then
+        cat > "${HOME}/.dark-eye/.env.example" <<'EOF'
+# Copier vers ~/.dark-eye/.env et remplir uniquement les variables nécessaires.
 # Ne jamais commiter ce fichier avec de vraies clés.
 OPENAI_API_KEY=
 TOGETHER_API_KEY=
 VT_API_KEY=
-R3CON_NO_COLOR=0
+DARK_EYE_NO_COLOR=0
 EOF
     fi
 }
 
 print_tool_report() {
-    local tools=(python3 r3con file objdump readelf strings nm gdb strace ltrace tshark tcpdump yara docker radare2 rizin jadx apktool nuclei trivy kubectl terraform)
+    local tools=(python3 dark-eye file objdump readelf strings nm gdb strace ltrace tshark tcpdump yara docker radare2 rizin jadx apktool nuclei trivy kubectl terraform)
     printf '\n\033[1;35mOutils détectés\033[0m\n'
     local tool
     for tool in "${tools[@]}"; do
@@ -160,7 +160,7 @@ main() {
 
     # shellcheck disable=SC1091
     source "${VENV_DIR}/bin/activate"
-    log "Version installée: $(r3con --version 2>&1 | head -1)"
+    log "Version installée: $(dark-eye --version 2>&1 | head -1)"
     if [[ "$RUN_TESTS" -eq 1 ]]; then
         log "Exécution des tests"
         python -m pytest -q -rs

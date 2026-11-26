@@ -1,14 +1,14 @@
-# Modèle de fonctionnement r3con 7.4.0
+# Modèle de fonctionnement dark-eye 7.4.0
 
 ## Objet du document
 
-Ce document définit les concepts, les responsabilités et les limites de r3con 7.4.0. Il sert de référence avant l’ajout de nouvelles commandes ou d’une interface graphique. Une fonctionnalité qui ne respecte pas ce modèle doit être explicitement documentée comme une exception.
+Ce document définit les concepts, les responsabilités et les limites de dark-eye 7.4.0. Il sert de référence avant l’ajout de nouvelles commandes ou d’une interface graphique. Une fonctionnalité qui ne respecte pas ce modèle doit être explicitement documentée comme une exception.
 
 ## 1. Positionnement
 
-r3con est un orchestrateur local d’analyse de sécurité. Il coordonne des analyseurs internes, des outils externes optionnels et des sorties structurées. Il ne transforme pas automatiquement une indication en preuve et il ne remplace pas la validation humaine.
+dark-eye est un orchestrateur local d’analyse de sécurité. Il coordonne des analyseurs internes, des outils externes optionnels et des sorties structurées. Il ne transforme pas automatiquement une indication en preuve et il ne remplace pas la validation humaine.
 
-> **Règle générale :** r3con analyse des données fournies par l’opérateur et signale des observations, hypothèses et risques. L’opérateur reste responsable de l’autorisation, du périmètre et de l’interprétation.
+> **Règle générale :** dark-eye analyse des données fournies par l’opérateur et signale des observations, hypothèses et risques. L’opérateur reste responsable de l’autorisation, du périmètre et de l’interprétation.
 
 Le fonctionnement par défaut est **offline-first**. Une intégration distante ou un fournisseur IA doit être explicitement activé et doit apparaître dans les métadonnées du résultat.
 
@@ -17,13 +17,13 @@ Le fonctionnement par défaut est **offline-first**. Une intégration distante o
 | Concept | Définition | Durée de vie | Exemple |
 |---|---|---|---|
 | **Cible** | Fichier, répertoire, PCAP, APK, firmware, rapport ou projet soumis à l’analyse | Une commande ou un run | `./firmware.bin` |
-| **Run** | Exécution complète d’un pipeline d’analyse sur une ou plusieurs cibles | Jusqu’à la fin, avec reprise possible | `r3con scan ./program` |
-| **Workspace analytique** | Espace logique contenant cibles, résultats, notes et artefacts d’un sujet | Persistant sous `~/.r3con/` | `r3con workspace create firmware-lab` |
-| **Workspace d’exécution** | Répertoire privé temporaire utilisé par un processus externe | Jusqu’au nettoyage du job | `/tmp/r3con-workspaces/job-...` |
+| **Run** | Exécution complète d’un pipeline d’analyse sur une ou plusieurs cibles | Jusqu’à la fin, avec reprise possible | `dark-eye scan ./program` |
+| **Workspace analytique** | Espace logique contenant cibles, résultats, notes et artefacts d’un sujet | Persistant sous `~/.dark-eye/` | `dark-eye workspace create firmware-lab` |
+| **Workspace d’exécution** | Répertoire privé temporaire utilisé par un processus externe | Jusqu’au nettoyage du job | `/tmp/dark-eye-workspaces/job-...` |
 | **Job** | Processus externe lancé avec des limites et un identifiant | Jusqu’à sa fin ou son arrêt | `657b499d64f242c3` |
-| **Session** | Historique r3con conservant une sortie ou une interaction | Persistant selon la configuration | Session interactive ou rapport |
+| **Session** | Historique dark-eye conservant une sortie ou une interaction | Persistant selon la configuration | Session interactive ou rapport |
 | **Profil** | Ensemble de capacités et de limites adaptées à un domaine | Défini par la commande ou la configuration | `auto`, `full`, `firmware` |
-| **Adapter** | Code r3con qui traduit une capacité interne vers un outil externe | Fourni par le dépôt | Adaptateur `tshark`, `r2` ou `binwalk` |
+| **Adapter** | Code dark-eye qui traduit une capacité interne vers un outil externe | Fourni par le dépôt | Adaptateur `tshark`, `r2` ou `binwalk` |
 | **Fallback** | Analyse de remplacement utilisée lorsque l’outil spécialisé est absent | Présent dans le résultat | Parser interne au lieu de `radare2` |
 | **Finding** | Observation normalisée produite par une analyse | Persistant dans le rapport | Finding de sévérité `HIGH` |
 
@@ -31,12 +31,12 @@ Le fonctionnement par défaut est **offline-first**. Une intégration distante o
 
 ### 3.1 Analyse orchestrée
 
-Le mode orchestré est destiné aux audits reproductibles. r3con sélectionne des tâches, vérifie les outils disponibles, exécute les analyseurs, normalise les résultats et produit un rapport.
+Le mode orchestré est destiné aux audits reproductibles. dark-eye sélectionne des tâches, vérifie les outils disponibles, exécute les analyseurs, normalise les résultats et produit un rapport.
 
 Commande de référence :
 
 ```bash
-r3con scan TARGET --profile auto --explain-plan
+dark-eye scan TARGET --profile auto --explain-plan
 ```
 
 Le mode `--plan-only` ou `--dry-run` doit être utilisé avant une campagne importante. Il montre les tâches prévues sans lancer les processus d’analyse.
@@ -48,26 +48,26 @@ Le job contrôlé est destiné à une commande ponctuelle ou parallèle. Il util
 Commande de référence :
 
 ```bash
-r3con runtime run --timeout 120 outil --option valeur TARGET
+dark-eye runtime run --timeout 120 outil --option valeur TARGET
 ```
 
-Les arguments sont transmis sans shell implicite. Les opérateurs qui ont besoin d’un pipeline shell doivent le construire explicitement dans un environnement de laboratoire, et non contourner les contrôles de r3con.
+Les arguments sont transmis sans shell implicite. Les opérateurs qui ont besoin d’un pipeline shell doivent le construire explicitement dans un environnement de laboratoire, et non contourner les contrôles de dark-eye.
 
 Le réseau est désactivé ou refusé par défaut selon la capacité d’isolation de l’environnement. `--allow-network` constitue une exception de laboratoire et doit être justifiée dans le périmètre de l’audit.
 
 ### 3.3 Terminal interactif
 
-Le terminal interactif `r3con interactive` est une interface de commande persistante. Il conserve un contexte de cible, un historique et des jobs externes associés à la session.
+Le terminal interactif `dark-eye interactive` est une interface de commande persistante. Il conserve un contexte de cible, un historique et des jobs externes associés à la session.
 
 Commandes principales :
 
 ```text
-r3con> set target ./sample.bin
-r3con> run strings ./sample.bin
-r3con> jobs
-r3con> stop JOB_ID
-r3con> show options
-r3con> exit
+dark-eye> set target ./sample.bin
+dark-eye> run strings ./sample.bin
+dark-eye> jobs
+dark-eye> stop JOB_ID
+dark-eye> show options
+dark-eye> exit
 ```
 
 Le terminal interactif actuel gère des jobs batch. Un terminal PTY temps réel sera une extension distincte. Il ne doit pas être confondu avec `runtime run`, qui capture la sortie et rend le contrôle à la console.
@@ -91,7 +91,7 @@ Un run peut être `planned`, `running`, `ok`, `partial`, `unsupported`, `error`,
 
 ## 5. Politique de sécurité
 
-r3con applique les principes suivants :
+dark-eye applique les principes suivants :
 
 1. Une cible doit être autorisée par l’opérateur.
 2. Un outil externe absent ne doit pas être remplacé silencieusement par une commande non déclarée.
@@ -106,7 +106,7 @@ r3con applique les principes suivants :
 
 Chaque résultat doit idéalement préciser :
 
-- la version de r3con ;
+- la version de dark-eye ;
 - la cible et son empreinte lorsque cela est possible ;
 - le profil utilisé ;
 - les outils réellement disponibles ;
@@ -142,7 +142,7 @@ Un terminal PTY devra ajouter une séparation de permissions, un plafond de ress
 
 ## Références
 
-[1]: https://github.com/nsaagent120-droid/r3con "Dépôt officiel r3con"
+[1]: https://github.com/Durrell-229/r3con "Dépôt officiel dark-eye"
 [2]: https://click.palletsprojects.com/ "Documentation Click"
 [3]: https://docs.python.org/3/library/subprocess.html "Documentation Python subprocess"
 [4]: https://docs.python.org/3/library/resource.html "Documentation Python resource"

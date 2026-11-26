@@ -1,5 +1,5 @@
 """
-r3con v6.2 - Forensics Timeline PRO
+dark-eye v6.2 - Forensics Timeline PRO
 Timeline analysis from filesystem, logs, etc.
 """
 from __future__ import annotations

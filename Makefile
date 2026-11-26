@@ -48,10 +48,10 @@ publish: check-build ## Publish to PyPI (requires TWINE_USERNAME + TWINE_PASSWOR
 	$(PY) -m twine upload dist/*
 
 docker: ## Build Docker image
-	docker build -t r3con:$(VERSION) -t r3con:latest .
+	docker build -t dark-eye:$(VERSION) -t dark-eye:latest .
 
 docker-run: ## Run Docker image
-	docker run --rm -it r3con:latest r3con --help
+	docker run --rm -it dark-eye:latest dark-eye --help
 
 version: ## Show version
 	@echo $(VERSION)

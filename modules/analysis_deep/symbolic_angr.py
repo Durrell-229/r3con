@@ -1,5 +1,5 @@
 """
-r3con v7.1 - Symbolic Execution Engine PRO - angr integration
+dark-eye v7.1 - Symbolic Execution Engine PRO - angr integration
 Symbolic execution with angr + z3 for vulnerability detection
 """
 from __future__ import annotations

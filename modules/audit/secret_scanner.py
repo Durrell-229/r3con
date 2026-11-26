@@ -1,5 +1,5 @@
 """
-r3con v7.1 - Secret Scanner PRO
+dark-eye v7.1 - Secret Scanner PRO
 Trufflehog-like secret detection + entropy + verification
 """
 from __future__ import annotations

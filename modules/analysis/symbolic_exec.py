@@ -1,5 +1,5 @@
 """
-r3con - Symbolic Execution - Unified wrapper
+dark-eye - Symbolic Execution - Unified wrapper
 DEPRECATED: Use modules.analysis_deep.symbolic_exec instead
 This file now imports from analysis_deep for backward compatibility
 """

@@ -1,5 +1,5 @@
 """
-r3con v6.2 - Flow Analyzer PRO
+dark-eye v6.2 - Flow Analyzer PRO
 NetFlow-like analysis, beaconing, C2 detection, statistics
 """
 from __future__ import annotations

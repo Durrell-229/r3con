@@ -1,5 +1,5 @@
 """
-r3con v5.2.0 PRO - Workspace CLI
+dark-eye v5.2.0 PRO - Workspace CLI
 Espaces de travail intelligents, cloisonnés, fédérés et connectés
 
 Chaque workspace:
@@ -102,7 +102,7 @@ def ws_create(name, ws_type, profile, description, parent, tags, isolation, conf
             title=f"[bold green]Workspace créé: {name}[/]", border_style="green"
         ))
         info(f"Tous les 35+ outils restent accessibles, profil {ws.load_meta().get('profile')} prioritaire")
-        info(f"Utilise: r3con workspace info {name} --tools pour voir tous les outils dispo")
+        info(f"Utilise: dark-eye workspace info {name} --tools pour voir tous les outils dispo")
     except FileExistsError as e:
         raise click.ClickException(str(e))
     except Exception as e:
@@ -127,7 +127,7 @@ def ws_list(filter_type, tag, json_output):
         return
 
     if not workspaces:
-        info("Aucun workspace trouvé. Crée avec: r3con workspace create my-ws --type binary")
+        info("Aucun workspace trouvé. Crée avec: dark-eye workspace create my-ws --type binary")
         return
 
     t = Table(box=box.SIMPLE_HEAVY, title=f"Workspaces ({len(workspaces)})")
@@ -290,8 +290,8 @@ def ws_info(name, show_tools, json_output):
                 console.print(f"  [yellow]{found['key']}[/] {status} - {found.get('purpose','')[:60]} | {found.get('path') or 'non trouvé'}")
 
     console.print(f"\n[dim]Tous les 35+ outils restent accessibles via config override:[/]")
-    console.print(f"[dim]  r3con workspace create my-ws --type custom --config external_tools.enabled.ghidra=true[/]")
-    console.print(f"[dim]  r3con analyze-pro --workspace {name} ./binary --with-ghidra --chain[/]")
+    console.print(f"[dim]  dark-eye workspace create my-ws --type custom --config external_tools.enabled.ghidra=true[/]")
+    console.print(f"[dim]  dark-eye analyze-pro --workspace {name} ./binary --with-ghidra --chain[/]")
 
 @workspace.command("add-target")
 @click.argument("workspace_name")
@@ -534,15 +534,15 @@ def ws_notes(name, edit, add_text):
 
 @workspace.command("tmux")
 @click.argument("binary_path", required=False, type=click.Path(exists=True, dir_okay=False))
-@click.option("--session", default="r3con-lab", show_default=True, help="tmux session name")
+@click.option("--session", default="dark-eye-lab", show_default=True, help="tmux session name")
 @click.option("--dry-run", is_flag=True, help="Print plan without launching")
 def workspace_tmux(binary_path, session, dry_run):
     """Ancien workspace four-pane tmux (lab)."""
     tmux = shutil.which("tmux")
     target = binary_path or ""
-    commands = ["r3con interactive", (f"r2 -AA {target}" if target else "echo 'r2 pane: use r2 -AA ./binary'"), (f"gdb {target}" if target else "echo 'GDB pane: use gdb ./binary'"), "bash"]
+    commands = ["dark-eye interactive", (f"r2 -AA {target}" if target else "echo 'r2 pane: use r2 -AA ./binary'"), (f"gdb {target}" if target else "echo 'GDB pane: use gdb ./binary'"), "bash"]
     if dry_run:
-        console.print(Panel("\n".join(f"Pane {i + 1}: {cmd}" for i, cmd in enumerate(commands)), title="[bold cyan] r3con workspace tmux [/bold cyan]", border_style="cyan"))
+        console.print(Panel("\n".join(f"Pane {i + 1}: {cmd}" for i, cmd in enumerate(commands)), title="[bold cyan] dark-eye workspace tmux [/bold cyan]", border_style="cyan"))
         return
     if not tmux:
         raise click.ClickException("tmux requis pour four-pane workspace")

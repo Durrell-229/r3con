@@ -1,5 +1,5 @@
 """
-r3con - Dynamic Analysis Engine - FIXED VERSION
+dark-eye - Dynamic Analysis Engine - FIXED VERSION
 Fixes: De Bruijn pattern, RSP/stack offset, ASLR disable, sandbox, dynamic ROP ranges, safety checks
 """
 
@@ -696,7 +696,7 @@ class DynamicAnalyzer:
     def generate_gdb_script(self, mode: str = 'debug', breakpoints: List[str] = None) -> str:
         bp_str = "\n".join(f"break {shlex.quote(bp)}" for bp in (breakpoints or []))
         base = (
-            f"# r3con GDB script — mode: {mode}\n"
+            f"# dark-eye GDB script — mode: {mode}\n"
             f"# Binary: {self.binary}\n"
             f"# Framework: {self.framework}\n"
             f"# SECURITY: This script disables ASLR for analysis - use sandbox for untrusted binaries\n\n"
@@ -732,7 +732,7 @@ class DynamicAnalyzer:
             rop_str = f"\nrop_chain = flat(\n{chain_lines}\n)"
         return (
             f"#!/usr/bin/env python3\n"
-            f"# r3con Auto-generated exploit — {self.binary}\n"
+            f"# dark-eye Auto-generated exploit — {self.binary}\n"
             f"# WARNING: This is for authorized testing only\n"
             f"from pwn import *\n\n"
             f"binary  = ELF({shlex.quote(self.binary)})\n"

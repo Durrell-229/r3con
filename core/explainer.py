@@ -1,4 +1,4 @@
-"""Couche d'explication et de corrélation au-dessus des rapports r3con.
+"""Couche d'explication et de corrélation au-dessus des rapports dark-eye.
 
 Principes (contraintes de sécurité du projet) :
 
@@ -30,7 +30,7 @@ CONFIRMED_STATUSES = {"confirmed", "needs-review", "observation"}
 
 
 def load_report(path: str | Path) -> dict[str, Any]:
-    """Charge un rapport JSON r3con en tolérant les enveloppes multiples."""
+    """Charge un rapport JSON dark-eye en tolérant les enveloppes multiples."""
     p = Path(path)
     if not p.is_file():
         raise FileNotFoundError(f"rapport introuvable : {p}")
@@ -145,7 +145,7 @@ def explain_finding(payload: dict[str, Any], finding: dict[str, Any], *, ai: boo
 
     explanation = (
         f"Le finding '{finding.get('type') or finding.get('finding_type')}' a été produit par "
-        f"{finding.get('tool', 'r3con')} sur la cible {finding.get('target', 'inconnue')}. "
+        f"{finding.get('tool', 'dark-eye')} sur la cible {finding.get('target', 'inconnue')}. "
         f"Statut : {KIND_LABELS.get(kind, kind)}. "
         f"Sévérité {finding.get('severity', 'INFO')} (confiance {confidence:.2f}, "
         f"exploitabilité {finding.get('exploitability', 'unknown')})."
@@ -164,7 +164,7 @@ def explain_finding(payload: dict[str, Any], finding: dict[str, Any], *, ai: boo
         "exploitability": finding.get("exploitability", "unknown"),
         "target": finding.get("target", ""),
         "location": ", ".join(location_bits) or None,
-        "tool": f"{finding.get('tool', 'r3con')} {finding.get('tool_version', '')}".strip(),
+        "tool": f"{finding.get('tool', 'dark-eye')} {finding.get('tool_version', '')}".strip(),
         "references": references,
         "corroborated_by": list(corroborating or []),
         "recommendation": finding.get("recommendation") or "Aucune recommandation fournie par l'outil.",
@@ -191,7 +191,7 @@ def _ai_commentary(finding: dict[str, Any], explanation: dict[str, Any]) -> dict
         if not engine.is_online():
             return {"status": "skipped", "reason": "aucun fournisseur IA configuré ; l'analyse reste offline-first"}
         prompt = (
-            "Tu es un analyste sécurité. Commente ce finding r3con SANS inventer de fait. "
+            "Tu es un analyste sécurité. Commente ce finding dark-eye SANS inventer de fait. "
             "Cite uniquement les éléments fournis, signale les incertitudes.\n"
             + json.dumps({k: explanation.get(k) for k in
                           ("severity", "confidence", "kind_label", "tool", "citations", "uncertainty")},
@@ -209,7 +209,7 @@ def summarize_report(payload: dict[str, Any]) -> dict[str, Any]:
     summary = summarize_findings(findings)
     by_tool: dict[str, int] = {}
     for finding in findings:
-        tool = str(finding.get("tool", "r3con"))
+        tool = str(finding.get("tool", "dark-eye"))
         by_tool[tool] = by_tool.get(tool, 0) + 1
     corroborated = [f for f in findings
                     if "corroborated" in (f.get("tags") or []) or len((f.get("corroboration") or {}).get("tools") or []) > 1]
@@ -294,7 +294,7 @@ def ask_report(payload: dict[str, Any], question: str, *, ai: bool = False) -> d
         matched = [f for f in findings if ((f.get("references") or {}).get("cve"))]
         answer = f"{len(matched)} finding(s) référencent un identifiant CVE vérifiable."
     elif topic == "tools":
-        tools = sorted({str(f.get("tool", "r3con")) for f in findings})
+        tools = sorted({str(f.get("tool", "dark-eye")) for f in findings})
         answer = f"Outils ayant produit des findings : {', '.join(tools) or 'aucun'}."
     else:
         answer = ("Question sans filtre local correspondant. Filtres disponibles : corroborés, "

@@ -1,5 +1,5 @@
 """
-r3con - Crash Analyzer
+dark-eye - Crash Analyzer
 Analyse les crashes (core dumps, ASAN/UBSAN reports, GDB output)
 pour déterminer l'exploitabilité et le type de vulnérabilité.
 100% offline, sans dépendances externes.

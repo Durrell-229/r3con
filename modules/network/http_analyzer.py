@@ -1,5 +1,5 @@
 """
-r3con v6.2 - HTTP Analyzer PRO
+dark-eye v6.2 - HTTP Analyzer PRO
 HTTP traffic analysis, suspicious UAs, URIs, C2 detection, exfil
 """
 from __future__ import annotations

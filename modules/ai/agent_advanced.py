@@ -1,5 +1,5 @@
 """
-r3con v7.0 - Advanced AI Agent PRO
+dark-eye v7.0 - Advanced AI Agent PRO
 OODA loop (Observe, Orient, Decide, Act) with tool chaining + autonomous analysis
 """
 from __future__ import annotations

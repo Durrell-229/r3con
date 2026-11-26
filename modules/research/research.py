@@ -1,5 +1,5 @@
 """
-r3con - Research Modules - FIXED P3
+dark-eye - Research Modules - FIXED P3
 Fixes: input validation, rate limiting, regex safety, size limits
 """
 
@@ -221,7 +221,7 @@ class CVEMatcher:
         error = ""
         try:
             url = f"https://services.nvd.nist.gov/rest/json/cves/2.0?cveId={cve_id}"
-            req = urllib.request.Request(url, headers={"User-Agent": "r3con/5.0.1"})
+            req = urllib.request.Request(url, headers={"User-Agent": "dark-eye/5.0.1"})
             with urllib.request.urlopen(req, timeout=8) as resp:  # nosec B310 - endpoint NVD HTTPS contrôlé
                 data = json.loads(resp.read().decode())
                 vulns = data.get("vulnerabilities", [])

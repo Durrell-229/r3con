@@ -1,5 +1,5 @@
 """
-r3con v6.0 Titan-Omega - Orchestrator Classic (Legacy wrapper)
+dark-eye v6.0 Titan-Omega - Orchestrator Classic (Legacy wrapper)
 Maintained for backward compatibility, now delegates to UnifiedOrchestrator
 """
 from __future__ import annotations
@@ -83,7 +83,7 @@ except ImportError:
             self.max_bytes = max(1, max_mb) * 1024 * 1024
             self.max_workers = max(1, min(max_workers, 8))
             self.cache_enabled = cache
-            self.cache_dir = Path(cache_dir or str(Path.home() / ".cache" / "r3con"))
+            self.cache_dir = Path(cache_dir or str(Path.home() / ".cache" / "dark-eye"))
             self.target_hash = None
             self.started = time.time()
 

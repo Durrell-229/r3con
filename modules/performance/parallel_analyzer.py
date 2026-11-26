@@ -1,5 +1,5 @@
 """
-r3con - Parallel Analyzer - FIXED P2
+dark-eye - Parallel Analyzer - FIXED P2
 Fixes: symlink protection, binary detection, path validation, memory guard, thread-safe cache, timeouts
 """
 

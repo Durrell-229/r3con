@@ -28,7 +28,7 @@ def test_r2_default_and_ghidra_optin():
     if target is None:
         pytest.skip("aucun binaire ELF de test disponible (ls/cat introuvables)")
 
-    os.environ.pop("R3CON_ENABLE_GHIDRA", None)
+    os.environ.pop("DARK_EYE_ENABLE_GHIDRA", None)
     default = Orchestrator(target, profile="binary", timeout=30).run()
     assert "radare2" in default["plan"]
     assert "ghidra" not in default["plan"]

@@ -114,7 +114,7 @@ class ExternalNetworkAnalyzer:
         if not _validate_pcap_path(str(self.pcap)):
             return {"status": "invalid", "error": "invalid_pcap_path"}
 
-        with tempfile.TemporaryDirectory(prefix="r3con-zeek-") as outdir:
+        with tempfile.TemporaryDirectory(prefix="dark-eye-zeek-") as outdir:
             cmd = [exe, "-C", "-r", str(self.pcap)]
             try:
                 proc = subprocess.run(cmd, cwd=outdir, capture_output=True, text=True, timeout=self.timeout)

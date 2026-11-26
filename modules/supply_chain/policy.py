@@ -11,7 +11,7 @@ Format du fichier de politique ::
 
     {
       "advisories": [
-        {"id": "R3CON-0001", "cve": "CVE-2021-44228", "ecosystem": "maven",
+        {"id": "DARK-EYE-0001", "cve": "CVE-2021-44228", "ecosystem": "maven",
          "package": "org.apache.logging.log4j:log4j-core",
          "affected": "<2.17.1", "severity": "CRITICAL",
          "description": "Log4Shell : JNDI injection via Log4j2"}
@@ -28,19 +28,19 @@ from typing import Any
 
 # Amorces intégrées : identifiants publics vérifiables, comparisons heuristiques.
 BUILTIN_ADVISORIES: list[dict[str, Any]] = [
-    {"id": "r3con-seed-log4shell", "cve": "CVE-2021-44228", "ecosystem": "maven",
+    {"id": "dark-eye-seed-log4shell", "cve": "CVE-2021-44228", "ecosystem": "maven",
      "package": "org.apache.logging.log4j:log4j-core", "affected": "<2.17.1",
      "severity": "CRITICAL", "description": "Log4Shell : injection JNDI via Log4j2"},
-    {"id": "r3con-seed-log4shell-artifact", "cve": "CVE-2021-44228", "ecosystem": "maven",
+    {"id": "dark-eye-seed-log4shell-artifact", "cve": "CVE-2021-44228", "ecosystem": "maven",
      "package": "log4j-core", "affected": "<2.17.1",
      "severity": "CRITICAL", "description": "Log4Shell : injection JNDI via Log4j2"},
-    {"id": "r3con-seed-lodash-proto", "cve": "CVE-2021-23337", "ecosystem": "npm",
+    {"id": "dark-eye-seed-lodash-proto", "cve": "CVE-2021-23337", "ecosystem": "npm",
      "package": "lodash", "affected": "<4.17.21", "severity": "HIGH",
      "description": "Command injection via template() de lodash"},
-    {"id": "r3con-seed-requests-cred", "cve": "CVE-2018-18074", "ecosystem": "pip",
+    {"id": "dark-eye-seed-requests-cred", "cve": "CVE-2018-18074", "ecosystem": "pip",
      "package": "requests", "affected": "<2.20.0", "severity": "MEDIUM",
      "description": "Fuite de credentials netrc vers un proxy redirigé"},
-    {"id": "r3con-seed-openssl-loop", "cve": "CVE-2022-0778", "ecosystem": "cargo",
+    {"id": "dark-eye-seed-openssl-loop", "cve": "CVE-2022-0778", "ecosystem": "cargo",
      "package": "openssl", "affected": "<0.10.38", "severity": "HIGH",
      "description": "Boucle infinie BN_mod_sqrt (openssl-sys)"},
 ]
@@ -142,7 +142,7 @@ def check_component(component: dict[str, Any], advisories: list[dict], deny: lis
             "confidence": confidence,
             "status": "hypothesis",
             "exploitability": "unknown",
-            "tool": "r3con-supply-chain",
+            "tool": "dark-eye-supply-chain",
             "description": description,
             "recommendation": recommendation,
             "location": {"file": component.get("manifest", ""), "function": None},

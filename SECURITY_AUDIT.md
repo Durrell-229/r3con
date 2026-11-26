@@ -10,12 +10,12 @@ L’audit local de la release v5.0.0 n’a révélé aucune alerte Bandit de hau
 - La mise à jour SQL conserve une liste blanche de colonnes et des valeurs paramétrées.
 - Les scripts GDB générés sont privés (`0600`) au lieu d’être exécutables par tous.
 - Les campagnes AFL utilisent un répertoire temporaire privé créé par `tempfile` lorsqu’aucun dossier n’est fourni.
-- Les chemins `/tmp`, `/proc` et `/var/run` du module firmware sont des motifs recherchés dans l’image analysée, pas des fichiers temporaires utilisés par r3con.
+- Les chemins `/tmp`, `/proc` et `/var/run` du module firmware sont des motifs recherchés dans l’image analysée, pas des fichiers temporaires utilisés par dark-eye.
 - Les appels OSV et NVD sont limités à des endpoints HTTPS codés et contrôlés.
 
 ## Limites
 
-Les alertes Bandit de faible sévérité liées à l’usage légitime de sous-processus restent visibles en audit, car r3con exécute des outils locaux optionnels avec des listes d’arguments et des timeouts. Les résultats d’analyse de sécurité doivent toujours être validés dans le contexte de la cible.
+Les alertes Bandit de faible sévérité liées à l’usage légitime de sous-processus restent visibles en audit, car dark-eye exécute des outils locaux optionnels avec des listes d’arguments et des timeouts. Les résultats d’analyse de sécurité doivent toujours être validés dans le contexte de la cible.
 
 ---
 
@@ -23,7 +23,7 @@ Les alertes Bandit de faible sévérité liées à l’usage légitime de sous-p
 
 ## Runner dynamique isolé (`modules/dynamic/sandboxed_runner.py`)
 
-- Aucune exécution automatique : la CLI `r3con dynamic sandbox` affiche un **plan**
+- Aucune exécution automatique : la CLI `dark-eye dynamic sandbox` affiche un **plan**
   par défaut ; l'exécution réelle exige `--execute`.
 - Réseau désactivé par défaut, avec isolation réelle (`unshare -n`) testée avant
   l'exécution. Si le noyau/hôte ne permet pas cette isolation, l'exécution est
@@ -64,7 +64,7 @@ Les alertes Bandit de faible sévérité liées à l’usage légitime de sous-p
 
 ## Kill-switch hors ligne (`core/offline.py`)
 
-- `--offline` sur `r3con scan` (ou la variable `R3CON_OFFLINE=1`, ou la clé
+- `--offline` sur `dark-eye scan` (ou la variable `DARK_EYE_OFFLINE=1`, ou la clé
   `analysis.offline` de la configuration) désactive **toutes** les intégrations
   distantes : les lookup VirusTotal/MalwareBazaar/NVD renvoient
   `skipped/offline_mode` sans émettre de requête. Aucun hash de fichier n'est

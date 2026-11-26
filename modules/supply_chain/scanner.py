@@ -199,7 +199,7 @@ class SupplyChainScanner:
             findings.extend(self._scan_secrets(warnings))
 
         findings = normalize_findings(
-            findings, target=str(self.root), tool="r3con-supply-chain",
+            findings, target=str(self.root), tool="dark-eye-supply-chain",
             tool_version="unknown", provenance={"mode": "offline"},
         )
 
@@ -221,7 +221,7 @@ class SupplyChainScanner:
             target=str(self.root),
             offline=True,
             policy={"advisories": len(advisories), "deny_packages": len(deny),
-                     "builtin_only": self.policy_path is None, "source": self.policy_path or "r3con-builtin"},
+                     "builtin_only": self.policy_path is None, "source": self.policy_path or "dark-eye-builtin"},
             manifests_scanned=[c["manifest"] for c in components][:200],
             visited_entries=visited,
             components_summary={"total": len(components), "by_ecosystem": by_eco},

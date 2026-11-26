@@ -21,7 +21,7 @@ def _setup_readline():
     try:
         import readline
         import glob
-        history_file = Path(os.environ.get("R3CON_HISTORY", str(Path.home() / ".r3con_history")))
+        history_file = Path(os.environ.get("DARK_EYE_HISTORY", str(Path.home() / ".dark-eye_history")))
         try:
             readline.read_history_file(str(history_file))
         except FileNotFoundError:
@@ -69,15 +69,15 @@ def r2_command(binary_path, no_analysis):
 
 @click.command("workspace")
 @click.argument("binary_path", required=False, type=click.Path(exists=True, dir_okay=False))
-@click.option("--session", default="r3con-lab", show_default=True, help="tmux session name")
+@click.option("--session", default="dark-eye-lab", show_default=True, help="tmux session name")
 @click.option("--dry-run", is_flag=True, help="Print the four-pane plan without launching it")
 def workspace_command(binary_path, session, dry_run):
     import shutil
     tmux = shutil.which("tmux")
     target = binary_path or ""
-    commands = ["r3con interactive", (f"r2 -AA {target}" if target else "echo 'r2 pane: use r2 -AA ./binary'"), (f"gdb {target}" if target else "echo 'GDB pane: use gdb ./binary'"), "bash"]
+    commands = ["dark-eye interactive", (f"r2 -AA {target}" if target else "echo 'r2 pane: use r2 -AA ./binary'"), (f"gdb {target}" if target else "echo 'GDB pane: use gdb ./binary'"), "bash"]
     if dry_run:
-        console.print(Panel("\n".join(f"Pane {i + 1}: {cmd}" for i, cmd in enumerate(commands)), title="[bold cyan] r3con workspace [/bold cyan]", border_style="cyan"))
+        console.print(Panel("\n".join(f"Pane {i + 1}: {cmd}" for i, cmd in enumerate(commands)), title="[bold cyan] dark-eye workspace [/bold cyan]", border_style="cyan"))
         return
     if not tmux:
         raise click.ClickException("tmux is required for the four-pane workspace.")
@@ -159,7 +159,7 @@ def plugins_list():
 @click.argument("target", type=click.Path(exists=True, dir_okay=False))
 @click.option("--plugin", "plugin_names", multiple=True, help="Plugin name; repeat for several plugins.")
 @click.option("--timeout", default=60, show_default=True)
-@click.option("--output", default="./r3con-runs")
+@click.option("--output", default="./dark-eye-runs")
 def plugins_run(target, plugin_names, timeout, output):
     registry = default_registry()
     names = list(plugin_names) or ["file", "strings"]
@@ -220,7 +220,7 @@ def _help():
         "    [cyan]dynamic function <file> <fn>[/]  Analyze function\n"
         "    [cyan]dynamic crash <file>[/]    Local crash check\n\n"
         "  [dim]Commands are executed locally; use only authorized targets.[/]",
-        title="[bold] r3con Commands [/]", border_style="dim cyan", padding=(0,2)
+        title="[bold] dark-eye Commands [/]", border_style="dim cyan", padding=(0,2)
     ))
     console.print()
 
@@ -232,7 +232,7 @@ def interactive_mode(ctx):
     session = ctx.obj["session"]
     chat_history = []
     print_banner(boot=True)
-    console.print(Panel("Type [cyan]help[/] for commands. Execute [cyan]r2[/], [cyan]gdb[/], [cyan]analyze[/] and [cyan]dynamic[/] without restarting r3con.", title="[bold cyan] r3con console [/bold cyan]", border_style="cyan"))
+    console.print(Panel("Type [cyan]help[/] for commands. Execute [cyan]r2[/], [cyan]gdb[/], [cyan]analyze[/] and [cyan]dynamic[/] without restarting dark-eye.", title="[bold cyan] dark-eye console [/bold cyan]", border_style="cyan"))
     history = []
     state = {"target": None}
     # Les jobs locaux de la console suivent le même comportement que
@@ -242,7 +242,7 @@ def interactive_mode(ctx):
     runtime = ExecutionWorkspace(limits=WorkspaceLimits(strict_network=False))
     while True:
         try:
-            prompt_name = "r3con" + (f"({Path(state['target']).name})" if state["target"] else "")
+            prompt_name = "dark-eye" + (f"({Path(state['target']).name})" if state["target"] else "")
             prompt = click.style(prompt_name, fg="bright_cyan", bold=True) + click.style("> ", fg="cyan")
             user_input = input(prompt).strip()
         except (EOFError, KeyboardInterrupt):
@@ -342,7 +342,7 @@ def interactive_mode(ctx):
                 args.append(state["target"])
             # Import cli dynamically to avoid circular
             from cli.main import cli as root_cli
-            root_cli.main(args=["--no-banner", *args], prog_name="r3con", obj=ctx.obj, standalone_mode=False)
+            root_cli.main(args=["--no-banner", *args], prog_name="dark-eye", obj=ctx.obj, standalone_mode=False)
         except SystemExit:
             continue
         except click.ClickException as exc:

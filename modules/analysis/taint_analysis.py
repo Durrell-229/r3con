@@ -1,5 +1,5 @@
 """
-r3con - Taint Analysis Module
+dark-eye - Taint Analysis Module
 Tracks data flow from attacker-controlled sources to dangerous sinks.
 Identifies exploitable information flow paths.
 """

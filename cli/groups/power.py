@@ -1,13 +1,13 @@
 """High-level commands for repeatable, explainable security workflows.
 
-- ``r3con scan``            : analyse adaptative avec plan explicable, reprise,
+- ``dark-eye scan``            : analyse adaptative avec plan explicable, reprise,
                               cache versionné et porte de sévérité.
-- ``r3con tools doctor``    : diagnostic des outils externes + versions.
-- ``r3con reports compare`` : comparaison de deux rapports (ajoutés/supprimés/modifiés).
-- ``r3con compare``         : analyse différentielle de deux cibles (binaire/APK/…).
-- ``r3con explain``         : explication citée d'un finding, incertitudes incluses.
-- ``r3con summarize``       : résumé de risque d'un rapport.
-- ``r3con ask``             : questions/réponses corrélées, 100 % locales.
+- ``dark-eye tools doctor``    : diagnostic des outils externes + versions.
+- ``dark-eye reports compare`` : comparaison de deux rapports (ajoutés/supprimés/modifiés).
+- ``dark-eye compare``         : analyse différentielle de deux cibles (binaire/APK/…).
+- ``dark-eye explain``         : explication citée d'un finding, incertitudes incluses.
+- ``dark-eye summarize``       : résumé de risque d'un rapport.
+- ``dark-eye ask``             : questions/réponses corrélées, 100 % locales.
 """
 from __future__ import annotations
 
@@ -105,7 +105,7 @@ def _report_meta(reports: list[dict], started: float, targets_count: int, select
     limits = (reports[0].get("config_snapshot") or {}) if reports else {}
     durations = [r.get("duration_ms") for r in reports if isinstance(r.get("duration_ms"), (int, float))]
     return {
-        "r3con_version": __version__,
+        "dark-eye_version": __version__,
         "schema_version": SCHEMA_VERSION,
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "profile": selected,
@@ -132,7 +132,7 @@ def _print_plan(target: Path, report: dict) -> None:
         for entry in plan_details:
             state = "⏭  ignoré (outil absent)" if entry.get("skipped") else \
                 ("↩ repli interne" if entry.get("fallback") else "✓ disponible")
-            tool = entry.get("tool", "r3con")
+            tool = entry.get("tool", "dark-eye")
             reason = entry.get("reason", "")
             console.print(f"    - {entry.get('task'):<18} [{tool}] {state} — {reason}")
             if entry.get("install_hint") and entry.get("skipped"):
@@ -205,7 +205,7 @@ def scan_command(ctx, target, profile, timeout, workers, max_mb, no_cache, expla
                 progress_view.advance(task_id)
     if plan_only:
         if explain_plan or True:
-            section("R3CON SCAN — PLAN")
+            section("DARK-EYE SCAN — PLAN")
             for report in reports:
                 tgt = report.get("target") or {}
                 console.print(f"[cyan]{tgt.get('path', target)}[/cyan] — profil {report.get('profile')}")
@@ -217,7 +217,7 @@ def scan_command(ctx, target, profile, timeout, workers, max_mb, no_cache, expla
     payload["scan_meta"] = {"target_kind": _target_kind(target), "targets_count": len(targets), "duration_ms": round((time.perf_counter() - started) * 1000, 2), "profile_selected": selected}
     payload["report_meta"] = _report_meta(reports, started, len(targets), selected, _target_kind(target), str(resume) if resume else None)
     _write_json(json_output, payload)
-    section("R3CON SCAN")
+    section("DARK-EYE SCAN")
     info(f"Cible : {target} | Profil : {selected}")
     if explain_plan:
         _print_plan(target, payload if len(reports) == 1 else reports[0])
@@ -275,7 +275,7 @@ def doctor_command(json_output):
                "generated_utc": datetime.now(timezone.utc).isoformat()}
     console.print(f"\nDisponibles : {payload['available']}/{payload['total']}")
     if payload["available"] < payload["total"]:
-        info("r3con reste fonctionnel sans ces outils : les tâches concernées sont marquées "
+        info("dark-eye reste fonctionnel sans ces outils : les tâches concernées sont marquées "
              "« fallback » ou ignorées explicitement dans le plan.")
     _write_json(json_output, payload)
     return payload
@@ -291,7 +291,7 @@ def _module_available(name: str) -> bool:
 
 @click.group("reports")
 def reports_group():
-    """Comparer et inspecter les rapports r3con."""
+    """Comparer et inspecter les rapports dark-eye."""
 
 
 @reports_group.command("compare")
@@ -383,7 +383,7 @@ def compare_command(old_target, new_target, kind, fmt, output):
 @click.command("explain")
 @click.argument("finding_id")
 @click.option("--report", "report_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path),
-              help="Rapport JSON r3con à interroger")
+              help="Rapport JSON dark-eye à interroger")
 @click.option("--format", "fmt", type=click.Choice(["text", "json"]), default="text", show_default=True)
 @click.option("--ai", is_flag=True, help="Ajouter un commentaire IA (fournisseur configuré uniquement)")
 def explain_command(finding_id, report_path, fmt, ai):
@@ -435,7 +435,7 @@ def summarize_command(report_path, as_json):
     if as_json:
         click.echo(json.dumps(summary, ensure_ascii=False, indent=2, default=str))
         return summary
-    section("R3CON SUMMARIZE")
+    section("DARK-EYE SUMMARIZE")
     risk = summary["risk"]
     console.print(f"Score de risque : [bold]{risk['score']}/100[/bold] ({risk['rating']}) · "
                   f"{summary['total_findings']} finding(s) · confirmés {risk['confirmed']} · "
@@ -461,7 +461,7 @@ def ask_command(report_path, question, ai, as_json):
     if as_json:
         click.echo(json.dumps(answer, ensure_ascii=False, indent=2, default=str))
         return answer
-    section("R3CON ASK")
+    section("DARK-EYE ASK")
     console.print(f"[dim]Q:[/] {answer['question']}")
     console.print(f"[bold]R:[/] {answer['answer']}")
     if answer["citations"]:

@@ -65,7 +65,7 @@ def _functions(path: str) -> Dict[str, Dict[str, Any]]:
 def compare_binaries(old_path: str, new_path: str) -> Dict[str, Any]:
     """Compare two binaries - FIXED validation, limits."""
     if not _validate_binary_path(old_path) or not _validate_binary_path(new_path):
-        return make_result(Status.INVALID, engine="r3con.binary_diff", error="invalid_target_path")
+        return make_result(Status.INVALID, engine="dark-eye.binary_diff", error="invalid_target_path")
 
     old = Path(old_path)
     new = Path(new_path)
@@ -116,7 +116,7 @@ def compare_binaries(old_path: str, new_path: str) -> Dict[str, Any]:
         except Exception:
             pass
 
-        return make_result(Status.OK, engine="r3con.binary_diff", observations={
+        return make_result(Status.OK, engine="dark-eye.binary_diff", observations={
             "old": {"path": str(old)[:500], "function_count": len(old_functions)},
             "new": {"path": str(new)[:500], "function_count": len(new_functions)},
             "functions": {"added": added, "removed": removed, "changed": changed},
@@ -130,4 +130,4 @@ def compare_binaries(old_path: str, new_path: str) -> Dict[str, Any]:
         })
 
     except Exception as exc:
-        return make_result(Status.ERROR, engine="r3con.binary_diff", error=str(exc)[:500])
+        return make_result(Status.ERROR, engine="dark-eye.binary_diff", error=str(exc)[:500])

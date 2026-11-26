@@ -31,17 +31,18 @@ THEME_PRESETS = {
     "cyber": {"banner": "bold magenta", "accent": "bold cyan", "success": "bold green", "warning": "bold yellow", "critical": "bold red", "high": "bright_red", "medium": "bright_yellow", "low": "bright_cyan", "info": "cyan", "muted": "dim cyan", "label": "bright_cyan", "border": "cyan", "table_header": "bold cyan", "prompt": "bold magenta"},
     "amber": {"banner": "bold yellow", "accent": "bold yellow", "success": "bold green", "warning": "yellow", "critical": "bold red", "high": "red", "medium": "yellow", "low": "green", "info": "yellow", "muted": "dim yellow", "label": "yellow", "border": "yellow", "table_header": "bold yellow", "prompt": "bold yellow"},
     "mono": {"banner": "bold white", "accent": "bold white", "success": "bold white", "warning": "bold white", "critical": "bold white", "high": "white", "medium": "white", "low": "white", "info": "white", "muted": "dim white", "label": "white", "border": "white", "table_header": "bold white", "prompt": "bold white"},
+    "crimson": {"banner": "bold red", "accent": "bold bright_red", "success": "bold green", "warning": "bold yellow", "critical": "bold red", "high": "bright_red", "medium": "yellow", "low": "green", "info": "bright_red", "muted": "dim red", "label": "bright_red", "border": "red", "table_header": "bold red", "prompt": "bold red"},
 }
 
 def _make_theme(name=None):
-    selected = (name or os.environ.get("R3CON_THEME", "cyber")).lower()
+    selected = (name or os.environ.get("DARK_EYE_THEME", "cyber")).lower()
     return selected if selected in THEME_PRESETS else "cyber"
 
 THEME_NAME = _make_theme()
 THEME = Theme(THEME_PRESETS[THEME_NAME])
 
 def _no_color() -> bool:
-    return os.environ.get("R3CON_NO_COLOR", "").lower() in {"1", "true", "yes", "on"}
+    return os.environ.get("DARK_EYE_NO_COLOR", "").lower() in {"1", "true", "yes", "on"}
 
 console = Console(theme=THEME, no_color=_no_color())
 
@@ -52,12 +53,12 @@ def apply_theme(name):
     console = Console(theme=THEME, no_color=_no_color())
 
 BANNER = """\
- ██████╗ ██████╗  ██████╗ ██████╗ ███╗   ██╗
- ██╔══██╗╚════██╗██╔════╝██╔═══██╗████╗  ██║
- ██████╔╝ █████╔╝██║     ██║   ██║██╔██╗ ██║
- ██╔══██╗ ╚═══██╗██║     ██║   ██║██║╚██╗ ██║
- ██║  ██║██████╔╝╚██████╗╚██████╔╝██║ ╚████║
- ╚═╝  ╚═╝╚═════╝  ╚═════╝ ╚══════╝╚═╝  ╚═══╝\
+ ██████╗  █████╗ ██████╗ ██╗  ██╗    ███████╗██╗   ██╗███████╗
+ ██╔══██╗██╔══██╗██╔══██╗██║ ██╔╝    ██╔════╝╚██╗ ██╔╝██╔════╝
+ ██║  ██║███████║██████╔╝█████╔╝     █████╗   ╚████╔╝ █████╗
+ ██║  ██║██╔══██║██╔══██╗██╔═██╗     ██╔══╝    ╚██╔╝  ██╔══╝
+ ██████╔╝██║  ██║██║  ██║██║  ██╗    ███████╗   ██║   ███████╗
+ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝    ╚══════╝   ╚═╝   ╚══════╝\
  """
 
 SEV_STYLE = {
@@ -71,18 +72,18 @@ SEV_STYLE = {
 SEV_ORDER = ["CRITICAL", "HIGH", "MED", "MEDIUM", "LOW", "INFO"]
 
 def _animations_enabled() -> bool:
-    disabled = os.environ.get("R3CON_NO_ANIMATION", "").lower() in {"1", "true", "yes", "on"}
+    disabled = os.environ.get("DARK_EYE_NO_ANIMATION", "").lower() in {"1", "true", "yes", "on"}
     return bool(getattr(console, "is_terminal", False)) and not disabled and not os.environ.get("CI")
 
 def print_banner(boot: bool = True):
     console.print()
     title = Text(BANNER, style="banner")
-    subtitle = Text(f"v{VERSION}  ·  Binary  ·  APK  ·  Firmware  ·  Kernel  ·  Network", style="muted")
+    subtitle = Text(f"v{VERSION}  ·  Red Team  ·  Binary  ·  APK  ·  Firmware  ·  Kernel  ·  Network", style="muted")
     console.print(Panel(title, subtitle=subtitle, border_style="border", padding=(0, 2)))
     ai_engine = AIEngine()
     mode_str = "[green]ONLINE[/]" if ai_engine.is_online() else "[yellow]OFFLINE[/]"
-    console.print("  [bold cyan]R3CON[/]  [dim]local analysis orchestrator[/]  ·  AI: " + mode_str)
-    console.print("  [dim]r2 reverse[/] · [dim]GDB/pwndbg dynamic[/] · [dim]Ghidra opt-in[/]")
+    console.print("  [bold cyan]DARK-EYE[/]  [dim]offensive security orchestrator[/]  ·  AI: " + mode_str)
+    console.print("  [dim]recon[/] · [dim]attack surface[/] · [dim]payloads[/] · [dim]ATT&CK[/] · [dim]r2/GDB/Ghidra[/]")
     console.print()
     if boot:
         _boot(ai_engine.is_online())

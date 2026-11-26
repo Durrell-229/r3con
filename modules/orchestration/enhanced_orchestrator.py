@@ -1,5 +1,5 @@
 """
-r3con v6.0 Titan-Omega - Enhanced Orchestrator (Legacy wrapper)
+dark-eye v6.0 Titan-Omega - Enhanced Orchestrator (Legacy wrapper)
 Now delegates to UnifiedOrchestrator for clean architecture
 """
 from __future__ import annotations

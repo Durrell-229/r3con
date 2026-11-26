@@ -1,6 +1,6 @@
-# r3con v7.2.0 PRO - Configuration complète et puissante
-# Copier vers ~/.r3con/config.yaml pour personnaliser
-# Toutes les valeurs sont surchargeables via env: R3CON_ANALYSIS_TIMEOUT=300
+# dark-eye v7.2.0 PRO - Configuration complète et puissante
+# Copier vers ~/.dark-eye/config.yaml pour personnaliser
+# Toutes les valeurs sont surchargeables via env: DARK_EYE_ANALYSIS_TIMEOUT=300
 
 version: "7.2.0"
 profile: "auto"  # auto | quick | deep | full | binary | firmware | apk | network | bugbounty
@@ -276,7 +276,7 @@ external_tools:
     binwalk_misc: true
 
   paths:
-    # Chemins custom, surcharge via env R3CON_TOOL_<NAME>
+    # Chemins custom, surcharge via env DARK_EYE_TOOL_<NAME>
     # ghidra: "/opt/ghidra/support/analyzeHeadless"
     # jadx: "/opt/jadx/bin/jadx"
     # angr: null  # python lib
@@ -304,7 +304,7 @@ external_tools:
 # ── Reporting ──
 reporting:
   format: "md"                # md | html | json | sarif | all
-  output_dir: "~/.r3con/reports"
+  output_dir: "~/.dark-eye/reports"
   include_code_snippets: true
   include_cvss: true
   include_cwe: true
@@ -314,7 +314,7 @@ reporting:
   max_snippet_length: 500
   sarif:
     enabled: false
-    output: null              # ~/.r3con/reports/*.sarif
+    output: null              # ~/.dark-eye/reports/*.sarif
     version: "2.1.0"
   html:
     theme: "dark"             # dark | light | hacker
@@ -340,7 +340,7 @@ ai:
 
 # ── Expert mode ──
 expert_mode:
-  enabled: false              # export R3CON_EXPERT_MODE=true
+  enabled: false              # export DARK_EYE_EXPERT_MODE=true
   cvss_scoring: true
   attack_scenarios: true
   priority_matrix: true
@@ -356,7 +356,7 @@ dashboard:
   auto_refresh: 30
   auth: false
   auth_user: "admin"
-  # auth_pass: env R3CON_DASHBOARD_PASS
+  # auth_pass: env DARK_EYE_DASHBOARD_PASS
   max_upload_mb: 100
 
 # ── Profils prédéfinis ──
@@ -543,7 +543,7 @@ profiles:
 # ── Logging ──
 logging:
   level: "info"               # debug | info | warning | error | critical
-  file: null                  # ~/.r3con/r3con.log ou null pour stdout
+  file: null                  # ~/.dark-eye/dark-eye.log ou null pour stdout
   json: false                 # true = logs JSON
   max_size_mb: 10
   backup_count: 3
@@ -552,7 +552,7 @@ logging:
 # ── Performance ──
 performance:
   use_cache: true
-  cache_dir: "~/.cache/r3con"
+  cache_dir: "~/.cache/dark-eye"
   use_parallel: true
   max_memory_mb: 2048
   low_memory_mode: false      # true = désactive les gros outils

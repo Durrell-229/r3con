@@ -1,11 +1,11 @@
 """
-r3con v6.0 Titan-Omega - Analyze commands
+dark-eye v6.0 Titan-Omega - Analyze commands
 Classic + PRO unified with federated workspaces support
 
 Supports:
-- r3con analyze <target> --profile auto --workspace never/always/auto (legacy tmux)
-- r3con analyze <target> --ws <name|auto> --workspace-tags tag1,tag2 (new federated)
-- r3con analyze-pro <target> --profile auto --workspace auto|name --workspace-tags
+- dark-eye analyze <target> --profile auto --workspace never/always/auto (legacy tmux)
+- dark-eye analyze <target> --ws <name|auto> --workspace-tags tag1,tag2 (new federated)
+- dark-eye analyze-pro <target> --profile auto --workspace auto|name --workspace-tags
 - Directory targets: /home/pentagone/phase_1/lundi -> auto workspace + multi-file analysis
 """
 from __future__ import annotations
@@ -83,7 +83,7 @@ def _get_or_create_workspace(workspace_arg: str, target: str, profile: str, tags
                 workspace_arg,
                 ws_type=ws_type,
                 profile=profile if profile != "auto" else None,
-                description=f"{description_prefix} depuis {target} via r3con analyze",
+                description=f"{description_prefix} depuis {target} via dark-eye analyze",
                 tags=[t.strip() for t in tags.split(",") if t.strip()] if tags else [],
             )
             ok(f"Workspace auto-créé: {workspace_arg} | Type: {ws_type} | Profile: {ws_obj.load_meta().get('profile')}")
@@ -167,7 +167,7 @@ def analyze_command(target, profile, timeout, max_mb, workers, reverse_engine, w
         Path(json_output).write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
         console.print(f"Report written: {json_output}")
 
-    section("R3CON ORCHESTRATION")
+    section("DARK-EYE ORCHESTRATION")
     info(f"Target: {target} ({'dossier' if target_path.is_dir() else 'fichier'})")
     info(f"Profile: {result.get('profile', profile)}" + (f" | Workspace fédéré: {ws_name_for_save}" if ws_name_for_save else ""))
     for name, value in result.get("results", {}).items():
@@ -179,7 +179,7 @@ def analyze_command(target, profile, timeout, max_mb, workers, reverse_engine, w
     if ws_obj and ws_name_for_save:
         try:
             for t_path in targets_to_analyze:
-                ws_obj.add_target(t_path, tags=[t.strip() for t in workspace_tags.split(",") if t.strip()] if workspace_tags else [], notes=f"Analyzed via r3con analyze --profile {profile}")
+                ws_obj.add_target(t_path, tags=[t.strip() for t in workspace_tags.split(",") if t.strip()] if workspace_tags else [], notes=f"Analyzed via dark-eye analyze --profile {profile}")
             added = ws_obj.add_findings(all_findings, source=f"analyze:{profile}")
             for t_path, res in all_results.items():
                 artifact_path = ws_obj.artifacts_dir / f"{Path(t_path).name}_{int(time.time())}.json"
@@ -188,7 +188,7 @@ def analyze_command(target, profile, timeout, max_mb, workers, reverse_engine, w
                 except Exception:
                     pass
             ok(f"Résultats sauvegardés dans workspace {ws_name_for_save}: {len(targets_to_analyze)} targets, +{added} findings")
-            info(f"Voir: r3con workspace show {ws_name_for_save} | Outils: r3con workspace info {ws_name_for_save} --tools")
+            info(f"Voir: dark-eye workspace show {ws_name_for_save} | Outils: dark-eye workspace info {ws_name_for_save} --tools")
         except Exception as e:
             warn(f"Erreur sauvegarde workspace: {e}")
 
@@ -196,7 +196,7 @@ def analyze_command(target, profile, timeout, max_mb, workers, reverse_engine, w
     if workspace_mode == "always" or (workspace_mode == "auto" and result.get("profile", profile) in {"binary", "dynamic", "firmware", "network"}):
         try:
             from cli.groups.workspace import workspace_tmux
-            workspace_tmux.callback(primary_target, f"r3con-{result.get('profile', profile)}", False)
+            workspace_tmux.callback(primary_target, f"dark-eye-{result.get('profile', profile)}", False)
         except Exception:
             pass
 
@@ -309,7 +309,7 @@ def analyze_pro_command(target, profile, config_path, timeout, workers, max_mb, 
         Path(json_output).write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
         console.print(f"Report written: {json_output}")
 
-    section(f"R3CON PRO ORCHESTRATION - {profile.upper()}")
+    section(f"DARK-EYE PRO ORCHESTRATION - {profile.upper()}")
     target_info = result.get("target", {})
     if isinstance(target_info, dict):
         info(f"Target: {target_info.get('path', primary_target)} | Kind: {target_info.get('kind')} | Confidence: {target_info.get('confidence')}")
@@ -339,8 +339,8 @@ def analyze_pro_command(target, profile, config_path, timeout, workers, max_mb, 
                 except Exception:
                     pass
             ok(f"Résultats sauvegardés dans workspace {ws_name_for_save}: {len(targets_to_analyze)} targets, +{added} findings")
-            info(f"Voir: r3con workspace show {ws_name_for_save} | Outils: r3con workspace info {ws_name_for_save} --tools")
-            info(f"Partage: r3con workspace share {ws_name_for_save} <other_ws> --items findings,targets")
+            info(f"Voir: dark-eye workspace show {ws_name_for_save} | Outils: dark-eye workspace info {ws_name_for_save} --tools")
+            info(f"Partage: dark-eye workspace share {ws_name_for_save} <other_ws> --items findings,targets")
         except Exception as e:
             warn(f"Erreur sauvegarde workspace: {e}")
 

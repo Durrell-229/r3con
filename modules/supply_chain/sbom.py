@@ -12,11 +12,11 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any
 
-from core.__version__ import __version__ as R3CON_VERSION
+from core.__version__ import __version__ as DARK_EYE_VERSION
 
 CYCLONEDX_SPEC = "1.5"
 SPDX_VERSION = "SPDX-2.3"
-UUID_NS = uuid.uuid5(uuid.NAMESPACE_URL, "https://github.com/nsaagent120-droid/r3con")
+UUID_NS = uuid.uuid5(uuid.NAMESPACE_URL, "https://github.com/Durrell-229/r3con")
 
 
 def _timestamp(deterministic: bool) -> str:
@@ -55,9 +55,9 @@ def build_cyclonedx(components: list[dict], target: str, *, deterministic: bool 
             "bom-ref": ref,
             "scope": "required" if comp["scope"] == "runtime" else "optional",
             "properties": [
-                {"name": "r3con:source", "value": comp["source"]},
-                {"name": "r3con:manifest", "value": comp["manifest"]},
-                {"name": "r3con:ecosystem", "value": comp["ecosystem"]},
+                {"name": "dark-eye:source", "value": comp["source"]},
+                {"name": "dark-eye:manifest", "value": comp["manifest"]},
+                {"name": "dark-eye:ecosystem", "value": comp["ecosystem"]},
             ],
         })
     serial = uuid.uuid5(UUID_NS, f"sbom|{target}|{len(entries)}")
@@ -68,14 +68,14 @@ def build_cyclonedx(components: list[dict], target: str, *, deterministic: bool 
         "version": 1,
         "metadata": {
             "timestamp": _timestamp(deterministic),
-            "tools": [{"vendor": "r3con", "name": "r3con-supply-chain", "version": R3CON_VERSION}],
-            "component": {"type": "application", "name": target, "bom-ref": "r3con:target"},
+            "tools": [{"vendor": "dark-eye", "name": "dark-eye-supply-chain", "version": DARK_EYE_VERSION}],
+            "component": {"type": "application", "name": target, "bom-ref": "dark-eye:target"},
         },
         "components": entries,
         "externalReferences": [{
             "type": "build-system",
-            "url": "https://github.com/nsaagent120-droid/r3con",
-            "comment": "Généré localement par r3con (aucune donnée transmise).",
+            "url": "https://github.com/Durrell-229/r3con",
+            "comment": "Généré localement par dark-eye (aucune donnée transmise).",
         }],
     }
 
@@ -93,7 +93,7 @@ def build_spdx(components: list[dict], target: str, *, deterministic: bool = Fal
             continue
         seen.add(ref)
         counter += 1
-        spdx_id = f"SPDXRef-r3con-component-{counter}"
+        spdx_id = f"SPDXRef-dark-eye-component-{counter}"
         first_id = first_id or spdx_id
         packages.append({
             "SPDXID": spdx_id,
@@ -110,7 +110,7 @@ def build_spdx(components: list[dict], target: str, *, deterministic: bool = Fal
             }],
             "primaryPackagePurpose": "LIBRARY",
             "annotations": [{
-                "annotator": f"Tool: r3con-{R3CON_VERSION}",
+                "annotator": f"Tool: dark-eye-{DARK_EYE_VERSION}",
                 "annotationType": "OTHER",
                 "comment": f"ecosystem={comp['ecosystem']};source={comp['source']};manifest={comp['manifest']}",
             }],
@@ -120,16 +120,16 @@ def build_spdx(components: list[dict], target: str, *, deterministic: bool = Fal
             "relationshipType": "CONTAINS",
             "relatedSpdxElement": spdx_id,
         })
-    doc_ns = f"https://r3con.local/sbom/{uuid.uuid5(UUID_NS, f'spdx|{target}|{len(packages)}')}"
+    doc_ns = f"https://dark-eye.local/sbom/{uuid.uuid5(UUID_NS, f'spdx|{target}|{len(packages)}')}"
     return {
         "spdxVersion": SPDX_VERSION,
         "dataLicense": "CC0-1.0",
         "SPDXID": "SPDXRef-DOCUMENT",
-        "name": f"r3con-sbom-{uuid.uuid5(UUID_NS, target)}",
+        "name": f"dark-eye-sbom-{uuid.uuid5(UUID_NS, target)}",
         "documentNamespace": doc_ns,
         "creationInfo": {
             "created": _timestamp(deterministic),
-            "creators": [f"Tool: r3con-{R3CON_VERSION}"],
+            "creators": [f"Tool: dark-eye-{DARK_EYE_VERSION}"],
             "licenseListVersion": "3.22",
         },
         "packages": packages,

@@ -1,4 +1,4 @@
-"""Contrats communs de résultats pour les analyseurs r3con.
+"""Contrats communs de résultats pour les analyseurs dark-eye.
 
 Le module conserve les statuts d'exécution historiques et fournit un contrat
 Finding unique pour les observations de sécurité. Les helpers de normalisation
@@ -269,7 +269,7 @@ class Finding:
     exploitability: str = Exploitability.UNKNOWN.value
     target: str = ""
     target_hash: str = ""
-    tool: str = "r3con"
+    tool: str = "dark-eye"
     tool_version: str = "unknown"
     fallback: bool = False
     description: str = ""
@@ -332,7 +332,7 @@ class Finding:
 
     @classmethod
     def from_mapping(cls, value: Any, *, target: str = "", target_hash: str = "",
-                     tool: str = "r3con", tool_version: str = "unknown",
+                     tool: str = "dark-eye", tool_version: str = "unknown",
                      source_task: str = "", provenance: dict[str, Any] | None = None) -> Finding:
         if isinstance(value, cls):
             return value

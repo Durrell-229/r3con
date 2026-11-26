@@ -1,10 +1,10 @@
-# r3con v4.3.0 — Démarrage rapide
+# dark-eye v4.3.0 — Démarrage rapide
 
 ## Installation (2 minutes)
 
 ```bash
 # Depuis une copie locale du projet
-cd r3con_v4.3.0
+cd dark-eye_v4.3.0
 pip install click rich
 ```
 
@@ -12,26 +12,26 @@ pip install click rich
 
 ```bash
 # Auditer du code source
-r3con audit file ./code.c
+dark-eye audit file ./code.c
 
 # Analyser un APK Android
-r3con apk analyze ./app.apk
+dark-eye apk analyze ./app.apk
 
 # Analyser un firmware IoT
-r3con firmware analyze ./firmware.bin
+dark-eye firmware analyze ./firmware.bin
 
 # Analyser un binaire
-r3con disasm file ./binary
+dark-eye disasm file ./binary
 
 # Recherche 0day
-r3con research hypothesis ./target.c
+dark-eye research hypothesis ./target.c
 ```
 
 ## Activer l'Expert System (sans IA)
 
 ```bash
-export R3CON_EXPERT_MODE=true
-r3con audit file ./code.c
+export DARK_EYE_EXPERT_MODE=true
+dark-eye audit file ./code.c
 # → +CVSS, +CWE, +scénarios d'attaque, +priority matrix
 ```
 
@@ -57,9 +57,9 @@ export GROQ_API_KEY=gsk-...
 ## Toutes les options actives
 
 ```bash
-export R3CON_EXPERT_MODE=true
+export DARK_EYE_EXPERT_MODE=true
 export TOGETHER_API_KEY=...
-r3con audit file ./code.c
+dark-eye audit file ./code.c
 # → Analyse maximale
 ```
 
@@ -81,11 +81,11 @@ python -m pytest -q
 ## Aide
 
 ```bash
-r3con --help
-r3con audit --help
-r3con apk --help
-r3con firmware --help
-r3con research --help
+dark-eye --help
+dark-eye audit --help
+dark-eye apk --help
+dark-eye firmware --help
+dark-eye research --help
 ```
 
 ## Documentation complète

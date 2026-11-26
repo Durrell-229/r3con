@@ -1,5 +1,5 @@
 """
-r3con v7.2 - PCAP Parser PRO - Compatibility shim + real parser
+dark-eye v7.2 - PCAP Parser PRO - Compatibility shim + real parser
 Parses pcap via tshark/scapy/heuristic
 """
 from __future__ import annotations

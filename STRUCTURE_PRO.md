@@ -1,9 +1,9 @@
-# r3con v5.1.1 PRO Refactored - Audit Structure & Orchestration
+# dark-eye v5.1.1 PRO Refactored - Audit Structure & Orchestration
 
 ## 📊 État Final - Structure Modulaire (v5.1.1)
 
 ```
-r3con/
+dark-eye/
 ├── cli/
 │   ├── main.py (230L) - LEAN root, enregistre groupes ✅ EFFICACE
 │   ├── main_legacy.py (1986L) - backup monolithe
@@ -71,7 +71,7 @@ r3con/
 - **Efficace**: Import seulement ce qui est nécessaire, pas tout à chaque fois
 
 ### 2. Orchestrateurs Dupliqués → Unifié ✅ RÉSOLU
-- **Avant**: 3 orchestrateurs: r3con_core.py v4 legacy (410L) + orchestrator.py classic (467L) + enhanced (655L)
+- **Avant**: 3 orchestrateurs: dark-eye_core.py v4 legacy (410L) + orchestrator.py classic (467L) + enhanced (655L)
 - **Après**: `modules/orchestration/unified.py` PRO qui fusionne tout + pipeline
   - Détection cible avancée (ELF embedded, APK sig, printable ratio)
   - Plan basé sur profil + config + outils dispo + chaining
@@ -100,7 +100,7 @@ r3con/
 ### 4. Config Faible → Config Puissante ✅ RÉSOLU (v5.1.0)
 - **Couches**: defaults < YAML < env < CLI
 - **10 profils**: quick, deep, full, binary, firmware, apk, network, bugbounty, exploit, stealth
-- **300+ options**, validation, dot-notation, R3CON_* env overrides
+- **300+ options**, validation, dot-notation, DARK_EYE_* env overrides
 - **Efficace**: cache, lazy load, 1MB max YAML
 
 ### 5. 7 Outils → 35+ Outils ✅ RÉSOLU (v5.1.0)
@@ -139,13 +139,13 @@ r3con/
 ✅ config.pro.yaml 300+ options
 ✅ Tests 26 passés
 ⚠️ Reste: unifier analysis/ + analysis_deep/ symbolic_exec (mineur)
-⚠️ Reste: déprécier layers/ + r3con_core.py legacy (mineur, déjà isolé)
+⚠️ Reste: déprécier layers/ + dark-eye_core.py legacy (mineur, déjà isolé)
 ```
 
 ## 🔧 Phase 3 - Optimisations Futures (Optionnel)
 
 - [ ] Unifier `analysis/symbolic_exec.py` + `analysis_deep/symbolic_exec.py` → `analysis/symbolic.py`
-- [ ] Déprécier `layers/` et `r3con_core.py` avec warning (ou convertir en profils YAML)
+- [ ] Déprécier `layers/` et `dark-eye_core.py` avec warning (ou convertir en profils YAML)
 - [ ] Unifier cache: `incremental_cache.py` + `advanced_cache.py` → `core/cache.py`
 - [ ] Lazy loading partout (import dans fonctions)
 - [ ] Streaming pour gros fichiers
@@ -172,7 +172,7 @@ r3con/
 - ✅ 100% offline par défaut, IA optionnelle
 - ✅ Installation pro PyPI + Docker
 - ✅ Documentation CAPABILITIES_PRO.md + STRUCTURE_PRO.md
-- ✅ Exemples concrets: `r3con analyze-pro --profile full ./binary --chain --use-pipeline`
+- ✅ Exemples concrets: `dark-eye analyze-pro --profile full ./binary --chain --use-pipeline`
 
 **Verdict Final**: Structure PRO modulaire, orchestration efficace avec pipeline, outil utile et puissant. Prêt pour production.
 
@@ -180,27 +180,27 @@ r3con/
 
 ```bash
 # Config puissante
-r3con config show --profile full
-r3con config profiles
-r3con config env
+dark-eye config show --profile full
+dark-eye config profiles
+dark-eye config env
 
 # Tools 35+ avec chaining
-r3con tools summary
-r3con tools check checksec
-r3con tools enhanced ./binary --profile binary
+dark-eye tools summary
+dark-eye tools check checksec
+dark-eye tools enhanced ./binary --profile binary
 
 # Analyze PRO avec pipeline
-r3con analyze-pro ./binary --profile full --chain --use-pipeline
-r3con analyze-pro ./firmware.bin --profile firmware --timeout 300 --workers 4
-r3con analyze-pro ./app.apk --profile apk --with-jadx --json-output report.json
+dark-eye analyze-pro ./binary --profile full --chain --use-pipeline
+dark-eye analyze-pro ./firmware.bin --profile firmware --timeout 300 --workers 4
+dark-eye analyze-pro ./app.apk --profile apk --with-jadx --json-output report.json
 
 # Modular groups
-r3con disasm file ./binary --function main
-r3con audit file ./src.c --depth full
-r3con firmware analyze ./fw.bin
-r3con apk analyze ./app.apk
-r3con network analyze ./capture.pcap --engine all
+dark-eye disasm file ./binary --function main
+dark-eye audit file ./src.c --depth full
+dark-eye firmware analyze ./fw.bin
+dark-eye apk analyze ./app.apk
+dark-eye network analyze ./capture.pcap --engine all
 
 # Benchmark pipeline
-r3con benchmark ./binary --profile quick --runs 5
+dark-eye benchmark ./binary --profile quick --runs 5
 ```

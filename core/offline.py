@@ -1,7 +1,7 @@
-"""Kill-switch hors ligne global pour r3con.
+"""Kill-switch hors ligne global pour dark-eye.
 
 Priorité :
-1. variable d'environnement ``R3CON_OFFLINE`` (valeurs vraies : 1/true/yes/on) ;
+1. variable d'environnement ``DARK_EYE_OFFLINE`` (valeurs vraies : 1/true/yes/on) ;
 2. clé de configuration ``analysis.offline``.
 
 Utilisé par les appelants distants (VirusTotal, MalwareBazaar, NVD, enrichissement
@@ -18,7 +18,7 @@ _TRUTHY = {"1", "true", "yes", "on", "force"}
 
 def is_offline() -> bool:
     """Vrai si l'environnement ou la configuration impose le mode hors ligne."""
-    value = os.environ.get("R3CON_OFFLINE", "").strip().lower()
+    value = os.environ.get("DARK_EYE_OFFLINE", "").strip().lower()
     if value:
         return value in _TRUTHY
     try:
@@ -34,5 +34,5 @@ def offline_payload(source: str) -> dict[str, Any]:
         "status": "skipped",
         "source": source,
         "reason": "offline_mode",
-        "hint": "requêtes distantes désactivées (R3CON_OFFLINE ou analysis.offline)",
+        "hint": "requêtes distantes désactivées (DARK_EYE_OFFLINE ou analysis.offline)",
     }

@@ -1,6 +1,6 @@
-# r3con 7.4.0 — Security Research Toolkit
+# dark-eye 8.0.0 — Red Team Security Toolkit
 
-> Outil modulaire de recherche en sécurité pour l’audit de code, les binaires, les APK, les firmwares, les réseaux, les malwares, les conteneurs et les rapports.
+> Outil modulaire de recherche en sécurité et de red teaming pour l’audit de code, les binaires, les APK, les firmwares, les réseaux, les malwares, les conteneurs et les rapports.
 
 [![Python 3.9–3.13](https://img.shields.io/badge/python-3.9%E2%80%933.13-blue.svg)](https://www.python.org/)
 [![Tests](https://img.shields.io/badge/tests-121%20passed%2C%203%20skipped-brightgreen.svg)](tests/)
@@ -8,7 +8,7 @@
 
 ## Statut de la release
 
-La version **7.4.0** est la version stable courante. Elle ajoute la console interactive colorée `r3con>`, les jobs d’outils externes dans des workspaces bornés, la commande `runtime`, la documentation opérationnelle par domaine et les tests de stabilité associés.
+La version **7.4.0** est la version stable courante. Elle ajoute la console interactive colorée `dark-eye>`, les jobs d’outils externes dans des workspaces bornés, la commande `runtime`, la documentation opérationnelle par domaine et les tests de stabilité associés.
 
 La version **7.3.0** ajoute le contrat de finding v2.1 (localisation, exploitabilité,
 références CWE/CVE/ATT&CK, corroboration multi-outils), la détection unifiée des cibles,
@@ -38,8 +38,8 @@ La release **7.4.0** est la version stable courante ; elle prolonge la base 7.3.
 ## Installation recommandée
 
 ```bash
-git clone https://github.com/nsaagent120-droid/r3con.git
-cd r3con
+git clone https://github.com/Durrell-229/r3con.git
+cd dark-eye
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install --upgrade pip
@@ -68,8 +68,8 @@ python -m pip install -e '.[dev]'
 Vérification :
 
 ```bash
-r3con --version
-r3con --help
+dark-eye --version
+dark-eye --help
 python -m pytest -q
 ```
 
@@ -77,32 +77,32 @@ python -m pytest -q
 
 ```bash
 # Audit de code source
-r3con audit file ./src/vulnerable.c --report
+dark-eye audit file ./src/vulnerable.c --report
 
 # Analyse récursive
-r3con audit dir ./src --recursive --report
+dark-eye audit dir ./src --recursive --report
 
 # Binaire
-r3con disasm file ./program --arch auto
-r3con disasm strings ./program --min-len 6
+dark-eye disasm file ./program --arch auto
+dark-eye disasm strings ./program --min-len 6
 
 # APK et firmware
-r3con apk analyze ./application.apk --report
-r3con firmware analyze ./firmware.bin --report
+dark-eye apk analyze ./application.apk --report
+dark-eye firmware analyze ./firmware.bin --report
 
 # PCAP et malware
-r3con network analyze ./capture.pcap
-r3con malware analyze ./sample --profile full
+dark-eye network analyze ./capture.pcap
+dark-eye malware analyze ./sample --profile full
 
 # Vérifier les outils disponibles
-r3con tools status
+dark-eye tools status
 
 # v7.3 : plan explicable, supply chain, différentiel, explication citée
-r3con scan ./program --profile auto --explain-plan
-r3con supply-chain scan ./project --sbom cyclonedx --dependencies --secrets --report supply-chain.json
-r3con compare ./old.apk ./new.apk --format md --output diff.md
-r3con explain FINDING_ID --report report.json
-r3con ask report.json "Quels risques sont corroborés par plusieurs outils ?"
+dark-eye scan ./program --profile auto --explain-plan
+dark-eye supply-chain scan ./project --sbom cyclonedx --dependencies --secrets --report supply-chain.json
+dark-eye compare ./old.apk ./new.apk --format md --output diff.md
+dark-eye explain FINDING_ID --report report.json
+dark-eye ask report.json "Quels risques sont corroborés par plusieurs outils ?"
 ```
 
 Toutes les fonctions v7.4 sont offline-first : aucun fichier, secret ou donnée n'est
@@ -118,7 +118,7 @@ Les résultats distinguent sévérité, confiance, provenance et statut de revue
 
 ## Configuration et données locales
 
-Les fichiers de configuration principaux sont `config.yaml` et `config.pro.yaml`. Le stockage local par défaut se trouve sous `~/.r3con/`, notamment pour la base SQLite, les rapports, le cache et les sessions. Les variables `R3CON_*` peuvent remplacer les valeurs de configuration. Utilisez `r3con config --help` pour voir les commandes disponibles.
+Les fichiers de configuration principaux sont `config.yaml` et `config.pro.yaml`. Le stockage local par défaut se trouve sous `~/.dark-eye/`, notamment pour la base SQLite, les rapports, le cache et les sessions. Les variables `DARK_EYE_*` peuvent remplacer les valeurs de configuration. Utilisez `dark-eye config --help` pour voir les commandes disponibles.
 
 ## Développement et release
 
@@ -148,6 +148,6 @@ La CI GitHub exécute la compilation, les tests, Ruff, Pyflakes, Bandit et la co
 
 Ce projet est distribué sous licence MIT. Voir [LICENSE](LICENSE).
 
-[1]: https://github.com/nsaagent120-droid/r3con "Dépôt officiel r3con"
+[1]: https://github.com/Durrell-229/r3con "Dépôt officiel dark-eye"
 [2]: https://click.palletsprojects.com/ "Documentation Click"
 [3]: https://docs.pytest.org/ "Documentation pytest"

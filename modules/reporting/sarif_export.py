@@ -1,5 +1,5 @@
 """
-r3con - SARIF Export Module - FIXED P2
+dark-eye - SARIF Export Module - FIXED P2
 Fixes: version, path normalization, deduplication, size limits
 """
 
@@ -12,7 +12,7 @@ from typing import List, Dict, Optional
 SARIF_VERSION = "2.1.0"
 SARIF_SCHEMA = "https://schemastore.azurewebsites.net/schemas/json/sarif-2.1.0-rtm.5.json"
 
-# Mapping severity r3con → SARIF
+# Mapping severity dark-eye → SARIF
 SEVERITY_MAP = {
     "CRITICAL": "error",
     "HIGH": "error",
@@ -36,7 +36,7 @@ TOOL_VERSION = "5.0.2-fixed-p2"
 
 
 class SARIFExporter:
-    """Export r3con findings to SARIF format - FIXED.
+    """Export dark-eye findings to SARIF format - FIXED.
 
     v7.3 : la version du driver suit ``core.__version__`` (fini le numéro
     codé en dur) et un bloc ``metadata`` optionnel (hash de cible, profil,
@@ -45,13 +45,13 @@ class SARIFExporter:
     """
 
     def __init__(self, metadata: Optional[Dict] = None):
-        self.tool_name = "r3con"
+        self.tool_name = "dark-eye"
         try:
             from core.__version__ import __version__ as _ver
             self.tool_version = _ver
         except ImportError:
             self.tool_version = TOOL_VERSION
-        self.tool_url = "https://github.com/nsaagent120-droid/r3con"
+        self.tool_url = "https://github.com/Durrell-229/r3con"
         self.metadata = metadata or {}
 
     def export(self, findings: List[Dict],
@@ -69,12 +69,12 @@ class SARIFExporter:
 
         # Determine output path with validation
         if not output_path:
-            reports_dir = Path.home() / ".r3con" / "reports"
+            reports_dir = Path.home() / ".dark-eye" / "reports"
             reports_dir.mkdir(parents=True, exist_ok=True)
             ts = datetime.now().strftime("%Y%m%d_%H%M%S")
             # Sanitize target for filename
             safe_target = "".join(c if c.isalnum() or c in "-_" else "_" for c in Path(target).name)[:50]
-            output_path = str(reports_dir / f"r3con_{safe_target}_{ts}.sarif")
+            output_path = str(reports_dir / f"dark-eye_{safe_target}_{ts}.sarif")
         else:
             # Validate output path
             if len(output_path) > 1024 or ".." in output_path:
@@ -145,13 +145,13 @@ class SARIFExporter:
                     "invocations": [
                         {
                             "executionSuccessful": True,
-                            "commandLine": f"r3con audit {target}",
+                            "commandLine": f"dark-eye audit {target}",
                             "startTimeUtc": datetime.now(timezone.utc).isoformat(),
                             "endTimeUtc": datetime.now(timezone.utc).isoformat(),
                         }
                     ],
                     "properties": {
-                        "r3con_version": self.tool_version,
+                        "dark-eye_version": self.tool_version,
                         "total_findings": len(findings),
                         **{k: v for k, v in self.metadata.items()
                            if k in {"target_hash", "sha256", "profile", "duration_ms",
@@ -318,7 +318,7 @@ class SARIFExporter:
         """Convert vulnerability type to rule ID."""
         # Sanitize
         clean = "".join(c if c.isalnum() or c in "-_ " else "" for c in vuln_type)
-        return "R3CON-" + clean.upper().replace(" ", "-").replace("/", "-")[:30]
+        return "DARK-EYE-" + clean.upper().replace(" ", "-").replace("/", "-")[:30]
 
     def _normalize_path(self, path: str) -> str:
         """Normalize file path for SARIF - FIXED to not break absolute paths."""

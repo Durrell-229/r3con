@@ -1,5 +1,5 @@
 """
-r3con - Kernel Pattern Scanner
+dark-eye - Kernel Pattern Scanner
 Detects kernel-specific vulnerability patterns.
 """
 

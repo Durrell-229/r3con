@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-r3con Multi-AI Example
+dark-eye Multi-AI Example
 Demonstrate communication with multiple local AI models simultaneously.
 """
 
@@ -81,7 +81,7 @@ def example_3_compare_analysis():
 def main():
     """Run examples."""
     print("""
-    r3con Multi-AI Integration Examples
+    dark-eye Multi-AI Integration Examples
     Communicate with multiple local AI models simultaneously
     """)
     

@@ -1,5 +1,5 @@
 """
-r3con v6.2 - Network Analysis Domain PRO
+dark-eye v6.2 - Network Analysis Domain PRO
 Protocol, threat, flow, DNS, TLS, HTTP analyzers + external tools
 """
 from .protocol_analyzer import ProtocolAnalyzer

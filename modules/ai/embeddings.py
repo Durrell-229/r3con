@@ -1,5 +1,5 @@
 """
-r3con v7.2 - ML Embeddings Engine PRO
+dark-eye v7.2 - ML Embeddings Engine PRO
 TF-IDF + sentence-transformers + cosine similarity for RAG
 Offline-first with fallback
 """

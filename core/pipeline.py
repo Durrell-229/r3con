@@ -1,5 +1,5 @@
 """
-r3con v5.1.0 PRO - Unified Pipeline
+dark-eye v5.1.0 PRO - Unified Pipeline
 Pipeline efficace avec graphe de dépendances, caching intelligent, et streaming
 """
 from __future__ import annotations

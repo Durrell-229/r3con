@@ -1,5 +1,5 @@
 """
-r3con - Session Manager
+dark-eye - Session Manager
 Persistent analysis history across runs.
 """
 
@@ -8,7 +8,7 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
-SESSION_DIR = Path.home() / ".r3con" / "sessions"
+SESSION_DIR = Path.home() / ".dark-eye" / "sessions"
 
 
 class SessionManager:

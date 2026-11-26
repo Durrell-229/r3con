@@ -16,7 +16,7 @@ from modules.network.protocol_analyzer import ProtocolAnalyzer
 def _build_synthetic_pcap(path: Path, n_packets: int = 5) -> None:
     """Genere un PCAP Ethernet/IPv4/TCP minimal mais valide, sans
     dependance externe (pas de scapy) — remplace le pcap fixe attendu
-    sur la machine d'origine (/home/ubuntu/r3con_audit/sample.pcap,
+    sur la machine d'origine (/home/ubuntu/dark-eye_audit/sample.pcap,
     absent de cette archive)."""
     global_header = struct.pack("<IHHiIII", 0xA1B2C3D4, 2, 4, 0, 0, 65535, 1)
     packets = bytearray()

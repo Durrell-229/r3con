@@ -1,5 +1,5 @@
 """
-r3con v6.0 - Fuzzing Adapters
+dark-eye v6.0 - Fuzzing Adapters
 Adapters pour AFL++, libFuzzer, honggfuzz, Radamsa
 """
 from __future__ import annotations
@@ -58,7 +58,7 @@ class AFLAdapter(FuzzingAdapterBase):
             "resume_note": state["note"],
             "limits": {"timeout_ms": timeout_ms, "memory_mb": memory_mb,
                        "max_runtime_s": max_runtime_s},
-            "note": "Lance manuellement pour fuzzing continu. Pour test rapide, utilise r3con fuzzing corpus --generate",
+            "note": "Lance manuellement pour fuzzing continu. Pour test rapide, utilise dark-eye fuzzing corpus --generate",
         }
 
 class HonggfuzzAdapter(FuzzingAdapterBase):

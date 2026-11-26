@@ -1,6 +1,6 @@
-# r3con v7.2.0 PRO - Configuration puissante et complète
-# Copier vers ~/.r3con/config.yaml pour personnaliser
-# Surcharges env: R3CON_ANALYSIS_TIMEOUT=300, R3CON_TOOL_GHIDRA=/opt/ghidra/...
+# dark-eye v7.2.0 PRO - Configuration puissante et complète
+# Copier vers ~/.dark-eye/config.yaml pour personnaliser
+# Surcharges env: DARK_EYE_ANALYSIS_TIMEOUT=300, DARK_EYE_TOOL_GHIDRA=/opt/ghidra/...
 # Voir config.pro.yaml pour toutes les options
 
 version: "7.2.0"
@@ -109,7 +109,7 @@ external_tools:
 
 reporting:
   format: "md"
-  output_dir: "~/.r3con/reports"
+  output_dir: "~/.dark-eye/reports"
   include_cvss: true
   include_cwe: true
 

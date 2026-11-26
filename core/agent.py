@@ -1,5 +1,5 @@
 """
-r3con v6.0 Titan-Omega - Autonomous Agent PRO
+dark-eye v6.0 Titan-Omega - Autonomous Agent PRO
 Agent autonome qui enchaîne outils, décide next steps, génère hypothèses, auto-exploit
 
 Features:

@@ -1,4 +1,4 @@
-"""Fondation des plugins et workflows r3con.
+"""Fondation des plugins et workflows dark-eye.
 
 Les plugins sont des adaptateurs autour d'outils locaux spécialisés. Ils
 n'installent rien, n'utilisent jamais un shell implicite et renvoient des
@@ -177,7 +177,7 @@ def result_fingerprint(finding: Dict[str, Any]) -> str:
     return hashlib.sha256(key.encode()).hexdigest()[:16]
 
 
-def save_run(result: Dict[str, Any], output_dir: str = "./r3con-runs") -> str:
+def save_run(result: Dict[str, Any], output_dir: str = "./dark-eye-runs") -> str:
     path = Path(output_dir)
     path.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime("%Y%m%d-%H%M%S")

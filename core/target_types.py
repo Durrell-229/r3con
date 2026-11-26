@@ -3,7 +3,7 @@
 Source unique de vérité pour classer une cible avant orchestration :
 ELF, PE, Mach-O, APK, firmware, PCAP, code source, archive et conteneur.
 La détection renvoie des ``indicators`` explicables affichés par
-``r3con scan --explain-plan`` et jamais aucune donnée n'est envoyée
+``dark-eye scan --explain-plan`` et jamais aucune donnée n'est envoyée
 ailleurs que sur le disque local.
 """
 from __future__ import annotations

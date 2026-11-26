@@ -1,8 +1,8 @@
-# Release stable r3con 7.2.0
+# Release stable dark-eye 7.2.0
 
 ## Décision de release
 
-r3con 7.2.0 est la version stable de la branche principale. La stabilité signifie que l’installation minimale, la CLI, les chemins de fallback, les contrats de résultats et les tests de régression sont maintenus. Les intégrations externes et les extras Python restent optionnels et peuvent avoir des contraintes propres à leur version.
+dark-eye 7.2.0 est la version stable de la branche principale. La stabilité signifie que l’installation minimale, la CLI, les chemins de fallback, les contrats de résultats et les tests de régression sont maintenus. Les intégrations externes et les extras Python restent optionnels et peuvent avoir des contraintes propres à leur version.
 
 ## Validation effectuée
 
@@ -11,7 +11,7 @@ r3con 7.2.0 est la version stable de la branche principale. La stabilité signif
 | Compilation `python -m compileall -q .` | Réussie |
 | Suite pytest | 31 réussis, 2 ignorés pour outils/environnement absents |
 | Import de la CLI | Réussi |
-| `r3con --help` | Réussi |
+| `dark-eye --help` | Réussi |
 | `git diff --check` | Réussi |
 | Pyflakes sur le générateur PDF | Réussi |
 | Packaging éditable | Réussi |
@@ -32,7 +32,7 @@ Pour une validation de distribution :
 python -m build
 python -m twine check dist/*
 python -m pip install --force-reinstall dist/*.whl
-r3con --version
+dark-eye --version
 ```
 
 ## Politique de support
@@ -59,7 +59,7 @@ python -m pytest -q -rs
 ruff check .
 python -m build
 python -m twine check dist/*
-git tag -a v7.2.0 -m "r3con 7.2.0 stable"
+git tag -a v7.2.0 -m "dark-eye 7.2.0 stable"
 git push origin master --tags
 ```
 

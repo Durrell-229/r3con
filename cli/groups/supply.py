@@ -1,4 +1,4 @@
-"""r3con supply-chain — analyse de chaîne d'approvisionnement, 100 % locale.
+"""dark-eye supply-chain — analyse de chaîne d'approvisionnement, 100 % locale.
 
 Par défaut, aucun fichier du projet n'est transmis à un service distant : la
 détection s'appuie sur les manifestes/lockfiles locaux et une politique

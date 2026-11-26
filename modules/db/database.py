@@ -1,5 +1,5 @@
 """
-r3con - Database Module
+dark-eye - Database Module
 SQLite-based analysis storage and querying.
 """
 
@@ -9,7 +9,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import List, Dict, Optional
 
-DB_PATH = Path.home() / ".r3con" / "analysis.db"
+DB_PATH = Path.home() / ".dark-eye" / "analysis.db"
 
 
 class AnalysisDB:

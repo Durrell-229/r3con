@@ -3,18 +3,18 @@ requires = ["setuptools>=68", "wheel>=0.40"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "r3con"
-version = "7.4.0"
-description = "PRO Offline-first binary, APK, firmware and source security toolkit - 35+ tools, fuzzing lab AFL++/honggfuzz, autonomous agent OODA, ROP exploitation factory, federated workspaces, 47 capabilities"
+name = "dark-eye"
+version = "8.0.0"
+description = "Dark-Eye - offline-first red-team and security research toolkit: engagement scope, recon, web attack surface, ATT&CK mapping, payload lab, binary/APK/firmware analysis"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.9"
-keywords = ["security", "binary-analysis", "reverse-engineering", "firmware", "apk", "vulnerability", "bug-bounty", "0day", "static-analysis", "malware"]
+keywords = ["security", "red-team", "penetration-testing", "recon", "attack-surface", "binary-analysis", "reverse-engineering", "firmware", "apk", "vulnerability", "bug-bounty", "static-analysis", "malware", "mitre-attack"]
 authors = [
-  {name = "r3con contributors", email = "security@r3con.local"}
+  {name = "Durrell-229", email = "security@dark-eye.local"}
 ]
 maintainers = [
-  {name = "r3con maintainers", email = "security@r3con.local"}
+  {name = "dark-eye maintainers", email = "security@dark-eye.local"}
 ]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
@@ -30,6 +30,7 @@ classifiers = [
   "Topic :: Utilities",
   "License :: OSI Approved :: MIT License",
   "Operating System :: POSIX :: Linux",
+  "Operating System :: Microsoft :: Windows",
   "Operating System :: MacOS :: MacOS X",
   "Operating System :: POSIX",
   "Programming Language :: Python :: 3",
@@ -119,15 +120,16 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/nsaagent120-droid/r3con"
-Repository = "https://github.com/nsaagent120-droid/r3con"
-Issues = "https://github.com/nsaagent120-droid/r3con/issues"
-Changelog = "https://github.com/nsaagent120-droid/r3con/blob/master/CHANGELOG.md"
-Documentation = "https://github.com/nsaagent120-droid/r3con#readme"
-Security = "https://github.com/nsaagent120-droid/r3con/blob/master/SECURITY_AUDIT.md"
+Homepage = "https://github.com/Durrell-229/r3con"
+Repository = "https://github.com/Durrell-229/r3con"
+Issues = "https://github.com/Durrell-229/r3con/issues"
+Changelog = "https://github.com/Durrell-229/r3con/blob/master/CHANGELOG.md"
+Documentation = "https://github.com/Durrell-229/r3con#readme"
+Security = "https://github.com/Durrell-229/r3con/blob/master/SECURITY_AUDIT.md"
 
 [project.scripts]
-r3con = "cli.main:main"
+dark-eye = "cli.main:main"
+darkeye = "cli.main:main"
 
 [tool.setuptools.packages.find]
 include = ["cli*", "core*", "modules*", "plugins*"]

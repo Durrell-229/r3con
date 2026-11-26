@@ -27,7 +27,7 @@ from typing import Any
 MAX_COMMAND_ARGS = 64
 MAX_ARG_LENGTH = 4096
 DEFAULT_CAPTURE_BYTES = 1024 * 1024
-JOB_STORE_DIR = Path.home() / ".r3con" / "jobs"
+JOB_STORE_DIR = Path.home() / ".dark-eye" / "jobs"
 
 
 @dataclass(frozen=True)
@@ -91,7 +91,7 @@ class ExecutionWorkspace:
 
     def __init__(self, root: str | Path | None = None, *, limits: WorkspaceLimits | None = None,
                  persist: bool = True):
-        self.root = Path(root) if root else Path(tempfile.gettempdir()) / "r3con-workspaces"
+        self.root = Path(root) if root else Path(tempfile.gettempdir()) / "dark-eye-workspaces"
         self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
         os.chmod(self.root, 0o700)
         self.limits = limits or WorkspaceLimits()

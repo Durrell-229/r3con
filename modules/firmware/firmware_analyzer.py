@@ -1,5 +1,5 @@
 """
-r3con - Firmware Analyzer - FIXED VERSION
+dark-eye - Firmware Analyzer - FIXED VERSION
 Fixes: magic scanning all occurrences, UTF-16 strings, XOR detection, better vuln patterns
 """
 

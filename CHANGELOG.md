@@ -1,10 +1,10 @@
-# Changelog r3con
+# Changelog dark-eye
 
 ## 7.4.0 — Workspaces d’exécution et console interactive stabilisée
 
 - Ajout de `modules/integration/execution_workspace.py` pour exécuter des outils externes dans des répertoires privés, avec argv sans shell implicite, limites de durée/sortie/processus, environnement réduit, arrêt de groupe et isolation réseau stricte par défaut.
-- Ajout de `r3con runtime run` et `r3con runtime parse` pour les exécutions contrôlées depuis la CLI.
-- Amélioration de la console interactive : prompt coloré `r3con>`, commandes `run`, `jobs` et `stop`, historique conservé et nettoyage des jobs à la sortie.
+- Ajout de `dark-eye runtime run` et `dark-eye runtime parse` pour les exécutions contrôlées depuis la CLI.
+- Amélioration de la console interactive : prompt coloré `dark-eye>`, commandes `run`, `jobs` et `stop`, historique conservé et nettoyage des jobs à la sortie.
 - Correction d’un doublon `binwalk` dans l’inventaire des intégrations externes.
 - Tests dédiés ajoutés pour l’absence de shell implicite, les timeouts, l’environnement autorisé et la déduplication de l’inventaire.
 
@@ -30,31 +30,31 @@
 - **Reprise après interruption** : chaque run écrit des artifacts par tâche + `state.json` ; `scan --resume <répertoire>` réutilise les tâches terminées (`resumed: true`).
 - **Cache versionné** (`core/cache.TaskCache`) : clé = hash cible + tâche + profil + empreinte de configuration + empreinte des versions d'outils + version du schéma. Activé dans l'orchestrateur ; le drapeau `--no-cache` et la clé `analysis.cache_enabled` du legacy sont désormais réellement câblés.
 - Robustesse : une tâche qui lève une exception, expire ou reçoit une sortie invalide produit un résultat d'erreur isolé ; l'orchestrateur ne casse plus jamais ; cible illisible (permission refusée) → `error/permission_denied` structuré.
-- Métadonnées de rapport (`report_meta`) : version r3con, versions des outils, hash cible, profil, date, durée, fallbacks utilisés, limites appliquées, reprise.
+- Métadonnées de rapport (`report_meta`) : version dark-eye, versions des outils, hash cible, profil, date, durée, fallbacks utilisés, limites appliquées, reprise.
 
 ### Nouvelles commandes
 
-- `r3con scan TARGET --profile auto --explain-plan|--plan-only|--resume DIR|--offline|--fail-on {critical,high,medium}` (formats existants préservés).
-- `r3con tools doctor --json-output` : versions + bibliothèques optionnelles (sortie texte d'origine conservée).
-- `r3con reports compare OLD NEW` : ajoute la détection des findings **modifiés**, la tendance de risque, `--format md|sarif`.
-- `r3con compare OLD NEW --kind auto|binary|apk|firmware|source|report` : analyse différentielle de cibles (protections, fonctions, permissions Android, strings, secrets, findings) avec exports JSON/Markdown/SARIF, via `modules/diff/`.
-- `r3con supply-chain scan ./project --sbom {cyclonedx,spdx,both} --dependencies --secrets --report F --sbom-output F --policy F --fail-on …` : `modules/supply_chain/` (Python, npm, Maven/Gradle, Go, Rust, Docker, Kubernetes, Terraform ; lockfiles et transitifs ; SBOM CycloneDX 1.5 et SPDX 2.3 déterministes ; politique offline à amorces intégrées extensible par fichier local).
-- `r3con dynamic sandbox TARGET …` : runner local isolé (`modules/dynamic/sandboxed_runner.py`) — par défaut **plan sans exécution** ; `--execute` requis pour lancer ; réseau coupé via `unshare -n` (refus explicite si non isolationnable et `--lenient-network` absent), tmp privé 0700, RLIMIT CPU/AS/NPROC/FSIZE, timeout mural avec arbre tué, capture stdout/stderr/fichiers/signaux, crashs convertis en findings, profil syscalls optionnel via strace.
-- `r3con explain FINDING_ID --report R [--ai]`, `r3con summarize R`, `r3con ask R "question"` : explications et corrélations calculées localement, chaque réponse cite les preuves du rapport et liste les incertitudes ; `--ai` n'ajoute qu'un commentaire étiqueté non probant (jamais une preuve).
-- `r3con fuzzing plan CAMPAGNE --timeout-ms --memory-mb --max-runtime --resume` : commande de fuzzing planifiée avec limites (aucune exécution) ; `r3con fuzzing export-findings CAMPAGNE` : clustering des crashs par signature, minimisation non destructive (dossier `.min`), stats et export vers le contrat Finding (statut observation, exploitabilité unknown).
+- `dark-eye scan TARGET --profile auto --explain-plan|--plan-only|--resume DIR|--offline|--fail-on {critical,high,medium}` (formats existants préservés).
+- `dark-eye tools doctor --json-output` : versions + bibliothèques optionnelles (sortie texte d'origine conservée).
+- `dark-eye reports compare OLD NEW` : ajoute la détection des findings **modifiés**, la tendance de risque, `--format md|sarif`.
+- `dark-eye compare OLD NEW --kind auto|binary|apk|firmware|source|report` : analyse différentielle de cibles (protections, fonctions, permissions Android, strings, secrets, findings) avec exports JSON/Markdown/SARIF, via `modules/diff/`.
+- `dark-eye supply-chain scan ./project --sbom {cyclonedx,spdx,both} --dependencies --secrets --report F --sbom-output F --policy F --fail-on …` : `modules/supply_chain/` (Python, npm, Maven/Gradle, Go, Rust, Docker, Kubernetes, Terraform ; lockfiles et transitifs ; SBOM CycloneDX 1.5 et SPDX 2.3 déterministes ; politique offline à amorces intégrées extensible par fichier local).
+- `dark-eye dynamic sandbox TARGET …` : runner local isolé (`modules/dynamic/sandboxed_runner.py`) — par défaut **plan sans exécution** ; `--execute` requis pour lancer ; réseau coupé via `unshare -n` (refus explicite si non isolationnable et `--lenient-network` absent), tmp privé 0700, RLIMIT CPU/AS/NPROC/FSIZE, timeout mural avec arbre tué, capture stdout/stderr/fichiers/signaux, crashs convertis en findings, profil syscalls optionnel via strace.
+- `dark-eye explain FINDING_ID --report R [--ai]`, `dark-eye summarize R`, `dark-eye ask R "question"` : explications et corrélations calculées localement, chaque réponse cite les preuves du rapport et liste les incertitudes ; `--ai` n'ajoute qu'un commentaire étiqueté non probant (jamais une preuve).
+- `dark-eye fuzzing plan CAMPAGNE --timeout-ms --memory-mb --max-runtime --resume` : commande de fuzzing planifiée avec limites (aucune exécution) ; `dark-eye fuzzing export-findings CAMPAGNE` : clustering des crashs par signature, minimisation non destructive (dossier `.min`), stats et export vers le contrat Finding (statut observation, exploitabilité unknown).
 
 ### Durcissement reporting et CI
 
-- SARIF : la version du driver suit la version réelle de r3con (fini le numéro codé en dur) ; le bloc `metadata` (hash cible, profil, fallbacks, durées) est publié dans les propriétés du run ; `location`/`references` du contrat v2.1 compris.
+- SARIF : la version du driver suit la version réelle de dark-eye (fini le numéro codé en dur) ; le bloc `metadata` (hash cible, profil, fallbacks, durées) est publié dans les propriétés du run ; `location`/`references` du contrat v2.1 compris.
 - Markdown : sections « Métadonnées d'audit » et « Qualité » (statut, exploitabilité, fallback, corroboration) ; localisation via `location` en repli des clés plates.
-- `examples/github-actions/r3con-scan.yml` : gabarit CI sans exfiltration (SBOM seul téléversé par défaut).
+- `examples/github-actions/dark-eye-scan.yml` : gabarit CI sans exfiltration (SBOM seul téléversé par défaut).
 
 ### Compatibilité et dépréciations
 
 - Aucune commande supprimée. Les payloads JSON existants gardent leurs clés (ajouts uniquement) ; `schema_version` des résultats passe de 2.0 à 2.1.
 - Les alias historiques (`type`, `provenance.corroborating_tools`, `finding["file"]/["line"]/["cwe"]`) restent acceptés à la lecture comme à l'écriture.
 - `--offline` et `--fail-on` sont des ajouts optionnels ; sans eux, comportement CLI strictement identique.
-- `--offline` pose le kill-switch global `R3CON_OFFLINE=1` : les lookup distants (VirusTotal,
+- `--offline` pose le kill-switch global `DARK_EYE_OFFLINE=1` : les lookup distants (VirusTotal,
   MalwareBazaar, NVD) renvoient `skipped/offline_mode` sans émettre la moindre requête —
   même l'envoi d'un hash est bloqué ; l'analyse locale et heuristique continue.
 
@@ -62,7 +62,7 @@
 
 - Suite portée de 33 à 121 tests (3 ignorés conditionnels) : contrat v2.1, détection de cibles (fixtures minimales ELF/PE/Mach-O/PCAP/APK/ZIP/conteneur/TAR/firmware), plan explicable, pré-vérification, cache versionné, reprise, robustesse ( Permissions refusées, cible vide/corrompue, taille excessive, tâche explosive), diff de rapports et de cibles, supply chain (7 écosystèmes + politique + SBOM + dégradation propre), sandbox (plan vs exécution, crash, timeout, rlimits, iso réseau stricte), triage fuzzing, commandes explain/summarize/ask/fail-on.
 
-# Changelog r3con
+# Changelog dark-eye
 
 ## 5.0.0 — Stabilisation du contrat et des plugins
 

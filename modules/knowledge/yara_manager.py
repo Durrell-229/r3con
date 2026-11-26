@@ -1,5 +1,5 @@
 """
-r3con v6.1 - YARA Manager PRO renforcé
+dark-eye v6.1 - YARA Manager PRO renforcé
 Gestion règles YARA: list, scan, create, update, import
 """
 from __future__ import annotations
@@ -11,7 +11,7 @@ from typing import List, Dict, Any, Optional
 from datetime import datetime, timezone
 import os
 
-YARA_RULES_DIR = Path.home() / ".r3con" / "yara"
+YARA_RULES_DIR = Path.home() / ".dark-eye" / "yara"
 YARA_RULES_DIR.mkdir(parents=True, exist_ok=True)
 
 # Built-in YARA rules PRO
@@ -217,7 +217,7 @@ class YaraManager:
 
             return {
                 "status": "ok",
-                "engine": "r3con-regex-fallback",
+                "engine": "dark-eye-regex-fallback",
                 "target": str(target),
                 "rules_scanned": len(self.list_rules()),
                 "matches": len(findings),
@@ -242,7 +242,7 @@ rule {safe_name} {{
         severity = "{severity}"
         cwe = "{cwe}"
         created = "{datetime.now(timezone.utc).isoformat()}"
-        author = "r3con v6.1"
+        author = "dark-eye v6.1"
 
     strings:
 """

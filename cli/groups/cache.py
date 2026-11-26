@@ -1,4 +1,4 @@
-"""Commandes de diagnostic et de maintenance des caches r3con."""
+"""Commandes de diagnostic et de maintenance des caches dark-eye."""
 from __future__ import annotations
 
 import json
@@ -13,7 +13,7 @@ from .helpers import console, ok, warn
 
 @click.group("cache")
 def cache_group():
-    """Inspecter et administrer les caches locaux de r3con."""
+    """Inspecter et administrer les caches locaux de dark-eye."""
 
 
 @cache_group.command("status")
@@ -42,14 +42,14 @@ def cache_status(json_output: bool):
 @click.option("--yes", is_flag=True, help="Confirmer la suppression sans question interactive.")
 def cache_clear(yes: bool):
     """Supprimer les résultats de cache locaux (action destructive mais réversible par un nouveau scan)."""
-    if not yes and not click.confirm("Supprimer les caches locaux r3con ?"):
+    if not yes and not click.confirm("Supprimer les caches locaux dark-eye ?"):
         click.echo("Annulé.")
         return
     IncrementalCache().clear()
     task_dir = CACHE_DIR / "tasks"
     if task_dir.exists():
         shutil.rmtree(task_dir)
-    ok("Caches r3con supprimés.")
+    ok("Caches dark-eye supprimés.")
 
 
 @cache_group.command("verify")
@@ -69,5 +69,5 @@ def cache_verify(json_output: bool):
     elif payload["ok"]:
         ok(f"Cache valide : {payload['file_cache']['total_entries']} entrées fichiers, {len(task_files)} tâches.")
     else:
-        warn("Le cache présente une erreur ; consultez `r3con cache status`.")
+        warn("Le cache présente une erreur ; consultez `dark-eye cache status`.")
         raise click.exceptions.Exit(1)

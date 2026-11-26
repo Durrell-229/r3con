@@ -1,5 +1,5 @@
 """
-r3con v7.2 - Web Dashboard PRO v2 - WebSocket Real-time + ML + All domains
+dark-eye v7.2 - Web Dashboard PRO v2 - WebSocket Real-time + ML + All domains
 Real-time updates via Flask-SocketIO with polling fallback
 """
 from __future__ import annotations
@@ -26,11 +26,11 @@ app = Flask(__name__)
 app.config['JSONIFY_PRETTYPRINT_REGULAR'] = False
 # Use an operator-provided stable key for multi-process deployments, otherwise
 # generate an unpredictable key for this local process.
-app.config['SECRET_KEY'] = os.environ.get('R3CON_DASHBOARD_SECRET') or secrets.token_hex(32)
+app.config['SECRET_KEY'] = os.environ.get('DARK_EYE_DASHBOARD_SECRET') or secrets.token_hex(32)
 
 socketio = None
 if SOCKETIO_AVAILABLE:
-    cors_origins = os.environ.get("R3CON_DASHBOARD_CORS_ORIGINS", "").strip()
+    cors_origins = os.environ.get("DARK_EYE_DASHBOARD_CORS_ORIGINS", "").strip()
     socketio = SocketIO(
         app,
         cors_allowed_origins=[origin.strip() for origin in cors_origins.split(",") if origin.strip()] or None,
@@ -52,7 +52,7 @@ DASHBOARD_HTML_V2 = """
 <html>
 <head>
     <meta charset="utf-8">
-    <title>r3con v7.2 — PRO Dashboard Real-time</title>
+    <title>dark-eye v7.2 — PRO Dashboard Real-time</title>
     <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
     <style>
         * { margin:0; padding:0; box-sizing:border-box; }
@@ -119,7 +119,7 @@ DASHBOARD_HTML_V2 = """
 <body>
     <div class="container">
         <div class="header">
-            <h1>⚡ r3con v7.2 PRO Dashboard — Real-time</h1>
+            <h1>⚡ dark-eye v7.2 PRO Dashboard — Real-time</h1>
             <p class="subtitle">Binary • Malware • Network • Web • Cloud • Container • AI • Secrets • Decompiler • Symbolic</p>
             <p class="version">v7.2 Titan-Omega-Full-Rival-Plus | WebSocket Real-time + ML Embeddings TF-IDF + sentence-transformers + 25 CLI groups</p>
         </div>
@@ -319,7 +319,7 @@ DASHBOARD_HTML_V2 = """
         </div>
 
         <div class="footer">
-            <p>r3con v7.2 PRO — Real-time WebSocket + ML Embeddings + 25 CLI groups + 50+ commands</p>
+            <p>dark-eye v7.2 PRO — Real-time WebSocket + ML Embeddings + 25 CLI groups + 50+ commands</p>
             <p style="margin-top:4px">Binary • Malware 8 engines • Network 6 analyzers • Web SAST 6 cats + Nuclei • Cloud 23 rules • Container • Secrets 20 patterns • Decompiler 3 engines • Symbolic angr/z3 • AI RAG v2 ML + Agent OODA • Reporting 7 exporters • Distributed ES/PG + TaskQueue • Workspaces Hybrid Federation</p>
         </div>
     </div>
@@ -796,11 +796,11 @@ def create_app(data_provider=None):
 
 if __name__ == '__main__':
     application, sio = create_app_v2()
-    print("⚡ r3con v7.2 PRO Dashboard Real-time")
+    print("⚡ dark-eye v7.2 PRO Dashboard Real-time")
     print("http://127.0.0.1:5000")
     print(f"WebSocket: {'Available (Flask-SocketIO)' if SOCKETIO_AVAILABLE else 'Fallback polling (install flask-socketio)'}")
-    bind_host = os.environ.get("R3CON_DASHBOARD_HOST", "127.0.0.1")
-    bind_port = int(os.environ.get("R3CON_DASHBOARD_PORT", "5000"))
+    bind_host = os.environ.get("DARK_EYE_DASHBOARD_HOST", "127.0.0.1")
+    bind_port = int(os.environ.get("DARK_EYE_DASHBOARD_PORT", "5000"))
     if SOCKETIO_AVAILABLE and sio:
         sio.run(application, debug=False, host=bind_host, port=bind_port, use_reloader=False)
     else:

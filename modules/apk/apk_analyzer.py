@@ -1,5 +1,5 @@
 """
-r3con - APK Analyzer - FIXED VERSION
+dark-eye - APK Analyzer - FIXED VERSION
 Fixes: binary AXML handling, expanded permissions, native lib analysis, deep link, full DEX scan
 """
 
@@ -278,7 +278,7 @@ class APKAnalyzer:
         if not self.manifest:
             return [{"severity":"INFO","type":"Manifest","line":None,
                      "description":"Could not parse AndroidManifest.xml (binary XML needs aapt/apktool)",
-                     "recommendation":"Run: apktool d app.apk && r3con apk manifest ./app/AndroidManifest.xml"}]
+                     "recommendation":"Run: apktool d app.apk && dark-eye apk manifest ./app/AndroidManifest.xml"}]
 
         # Try to get permissions from raw binary too
         if self.manifest_raw:

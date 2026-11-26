@@ -1,5 +1,5 @@
 """
-r3con - Professional Config Manager
+dark-eye - Professional Config Manager
 Powerful, layered configuration: defaults < YAML < env < CLI
 Supports profiles, validation, dot-notation, and per-tool config
 """
@@ -17,10 +17,10 @@ try:
 except ImportError:
     YAML_AVAILABLE = False
 
-from core.__version__ import __version__ as _R3CON_VERSION
+from core.__version__ import __version__ as _DARK_EYE_VERSION
 
 DEFAULT_CONFIG = {
-    "version": _R3CON_VERSION,
+    "version": _DARK_EYE_VERSION,
     "profile": "auto",  # auto, quick, deep, full, binary, firmware, apk, network, source, custom
 
     "analysis": {
@@ -191,14 +191,14 @@ DEFAULT_CONFIG = {
             "clamav": False,
         },
         "paths": {
-            # Custom paths, env var overrides: R3CON_TOOL_<NAME>
-            # e.g. R3CON_TOOL_GHIDRA=/opt/ghidra/support/analyzeHeadless
+            # Custom paths, env var overrides: DARK_EYE_TOOL_<NAME>
+            # e.g. DARK_EYE_TOOL_GHIDRA=/opt/ghidra/support/analyzeHeadless
         }
     },
 
     "reporting": {
         "format": "md",
-        "output_dir": "~/.r3con/reports",
+        "output_dir": "~/.dark-eye/reports",
         "include_code_snippets": True,
         "include_cvss": True,
         "include_cwe": True,
@@ -291,7 +291,7 @@ DEFAULT_CONFIG = {
 
     "logging": {
         "level": "info",  # debug, info, warning, error
-        "file": None,  # ~/.r3con/r3con.log
+        "file": None,  # ~/.dark-eye/dark-eye.log
         "json": False,
     },
 }
@@ -302,22 +302,22 @@ class ConfigManager:
 
     def __init__(self, config_path: Optional[str] = None, profile: Optional[str] = None):
         self.config_path = self._find_config(config_path)
-        self.profile_name = profile or os.environ.get("R3CON_PROFILE", "auto")
+        self.profile_name = profile or os.environ.get("DARK_EYE_PROFILE", "auto")
         self.config = self._load()
 
     def _find_config(self, explicit: Optional[str]) -> Optional[Path]:
         candidates = []
         if explicit:
             candidates.append(Path(explicit))
-        if os.environ.get("R3CON_CONFIG"):
-            candidates.append(Path(os.environ["R3CON_CONFIG"]))
+        if os.environ.get("DARK_EYE_CONFIG"):
+            candidates.append(Path(os.environ["DARK_EYE_CONFIG"]))
         candidates.extend([
             Path.cwd() / "config.yaml",
-            Path.cwd() / "r3con.yaml",
-            Path.cwd() / ".r3con.yaml",
-            Path.home() / ".r3con" / "config.yaml",
-            Path.home() / ".config" / "r3con" / "config.yaml",
-            Path("/etc/r3con/config.yaml"),
+            Path.cwd() / "dark-eye.yaml",
+            Path.cwd() / ".dark-eye.yaml",
+            Path.home() / ".dark-eye" / "config.yaml",
+            Path.home() / ".config" / "dark-eye" / "config.yaml",
+            Path("/etc/dark-eye/config.yaml"),
             Path(__file__).parent.parent / "config.yaml",
         ])
         for p in candidates:
@@ -350,7 +350,7 @@ class ConfigManager:
             except (OSError, ValueError, yaml.YAMLError):
                 pass
 
-        # Layer 2: Environment variables R3CON_*
+        # Layer 2: Environment variables DARK_EYE_*
         config = self._apply_env_overrides(config)
 
         # Layer 3: Profile
@@ -365,19 +365,19 @@ class ConfigManager:
         return config
 
     def _apply_env_overrides(self, config: Dict) -> Dict:
-        """Apply R3CON_* env vars. E.g. R3CON_ANALYSIS_TIMEOUT=300"""
+        """Apply DARK_EYE_* env vars. E.g. DARK_EYE_ANALYSIS_TIMEOUT=300"""
         for key, value in os.environ.items():
-            if not key.startswith("R3CON_"):
+            if not key.startswith("DARK_EYE_"):
                 continue
             # Skip known non-config envs
-            if key in ("R3CON_CONFIG", "R3CON_PROFILE", "R3CON_THEME", "R3CON_NO_COLOR", "R3CON_NO_ANIMATION"):
+            if key in ("DARK_EYE_CONFIG", "DARK_EYE_PROFILE", "DARK_EYE_THEME", "DARK_EYE_NO_COLOR", "DARK_EYE_NO_ANIMATION"):
                 continue
-            # Parse: R3CON_ANALYSIS_TIMEOUT -> analysis.timeout
+            # Parse: DARK_EYE_ANALYSIS_TIMEOUT -> analysis.timeout
             path = key[6:].lower().split("_")
             if len(path) < 2:
                 continue
 
-            # Special handling for tool paths: R3CON_TOOL_GHIDRA
+            # Special handling for tool paths: DARK_EYE_TOOL_GHIDRA
             if path[0] == "tool" and len(path) >= 2:
                 tool_name = "_".join(path[1:]).lower()
                 if "external_tools" not in config:
@@ -400,11 +400,11 @@ class ConfigManager:
 
         # Direct overrides for common cases
         env_map = {
-            "R3CON_TIMEOUT": ("analysis", "timeout"),
-            "R3CON_MAX_WORKERS": ("analysis", "max_workers"),
-            "R3CON_CACHE_DIR": ("analysis", "cache_dir"),
-            "R3CON_EXPERT_MODE": ("expert_mode", "enabled"),
-            "R3CON_MULTI_AI": ("ai", "multi_ai"),
+            "DARK_EYE_TIMEOUT": ("analysis", "timeout"),
+            "DARK_EYE_MAX_WORKERS": ("analysis", "max_workers"),
+            "DARK_EYE_CACHE_DIR": ("analysis", "cache_dir"),
+            "DARK_EYE_EXPERT_MODE": ("expert_mode", "enabled"),
+            "DARK_EYE_MULTI_AI": ("ai", "multi_ai"),
         }
         for env_key, (section, opt) in env_map.items():
             if env_key in os.environ:
@@ -504,7 +504,7 @@ class ConfigManager:
 
     def save(self, path: Optional[str] = None):
         """Save current config to YAML."""
-        target = Path(path) if path else (Path.home() / ".r3con" / "config.yaml")
+        target = Path(path) if path else (Path.home() / ".dark-eye" / "config.yaml")
         target.parent.mkdir(parents=True, exist_ok=True)
         if YAML_AVAILABLE:
             with open(target, 'w', encoding='utf-8') as f:

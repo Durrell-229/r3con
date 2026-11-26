@@ -1,5 +1,5 @@
 """
-r3con - CI/CD Integration - FIXED P2
+dark-eye - CI/CD Integration - FIXED P2
 Fixes: updated actions versions, path traversal validation, secure templates
 """
 
@@ -28,7 +28,7 @@ def _validate_path(path_str: str) -> Path:
     return p
 
 
-GITHUB_ACTIONS_TEMPLATE = """name: r3con Security Analysis
+GITHUB_ACTIONS_TEMPLATE = """name: dark-eye Security Analysis
 
 on:
   push:
@@ -44,7 +44,7 @@ permissions:
 jobs:
   security-scan:
     runs-on: ubuntu-latest
-    name: r3con Security Scan
+    name: dark-eye Security Scan
 
     steps:
     - name: Checkout code
@@ -55,16 +55,16 @@ jobs:
       with:
         python-version: '3.11'
 
-    - name: Install r3con
+    - name: Install dark-eye
       run: |
         pip install click rich capstone lief
         # Optional: pip install together  # For AI analysis
 
-    - name: Run r3con analysis
+    - name: Run dark-eye analysis
       run: |
-        python -m r3con_ci --target . --format sarif --output results.sarif
+        python -m darkeye_ci --target . --format sarif --output results.sarif
       env:
-        R3CON_EXPERT_MODE: true
+        DARK_EYE_EXPERT_MODE: true
         # TOGETHER_API_KEY: ${{ secrets.TOGETHER_API_KEY }}  # Optional AI
 
     - name: Upload SARIF results
@@ -88,7 +88,7 @@ jobs:
                 issue_number: context.issue.number,
                 owner: context.repo.owner,
                 repo: context.repo.repo,
-                body: `## r3con Security Scan\\n\\n🔴 **${critical} critical/high findings detected.**\\n\\nPlease review the Security tab for details.`
+                body: `## dark-eye Security Scan\\n\\n🔴 **${critical} critical/high findings detected.**\\n\\nPlease review the Security tab for details.`
               });
             }
           } catch (e) {
@@ -96,12 +96,12 @@ jobs:
           }
 """
 
-GITLAB_CI_TEMPLATE = """# r3con Security Analysis - GitLab CI
+GITLAB_CI_TEMPLATE = """# dark-eye Security Analysis - GitLab CI
 
 stages:
   - security
 
-r3con-scan:
+dark-eye-scan:
   stage: security
   image: python:3.11-slim
   
@@ -109,9 +109,9 @@ r3con-scan:
     - pip install click rich capstone lief
   
   script:
-    - export R3CON_EXPERT_MODE=true
-    - python -m r3con_ci --target . --format sarif --output gl-sast-report.sarif
-    - python -m r3con_ci --target . --format json  --output gl-sast-report.json
+    - export DARK_EYE_EXPERT_MODE=true
+    - python -m darkeye_ci --target . --format sarif --output gl-sast-report.sarif
+    - python -m darkeye_ci --target . --format json  --output gl-sast-report.json
   
   artifacts:
     reports:
@@ -125,53 +125,53 @@ r3con-scan:
   allow_failure: true
   
   variables:
-    R3CON_EXPERT_MODE: "true"
+    DARK_EYE_EXPERT_MODE: "true"
     # TOGETHER_API_KEY: $TOGETHER_API_KEY  # Optional
 """
 
 PRE_COMMIT_TEMPLATE = """# .pre-commit-config.yaml
-# r3con pre-commit hook
+# dark-eye pre-commit hook
 
 repos:
   - repo: local
     hooks:
-      - id: r3con-security-scan
-        name: r3con Security Scan
-        entry: python -m r3con_ci --target
+      - id: dark-eye-security-scan
+        name: dark-eye Security Scan
+        entry: python -m darkeye_ci --target
         language: python
         types: [python, c, cpp]
         args: [--format, text, --fail-on, HIGH]
         additional_dependencies: [click, rich]
 """
 
-MAKEFILE_TEMPLATE = """# r3con Makefile targets
+MAKEFILE_TEMPLATE = """# dark-eye Makefile targets
 
 .PHONY: security security-full security-deps security-ci
 
 # Quick scan (offline, fast)
 security:
-\t@echo "Running r3con quick scan..."
-\tR3CON_EXPERT_MODE=true python -m r3con_ci --target . --format text
+\t@echo "Running dark-eye quick scan..."
+\tDARK_EYE_EXPERT_MODE=true python -m darkeye_ci --target . --format text
 
 # Full scan with all modules
 security-full:
-\t@echo "Running r3con full scan..."
-\tR3CON_EXPERT_MODE=true python -m r3con_ci --target . --format all --output reports/
+\t@echo "Running dark-eye full scan..."
+\tDARK_EYE_EXPERT_MODE=true python -m darkeye_ci --target . --format all --output reports/
 
 # Dependency scan only
 security-deps:
 \t@echo "Scanning dependencies..."
-\tpython -m r3con_ci --target . --scan deps --format text
+\tpython -m darkeye_ci --target . --scan deps --format text
 
 # CI mode (fail on critical)
 security-ci:
-\t@echo "Running r3con CI scan..."
-\tR3CON_EXPERT_MODE=true python -m r3con_ci --target . --format sarif --output security.sarif --fail-on CRITICAL
+\t@echo "Running dark-eye CI scan..."
+\tDARK_EYE_EXPERT_MODE=true python -m darkeye_ci --target . --format sarif --output security.sarif --fail-on CRITICAL
 """
 
 
 class CICDIntegration:
-    """Generate CI/CD configuration files for r3con - FIXED."""
+    """Generate CI/CD configuration files for dark-eye - FIXED."""
 
     def _validate_output_dir(self, output_dir: str) -> Path:
         """Validate output directory."""
@@ -199,7 +199,7 @@ class CICDIntegration:
         """Generate GitHub Actions workflow file - FIXED validation."""
         path = self._validate_output_dir(output_dir)
         path.mkdir(parents=True, exist_ok=True)
-        out = path / 'r3con-security.yml'
+        out = path / 'dark-eye-security.yml'
         # Atomic write
         import tempfile, os
         tmp_fd, tmp_path = tempfile.mkstemp(dir=str(path), suffix=".tmp")

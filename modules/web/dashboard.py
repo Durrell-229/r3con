@@ -1,5 +1,5 @@
 """
-r3con v6.2 - Web Dashboard PRO - Malware + Network domains
+dark-eye v6.2 - Web Dashboard PRO - Malware + Network domains
 Dashboard temps réel + knowledge graph + malware + network + workspaces + API complète
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ DASHBOARD_HTML = """
 <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline';">
-    <title>r3con v6.2 — PRO Dashboard - Malware + Network</title>
+    <title>dark-eye v6.2 — PRO Dashboard - Malware + Network</title>
     <style>
         * { margin:0; padding:0; box-sizing:border-box; }
         body { font-family:'Courier New',monospace; background: linear-gradient(135deg,#0f0f1a 0%,#1a1a2e 100%); color:#e2e8f0; padding:20px; min-height:100vh; }
@@ -72,7 +72,7 @@ DASHBOARD_HTML = """
 <body>
     <div class="container">
         <div class="header">
-            <h1>⚡ r3con v6.2 PRO Dashboard</h1>
+            <h1>⚡ dark-eye v6.2 PRO Dashboard</h1>
             <p class="subtitle">Binary • Malware • Network • Firmware • Knowledge Graph • Bug Bounty</p>
             <p class="version">v6.2 PRO | Malware: PE/ELF/Behavior/Classifier/Unpacker | Network: Threat/Flow/DNS/TLS/HTTP | External Tools: pefile/DIE/capa/YARA/tshark/suricata/zeek/nmap</p>
             <p style="color:#f59e0b;font-size:0.7em;margin-top:6px">⚠ Local use only — no auth — do not expose to internet</p>
@@ -219,7 +219,7 @@ DASHBOARD_HTML = """
         </div>
 
         <div class="footer">
-            <p>r3con v6.2 PRO | Malware + Network + Binary + Firmware</p>
+            <p>dark-eye v6.2 PRO | Malware + Network + Binary + Firmware</p>
             <p style="margin-top:4px;font-size:0.75em">Malware: PE/ELF/Behavior/Classifier/Unpacker/Anti-Analysis/Extractor | Network: Threat/Flow/DNS/TLS/HTTP | Tools: pefile/DIE/capa/YARA/tshark/suricata/zeek/nmap | Knowledge: CVE 50+ | YARA 5+ | IoC | Graph | SARIF | SBOM</p>
         </div>
     </div>
@@ -657,6 +657,6 @@ def create_app(data_provider=None):
 
 if __name__ == '__main__':
     application = create_app()
-    print("⚡ r3con v6.2 PRO Dashboard - Malware + Network")
+    print("⚡ dark-eye v6.2 PRO Dashboard - Malware + Network")
     print("http://127.0.0.1:5000")
     application.run(debug=False, host='127.0.0.1', port=5000, use_reloader=False)

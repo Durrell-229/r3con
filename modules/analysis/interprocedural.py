@@ -1,5 +1,5 @@
 """
-r3con - Interprocedural Analysis
+dark-eye - Interprocedural Analysis
 Analyse des vulnérabilités qui traversent plusieurs fonctions.
 Complète le Call Graph avec des flux de données cross-function.
 """

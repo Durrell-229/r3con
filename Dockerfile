@@ -1,6 +1,6 @@
 FROM python:3.11-slim
 
-LABEL name="r3con" version="7.4.0" description="r3con v7.4.0 stable offline-first security research toolkit"
+LABEL name="dark-eye" version="7.4.0" description="dark-eye v7.4.0 stable offline-first security research toolkit"
 
 # Install system dependencies for all domains
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -55,26 +55,26 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # Optional: angr, z3 (heavy)
 RUN pip install --no-cache-dir angr z3-solver || echo "angr/z3 optional, skipping"
 
-# Create r3con user
-RUN useradd -m -s /bin/bash r3con && \
-    mkdir -p /home/r3con/.r3con/cache /home/r3con/.r3con/yara /home/r3con/.r3con/reports && \
-    chown -R r3con:r3con /home/r3con /app
+# Create dark-eye user
+RUN useradd -m -s /bin/bash dark-eye && \
+    mkdir -p /home/dark-eye/.dark-eye/cache /home/dark-eye/.dark-eye/yara /home/dark-eye/.dark-eye/reports && \
+    chown -R dark-eye:dark-eye /home/dark-eye /app
 
-USER r3con
-WORKDIR /home/r3con
+USER dark-eye
+WORKDIR /home/dark-eye
 
 # Environment
 ENV PYTHONPATH=/app
 ENV GHIDRA_HOME=/opt/ghidra
-ENV R3CON_NO_COLOR=0
+ENV DARK_EYE_NO_COLOR=0
 
 # Entry point
 ENTRYPOINT ["python", "-m", "cli.main"]
 CMD ["--help"]
 
 # Labels for metadata
-LABEL org.opencontainers.image.title="r3con" \
+LABEL org.opencontainers.image.title="dark-eye" \
       org.opencontainers.image.description="Unified offline-first security toolkit - Binary, Malware, Network, Web, Cloud, Container" \
       org.opencontainers.image.version="7.4.0" \
-      org.opencontainers.image.authors="r3con contributors" \
-      org.opencontainers.image.source="https://github.com/nsaagent120-droid/r3con"
+      org.opencontainers.image.authors="dark-eye contributors" \
+      org.opencontainers.image.source="https://github.com/Durrell-229/r3con"

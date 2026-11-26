@@ -1,5 +1,5 @@
 """
-r3con v6.1 Titan-Omega - Knowledge Engine - CVE DB PRO renforcé
+dark-eye v6.1 Titan-Omega - Knowledge Engine - CVE DB PRO renforcé
 Base CVE offline complète: 50+ patterns + CWE + CVSS + recherche full-text + mapping OWASP/ATT&CK
 """
 from __future__ import annotations

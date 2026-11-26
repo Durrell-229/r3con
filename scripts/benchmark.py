@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Benchmark local reproductible des chemins principaux de r3con.
+"""Benchmark local reproductible des chemins principaux de dark-eye.
 
 Le script crée un corpus temporaire déterministe, exécute l'orchestrateur
 plusieurs fois et écrit des métriques JSON. Il ne lit aucune donnée utilisateur
@@ -59,12 +59,12 @@ def main() -> int:
     if not 1 <= args.files <= 500 or not 1 <= args.runs <= 20 or not 1 <= args.workers <= 16:
         parser.error("files/runs/workers hors limites")
 
-    with tempfile.TemporaryDirectory(prefix="r3con-benchmark-") as directory:
+    with tempfile.TemporaryDirectory(prefix="dark-eye-benchmark-") as directory:
         targets = build_fixture(Path(directory), args.files)
         samples = [run_once(targets, args.workers, not args.no_cache) for _ in range(args.runs)]
     payload = {
-        "schema": "r3con-benchmark-1",
-        "r3con_version": __version__,
+        "schema": "dark-eye-benchmark-1",
+        "dark-eye_version": __version__,
         "python": os.sys.version.split()[0],
         "cpu_count": os.cpu_count(),
         "parameters": {"files": args.files, "runs": args.runs, "workers": args.workers, "cache": not args.no_cache},

@@ -1,5 +1,5 @@
 """
-r3con - Disassembly Engine v2
+dark-eye - Disassembly Engine v2
 Désassembleur multi-arch amélioré pour gros binaires.
 Nouvelles capacités:
   - Analyse par sections (pas en bloc)

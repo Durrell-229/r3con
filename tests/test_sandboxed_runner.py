@@ -44,7 +44,7 @@ def test_execute_basic_run_and_private_workdir(tmp_path):
     assert "hi" in result["stdout_tail"]
     assert "out.txt" in result["files_created"]
     assert result["files_created"]["out.txt"]["size"] == 4
-    sbx_dirs = list(tmp_path.glob("r3con-sbx-*"))
+    sbx_dirs = list(tmp_path.glob("dark-eye-sbx-*"))
     assert not sbx_dirs, "le workdir privé doit être nettoyé"
 
 
@@ -68,7 +68,10 @@ def test_execute_timeout_kills_process_tree(tmp_path):
     assert any(f.get("type") == "runtime-timeout" for f in result["findings"])
 
 
-@pytest.mark.skipif(os.geteuid() == 0, reason="rlimits enfants non testés en root")
+@pytest.mark.skipif(
+    not hasattr(os, "geteuid") or os.geteuid() == 0,
+    reason="rlimits enfants non testés en root / non POSIX",
+)
 def test_rlimit_as_is_applied(tmp_path):
     # 16 MB de RAM virtuelle max : une allocation de 512 MB doit échouer dans le fils.
     code = "b = bytearray(512*1024*1024); print('allocated')"

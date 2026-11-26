@@ -1,5 +1,5 @@
 """
-r3con v7.2 - RAG Engine v2 PRO - ML Embeddings + Hybrid Search
+dark-eye v7.2 - RAG Engine v2 PRO - ML Embeddings + Hybrid Search
 TF-IDF + sentence-transformers + KG + intent
 """
 from __future__ import annotations

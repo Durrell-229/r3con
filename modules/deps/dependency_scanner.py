@@ -1,5 +1,5 @@
 """
-r3con v6.1 - Dependency Scanner PRO renforcé
+dark-eye v6.1 - Dependency Scanner PRO renforcé
 Scan dépendances + SBOM + vulnérabilités transitives + intégration pipeline
 """
 from __future__ import annotations

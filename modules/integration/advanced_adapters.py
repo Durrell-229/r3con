@@ -1,5 +1,5 @@
 """
-r3con v5.0.3 - Advanced External Tool Adapters
+dark-eye v5.0.3 - Advanced External Tool Adapters
 Integrates 30+ powerful external tools with safe execution, limits, and structured output
 """
 from __future__ import annotations
@@ -272,7 +272,7 @@ class BinwalkAdapter:
             # Just scan
             result = _run_cmd(cmd, timeout=self.timeout)
         else:
-            with tempfile.TemporaryDirectory(prefix="r3con-binwalk-") as tmpdir:
+            with tempfile.TemporaryDirectory(prefix="dark-eye-binwalk-") as tmpdir:
                 cmd = [self.exe, "-e", "-C", tmpdir, self.target]
                 result = _run_cmd(cmd, timeout=self.timeout)
                 # List extracted
@@ -308,7 +308,7 @@ class JadxAdapter:
         if not _validate_path(self.target):
             return make_result(Status.INVALID, engine="jadx", error="invalid_target")
 
-        with tempfile.TemporaryDirectory(prefix="r3con-jadx-") as tmpdir:
+        with tempfile.TemporaryDirectory(prefix="dark-eye-jadx-") as tmpdir:
             result = _run_cmd([self.exe, "-d", tmpdir, self.target, "--show-bad-code"], timeout=self.timeout)
 
             java_files = []
@@ -340,7 +340,7 @@ class ApktoolAdapter:
         if not _validate_path(self.target):
             return make_result(Status.INVALID, engine="apktool", error="invalid_target")
 
-        with tempfile.TemporaryDirectory(prefix="r3con-apktool-") as tmpdir:
+        with tempfile.TemporaryDirectory(prefix="dark-eye-apktool-") as tmpdir:
             result = _run_cmd([self.exe, "d", self.target, "-o", tmpdir, "-f"], timeout=self.timeout)
 
             files = []

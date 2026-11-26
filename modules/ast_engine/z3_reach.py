@@ -1,5 +1,5 @@
 """
-r3con - Path Condition Solver - FIXED P3
+dark-eye - Path Condition Solver - FIXED P3
 Fixes: input validation, length limits, identifier sanitization, resource guards
 """
 

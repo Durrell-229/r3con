@@ -1,4 +1,4 @@
-"""r3con v4.3.0 - Test Suite — Run: python tests/test_all.py"""
+"""dark-eye v4.3.0 - Test Suite — Run: python tests/test_all.py"""
 import sys, os, tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 

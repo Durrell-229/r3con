@@ -1,4 +1,4 @@
-"""Adaptive orchestration for local r3con analyses."""
+"""Adaptive orchestration for local dark-eye analyses."""
 
 from .orchestrator import Orchestrator, run_analysis
 

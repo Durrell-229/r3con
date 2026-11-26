@@ -1,18 +1,18 @@
-# Manuel utilisateur complet de r3con 7.4.0
+# Manuel utilisateur complet de dark-eye 7.4.0
 
 ## 1. Présentation
 
-r3con est un outil local et modulaire de recherche en sécurité. Il orchestre plusieurs analyseurs internes et plusieurs outils externes. Il peut examiner du code source, des binaires, des applications Android, des firmwares, des captures réseau, des échantillons suspects, des projets web, des dépendances, des conteneurs et des configurations cloud.
+dark-eye est un outil local et modulaire de recherche en sécurité. Il orchestre plusieurs analyseurs internes et plusieurs outils externes. Il peut examiner du code source, des binaires, des applications Android, des firmwares, des captures réseau, des échantillons suspects, des projets web, des dépendances, des conteneurs et des configurations cloud.
 
 Le fonctionnement par défaut est **offline-first**. Les fichiers ne sont pas envoyés vers un service distant par défaut. Les intégrations réseau, les fournisseurs IA et les scanners distants sont des exceptions qui doivent être activées volontairement.
 
-r3con produit des observations et des findings normalisés. Un finding est un résultat d’analyse qui contient généralement une sévérité, une confiance, une provenance, une localisation et une recommandation. Un finding ne constitue pas automatiquement une preuve d’exploitabilité.
+dark-eye produit des observations et des findings normalisés. Un finding est un résultat d’analyse qui contient généralement une sévérité, une confiance, une provenance, une localisation et une recommandation. Un finding ne constitue pas automatiquement une preuve d’exploitabilité.
 
-> Utilise r3con uniquement sur des fichiers, applications, réseaux et systèmes pour lesquels tu disposes d’une autorisation explicite.
+> Utilise dark-eye uniquement sur des fichiers, applications, réseaux et systèmes pour lesquels tu disposes d’une autorisation explicite.
 
 ## 2. Architecture pratique
 
-L’utilisation de r3con repose sur cinq éléments.
+L’utilisation de dark-eye repose sur cinq éléments.
 
 | Élément | Rôle |
 |---|---|
@@ -40,7 +40,7 @@ Findings normalisés
 Rapport JSON, Markdown ou SARIF
 ```
 
-Un outil externe est lancé par un workspace d’exécution borné. Le processus reçoit une liste d’arguments. r3con ne crée pas de shell implicite. La durée, la sortie et le nombre de processus sont limités.
+Un outil externe est lancé par un workspace d’exécution borné. Le processus reçoit une liste d’arguments. dark-eye ne crée pas de shell implicite. La durée, la sortie et le nombre de processus sont limités.
 
 ## 3. Installation
 
@@ -59,8 +59,8 @@ uname -a
 ### 3.2 Installation standard
 
 ```bash
-git clone https://github.com/nsaagent120-droid/r3con.git
-cd r3con
+git clone https://github.com/Durrell-229/r3con.git
+cd dark-eye
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install --upgrade pip
@@ -70,10 +70,10 @@ python -m pip install -e .
 Vérifie ensuite :
 
 ```bash
-r3con --version
-r3con --help
-r3con tools status
-r3con tools doctor --json-output
+dark-eye --version
+dark-eye --help
+dark-eye tools status
+dark-eye tools doctor --json-output
 ```
 
 ### 3.3 Installation des profils optionnels
@@ -103,7 +103,7 @@ Ajoute `--docker` uniquement si Docker est nécessaire et autorisé sur la machi
 Le Dockerfile fournit une image avec les dépendances système principales. Construis l’image depuis la racine du dépôt :
 
 ```bash
-docker build -t r3con:7.4.0 .
+docker build -t dark-eye:7.4.0 .
 ```
 
 Lance une analyse locale en montant uniquement le dossier nécessaire :
@@ -112,7 +112,7 @@ Lance une analyse locale en montant uniquement le dossier nécessaire :
 docker run --rm -it \
   -v "$PWD/targets:/targets:ro" \
   -v "$PWD/reports:/reports" \
-  r3con:7.4.0 \
+  dark-eye:7.4.0 \
   scan /targets/sample.bin --json-output /reports/sample.json
 ```
 
@@ -123,10 +123,10 @@ Le montage en lecture seule protège les cibles. Monte un dossier séparé pour 
 Avant une analyse importante, exécute :
 
 ```bash
-r3con tools status
-r3con tools doctor --json-output
-r3con cache status
-r3con cache verify
+dark-eye tools status
+dark-eye tools doctor --json-output
+dark-eye cache status
+dark-eye cache verify
 ```
 
 `tools status` fournit une vue rapide. `tools doctor` montre les capacités disponibles et les outils absents. `cache status` montre l’état des caches locaux. `cache verify` vérifie que les données de cache sont lisibles.
@@ -145,18 +145,18 @@ Conserve le hash de la cible dans le dossier de campagne. Cette pratique permet 
 
 | Besoin | Commande |
 |---|---|
-| Voir les commandes | `r3con --help` |
-| Comprendre le plan | `r3con scan TARGET --explain-plan` |
-| Afficher uniquement le plan | `r3con scan TARGET --plan-only` |
-| Analyse adaptative | `r3con scan TARGET --profile auto` |
-| Analyse rapide | `r3con scan TARGET --profile quick` |
-| Analyse complète | `r3con scan TARGET --profile full` |
-| Lancer un outil externe borné | `r3con runtime run TOOL ARGS...` |
-| Ouvrir la console | `r3con interactive` |
-| Voir le cache | `r3con cache status` |
-| Voir les jobs | `r3con runtime jobs` |
-| Créer un workspace | `r3con workspace create NAME` |
-| Comparer deux cibles | `r3con compare OLD NEW` |
+| Voir les commandes | `dark-eye --help` |
+| Comprendre le plan | `dark-eye scan TARGET --explain-plan` |
+| Afficher uniquement le plan | `dark-eye scan TARGET --plan-only` |
+| Analyse adaptative | `dark-eye scan TARGET --profile auto` |
+| Analyse rapide | `dark-eye scan TARGET --profile quick` |
+| Analyse complète | `dark-eye scan TARGET --profile full` |
+| Lancer un outil externe borné | `dark-eye runtime run TOOL ARGS...` |
+| Ouvrir la console | `dark-eye interactive` |
+| Voir le cache | `dark-eye cache status` |
+| Voir les jobs | `dark-eye runtime jobs` |
+| Créer un workspace | `dark-eye workspace create NAME` |
+| Comparer deux cibles | `dark-eye compare OLD NEW` |
 
 Lorsque tu ne connais pas encore les dépendances ou le temps d’exécution, commence par `--plan-only`.
 
@@ -165,33 +165,33 @@ Lorsque tu ne connais pas encore les dépendances ou le temps d’exécution, co
 ### 6.1 Scan simple
 
 ```bash
-r3con scan ./target.bin
+dark-eye scan ./target.bin
 ```
 
 ### 6.2 Scan avec profil
 
 ```bash
-r3con scan ./target.bin --profile auto
-r3con scan ./target.bin --profile binary
-r3con scan ./project --profile source
-r3con scan ./firmware.bin --profile firmware
-r3con scan ./capture.pcap --profile network
-r3con scan ./sample.exe --profile dynamic
-r3con scan ./target.bin --profile full
+dark-eye scan ./target.bin --profile auto
+dark-eye scan ./target.bin --profile binary
+dark-eye scan ./project --profile source
+dark-eye scan ./firmware.bin --profile firmware
+dark-eye scan ./capture.pcap --profile network
+dark-eye scan ./sample.exe --profile dynamic
+dark-eye scan ./target.bin --profile full
 ```
 
 ### 6.3 Scan de dossier
 
 ```bash
-r3con scan ./src --profile source --workers 4
+dark-eye scan ./src --profile source --workers 4
 ```
 
-r3con sélectionne les fichiers compatibles et applique les limites prévues. Vérifie le plan avant de lancer une grande arborescence.
+dark-eye sélectionne les fichiers compatibles et applique les limites prévues. Vérifie le plan avant de lancer une grande arborescence.
 
 ### 6.4 Limites et cache
 
 ```bash
-r3con scan ./project \
+dark-eye scan ./project \
   --timeout 300 \
   --workers 4 \
   --max-mb 256 \
@@ -201,26 +201,26 @@ r3con scan ./project \
 Désactive le cache uniquement lorsque cela est nécessaire :
 
 ```bash
-r3con scan ./project --no-cache
+dark-eye scan ./project --no-cache
 ```
 
 Utilise `--offline` pour interdire les intégrations distantes :
 
 ```bash
-r3con scan ./project --offline
+dark-eye scan ./project --offline
 ```
 
 ### 6.5 Rapport JSON et seuil de sortie
 
 ```bash
-r3con scan ./project \
+dark-eye scan ./project \
   --json-output reports/project.json
 ```
 
 Pour faire échouer une automatisation lorsqu’un finding atteint un seuil :
 
 ```bash
-r3con scan ./project --fail-on high
+dark-eye scan ./project --fail-on high
 ```
 
 Les seuils disponibles sont `critical`, `high` et `medium`. Le code de sortie doit être interprété avec le contenu du rapport.
@@ -228,7 +228,7 @@ Les seuils disponibles sont `critical`, `high` et `medium`. Le code de sortie do
 ### 6.6 Reprise
 
 ```bash
-r3con scan ./project --resume ./reports/project-run
+dark-eye scan ./project --resume ./reports/project-run
 ```
 
 La reprise réutilise les tâches terminées lorsque la cible, le profil, la configuration, les outils et le contrat de résultat correspondent encore. Après une modification importante de la cible, lance une nouvelle analyse complète.
@@ -238,14 +238,14 @@ La reprise réutilise les tâches terminées lorsque la cible, le profil, la con
 Lance la console :
 
 ```bash
-r3con interactive
+dark-eye interactive
 ```
 
 Le prompt indique la cible courante :
 
 ```text
-r3con>
-r3con(program.bin)>
+dark-eye>
+dark-eye(program.bin)>
 ```
 
 Commandes courantes :
@@ -279,15 +279,15 @@ SAST signifie **Static Application Security Testing**. Il s’agit d’une analy
 ### 8.1 Fichier unique
 
 ```bash
-r3con audit file ./src/parser.c --report
-r3con audit file ./src/app.py --report
+dark-eye audit file ./src/parser.c --report
+dark-eye audit file ./src/app.py --report
 ```
 
 ### 8.2 Projet récursif
 
 ```bash
-r3con audit dir ./src --recursive --report
-r3con scan ./src --profile source --json-output reports/source.json
+dark-eye audit dir ./src --recursive --report
+dark-eye scan ./src --profile source --json-output reports/source.json
 ```
 
 Les analyses recherchent notamment les risques mémoire, les injections, les secrets, les erreurs cryptographiques et certains problèmes de concurrence.
@@ -309,25 +309,25 @@ Un motif textuel n’est pas toujours une vulnérabilité exploitable.
 ### 9.1 Identification et strings
 
 ```bash
-r3con disasm file ./program
-r3con disasm strings ./program --min-len 6
+dark-eye disasm file ./program
+dark-eye disasm strings ./program --min-len 6
 ```
 
 ### 9.2 Imports, protections et architecture
 
 ```bash
-r3con disasm imports ./program --vuln-check
-r3con disasm protections ./program
-r3con scan ./program --profile binary --explain-plan
+dark-eye disasm imports ./program --vuln-check
+dark-eye disasm protections ./program
+dark-eye scan ./program --profile binary --explain-plan
 ```
 
-Selon les outils installés, r3con peut utiliser des parseurs ELF, PE ou Mach-O, Capstone, LIEF, radare2 ou d’autres adaptateurs.
+Selon les outils installés, dark-eye peut utiliser des parseurs ELF, PE ou Mach-O, Capstone, LIEF, radare2 ou d’autres adaptateurs.
 
 ### 9.3 Radare2 et GDB
 
 ```bash
-r3con r2 ./program
-r3con gdb ./program
+dark-eye r2 ./program
+dark-eye gdb ./program
 ```
 
 Ces commandes lancent directement un outil de reverse engineering ou de débogage. Utilise-les uniquement dans un environnement autorisé. Un binaire non fiable peut déclencher des comportements dangereux lorsqu’il est exécuté ou débogué.
@@ -335,7 +335,7 @@ Ces commandes lancent directement un outil de reverse engineering ou de débogag
 ### 9.4 Comparaison de binaires
 
 ```bash
-r3con compare ./program-old ./program-new \
+dark-eye compare ./program-old ./program-new \
   --kind binary \
   --format md \
   --output reports/binary-diff.md
@@ -348,8 +348,8 @@ Le différentiel aide à localiser les changements. Il ne prouve pas qu’un cha
 ### 10.1 Analyse principale
 
 ```bash
-r3con apk analyze ./application.apk --report
-r3con scan ./application.apk --profile apk
+dark-eye apk analyze ./application.apk --report
+dark-eye scan ./application.apk --profile apk
 ```
 
 ### 10.2 Points à examiner
@@ -367,7 +367,7 @@ L’analyse Android porte notamment sur :
 
 ### 10.3 Outils externes utiles
 
-Selon le besoin, installe `aapt`, `apktool`, `jadx`, `apksigner` et les outils Android SDK. Vérifie leur présence avec `r3con tools doctor`.
+Selon le besoin, installe `aapt`, `apktool`, `jadx`, `apksigner` et les outils Android SDK. Vérifie leur présence avec `dark-eye tools doctor`.
 
 Conserve le hash de l’APK original. Ne diffuse pas les certificats, tokens et secrets extraits dans un rapport public.
 
@@ -376,16 +376,16 @@ Conserve le hash de l’APK original. Ne diffuse pas les certificats, tokens et 
 ### 11.1 Analyse générale
 
 ```bash
-r3con firmware analyze ./firmware.bin --report
-r3con scan ./firmware.bin --profile firmware
+dark-eye firmware analyze ./firmware.bin --report
+dark-eye scan ./firmware.bin --profile firmware
 ```
 
 ### 11.2 Extraction
 
 ```bash
-r3con firmware extract ./firmware.bin --output ./extracted
-r3con firmware strings ./firmware.bin --min-len 6
-r3con firmware entropy ./firmware.bin
+dark-eye firmware extract ./firmware.bin --output ./extracted
+dark-eye firmware strings ./firmware.bin --min-len 6
+dark-eye firmware entropy ./firmware.bin
 ```
 
 L’extraction peut produire beaucoup de fichiers. Utilise un dossier de travail dédié. `binwalk` améliore la reconnaissance des systèmes de fichiers et des formats embarqués.
@@ -394,7 +394,7 @@ L’extraction peut produire beaucoup de fichiers. Utilise un dossier de travail
 
 Après extraction, vérifie les scripts de démarrage, les comptes, les clés, les certificats, les mots de passe, les services réseau et les versions de composants.
 
-L’analyse statique d’un firmware ne remplace pas une émulation contrôlée. Ne démarre pas une image inconnue dans le processus principal de r3con.
+L’analyse statique d’un firmware ne remplace pas une émulation contrôlée. Ne démarre pas une image inconnue dans le processus principal de dark-eye.
 
 ## 12. Réseau et PCAP
 
@@ -403,17 +403,17 @@ PCAP désigne un fichier de capture de paquets réseau.
 ### 12.1 Analyse hors ligne
 
 ```bash
-r3con network analyze ./capture.pcap
-r3con network flow ./capture.pcap
-r3con network dns ./capture.pcap
-r3con network threat ./capture.pcap
-r3con network tools ./capture.pcap
+dark-eye network analyze ./capture.pcap
+dark-eye network flow ./capture.pcap
+dark-eye network dns ./capture.pcap
+dark-eye network threat ./capture.pcap
+dark-eye network tools ./capture.pcap
 ```
 
 ### 12.2 Capture live
 
 ```bash
-r3con network live eth0 --duration 60
+dark-eye network live eth0 --duration 60
 ```
 
 La capture live peut demander des privilèges. Elle doit être limitée à une interface et une durée approuvées.
@@ -427,12 +427,12 @@ Une capture peut contenir des mots de passe, cookies, tokens, adresses privées 
 ### 13.1 Analyse statique
 
 ```bash
-r3con malware analyze ./sample.exe --profile full
-r3con malware pe ./sample.exe
-r3con malware elf ./sample
-r3con malware ioc ./sample.exe
-r3con malware anti ./sample.exe
-r3con malware unpack ./sample.exe
+dark-eye malware analyze ./sample.exe --profile full
+dark-eye malware pe ./sample.exe
+dark-eye malware elf ./sample
+dark-eye malware ioc ./sample.exe
+dark-eye malware anti ./sample.exe
+dark-eye malware unpack ./sample.exe
 ```
 
 ### 13.2 Exécution contrôlée
@@ -440,8 +440,8 @@ r3con malware unpack ./sample.exe
 Le runner dynamique doit être utilisé dans un laboratoire isolé :
 
 ```bash
-r3con dynamic sandbox ./sample.exe --plan
-r3con dynamic sandbox ./sample.exe --execute --timeout 10 --mem-mb 256
+dark-eye dynamic sandbox ./sample.exe --plan
+dark-eye dynamic sandbox ./sample.exe --execute --timeout 10 --mem-mb 256
 ```
 
 Le réseau est coupé par défaut. N’active pas le réseau pour un échantillon inconnu sans environnement de laboratoire, surveillance et autorisation explicite.
@@ -453,9 +453,9 @@ Les résultats comportementaux sont limités par la durée et les capacités d�
 ### 14.1 Analyse locale
 
 ```bash
-r3con audit dir ./web-app --recursive --report
-r3con scan ./web-app --profile source
-r3con web --help
+dark-eye audit dir ./web-app --recursive --report
+dark-eye scan ./web-app --profile source
+dark-eye web --help
 ```
 
 L’analyse locale peut rechercher les injections, secrets, erreurs de configuration et patterns dangereux.
@@ -465,8 +465,8 @@ L’analyse locale peut rechercher les injections, secrets, erreurs de configura
 Les intégrations comme Nuclei doivent être utilisées uniquement sur des cibles autorisées :
 
 ```bash
-r3con tools status
-r3con tools doctor --json-output
+dark-eye tools status
+dark-eye tools doctor --json-output
 ```
 
 Ne lance pas de scan distant contre un domaine tiers sans mandat documenté.
@@ -478,7 +478,7 @@ Ne lance pas de scan distant contre un domaine tiers sans mandat documenté.
 SBOM signifie **Software Bill of Materials**. Il s’agit d’un inventaire des composants logiciels.
 
 ```bash
-r3con supply-chain scan ./project \
+dark-eye supply-chain scan ./project \
   --sbom cyclonedx \
   --dependencies \
   --secrets \
@@ -492,9 +492,9 @@ Les formats CycloneDX et SPDX permettent de transmettre l’inventaire à d’au
 Analyse les Dockerfiles, les fichiers Compose, les manifests Kubernetes et les fichiers Terraform :
 
 ```bash
-r3con cloud --help
-r3con container --help
-r3con scan ./infrastructure --profile auto
+dark-eye cloud --help
+dark-eye container --help
+dark-eye scan ./infrastructure --profile auto
 ```
 
 Vérifie les permissions, secrets, images non épinglées, privilèges, volumes, ports et politiques réseau.
@@ -510,7 +510,7 @@ Le fuzzing fournit des entrées nombreuses ou mutées à une cible afin de reche
 Commence par un plan :
 
 ```bash
-r3con fuzzing plan campaign-name \
+dark-eye fuzzing plan campaign-name \
   --timeout-ms 1000 \
   --memory-mb 256 \
   --max-runtime 60
@@ -519,7 +519,7 @@ r3con fuzzing plan campaign-name \
 Exporte ensuite les findings :
 
 ```bash
-r3con fuzzing export-findings campaign-name
+dark-eye fuzzing export-findings campaign-name
 ```
 
 Définis toujours une limite de temps, une limite mémoire et un dossier d’artefacts. Ne modifie pas la cible originale. Trie et minimise les crashes dans une copie.
@@ -529,10 +529,10 @@ Définis toujours une limite de temps, une limite mémoire et un dossier d’art
 Les fonctionnalités ROP, heap, primitives et templates de PoC sont réservées à un laboratoire autorisé :
 
 ```bash
-r3con exploit --help
-r3con advanced heap ./source.c
-r3con advanced crypto ./source.c
-r3con advanced kernel ./source.c
+dark-eye exploit --help
+dark-eye advanced heap ./source.c
+dark-eye advanced crypto ./source.c
+dark-eye advanced kernel ./source.c
 ```
 
 Les sorties sont des éléments d’étude. Elles ne constituent pas une autorisation d’exploitation contre une cible réelle.
@@ -542,31 +542,31 @@ Les sorties sont des éléments d’étude. Elles ne constituent pas une autoris
 ### 18.1 Exécution bornée
 
 ```bash
-r3con runtime run printf "hello"
-r3con runtime run strings ./program
-r3con runtime run --timeout 60 file ./program
+dark-eye runtime run printf "hello"
+dark-eye runtime run strings ./program
+dark-eye runtime run --timeout 60 file ./program
 ```
 
 Pour analyser une ligne de commande avant exécution :
 
 ```bash
-r3con runtime parse 'strings -n 8 ./program'
+dark-eye runtime parse 'strings -n 8 ./program'
 ```
 
 ### 18.2 Réseau
 
-Pour les outils locaux comme `file`, `strings`, `readelf` ou `gdb`, r3con utilise par défaut un environnement réduit avec le réseau bloqué par variables d’environnement. Si le noyau ou le conteneur interdit `unshare -n`, le job local peut tout de même s’exécuter.
+Pour les outils locaux comme `file`, `strings`, `readelf` ou `gdb`, dark-eye utilise par défaut un environnement réduit avec le réseau bloqué par variables d’environnement. Si le noyau ou le conteneur interdit `unshare -n`, le job local peut tout de même s’exécuter.
 
 Pour exiger l’isolation réseau Linux stricte et refuser le job lorsque `unshare -n` n’est pas disponible :
 
 ```bash
-r3con runtime run --strict-network file ./program
+dark-eye runtime run --strict-network file ./program
 ```
 
 Pour un laboratoire explicitement autorisé avec réseau :
 
 ```bash
-r3con runtime run --allow-network outil --option valeur
+dark-eye runtime run --allow-network outil --option valeur
 ```
 
 Utilise `--allow-network` avec prudence. `--lenient-network` permet de continuer lorsque l’isolation stricte n’est pas disponible, mais réduit la garantie de sécurité.
@@ -574,26 +574,26 @@ Utilise `--allow-network` avec prudence. `--lenient-network` permet de continuer
 ### 18.3 Historique des jobs
 
 ```bash
-r3con runtime jobs
-r3con runtime jobs --json-output
-r3con runtime show JOB_ID
-r3con runtime clean --yes
+dark-eye runtime jobs
+dark-eye runtime jobs --json-output
+dark-eye runtime show JOB_ID
+dark-eye runtime clean --yes
 ```
 
-Les sorties sont bornées et les métadonnées sont conservées sous `~/.r3con/jobs/`. La persistance actuelle conserve l’historique d’un job terminé. Elle ne reprend pas un processus vivant après redémarrage.
+Les sorties sont bornées et les métadonnées sont conservées sous `~/.dark-eye/jobs/`. La persistance actuelle conserve l’historique d’un job terminé. Elle ne reprend pas un processus vivant après redémarrage.
 
 ## 19. Cache et performance
 
 ### 19.1 Contrôle du cache
 
 ```bash
-r3con cache status
-r3con cache status --json-output
-r3con cache verify
-r3con cache clear --yes
+dark-eye cache status
+dark-eye cache status --json-output
+dark-eye cache verify
+dark-eye cache clear --yes
 ```
 
-Le cache de fichiers se trouve généralement sous `~/.r3con/cache/analysis_cache.json`. Le cache de tâches se trouve sous `~/.r3con/cache/tasks/`.
+Le cache de fichiers se trouve généralement sous `~/.dark-eye/cache/analysis_cache.json`. Le cache de tâches se trouve sous `~/.dark-eye/cache/tasks/`.
 
 ### 19.2 Benchmark
 
@@ -610,8 +610,8 @@ Le benchmark crée un corpus temporaire déterministe. Il mesure la durée et le
 ### 19.3 Progression
 
 ```bash
-r3con scan ./project --progress
-r3con scan ./project --no-progress
+dark-eye scan ./project --progress
+dark-eye scan ./project --no-progress
 ```
 
 La progression est activée par défaut dans un terminal interactif. Elle est désactivée implicitement lorsque la sortie n’est pas interactive afin de préserver les flux JSON et CI.
@@ -621,11 +621,11 @@ La progression est activée par défaut dans un terminal interactif. Elle est d�
 Crée un workspace analytique pour isoler une campagne :
 
 ```bash
-r3con workspace create firmware-audit --type firmware --profile firmware
-r3con workspace list
-r3con workspace show firmware-audit
-r3con workspace info firmware-audit --tools
-r3con workspace add-target firmware-audit ./firmware.bin
+dark-eye workspace create firmware-audit --type firmware --profile firmware
+dark-eye workspace list
+dark-eye workspace show firmware-audit
+dark-eye workspace info firmware-audit --tools
+dark-eye workspace add-target firmware-audit ./firmware.bin
 ```
 
 Un workspace doit regrouper les cibles, les paramètres, les rapports et les notes d’une même campagne. Utilise un nom différent pour chaque version importante d’une cible.
@@ -637,36 +637,36 @@ Les workspaces d’exécution des jobs sont distincts des workspaces analytiques
 ### 21.1 Générer un rapport
 
 ```bash
-r3con scan ./target \
+dark-eye scan ./target \
   --json-output reports/target.json
 ```
 
 ### 21.2 Expliquer un finding
 
 ```bash
-r3con explain FINDING_ID --report reports/target.json
+dark-eye explain FINDING_ID --report reports/target.json
 ```
 
 ### 21.3 Résumer un rapport
 
 ```bash
-r3con summarize reports/target.json
+dark-eye summarize reports/target.json
 ```
 
 ### 21.4 Question locale sur un rapport
 
 ```bash
-r3con ask reports/target.json \
+dark-eye ask reports/target.json \
   "Quels risques sont corroborés par plusieurs outils ?"
 ```
 
 ### 21.5 Comparer deux rapports
 
 ```bash
-r3con reports compare reports/old.json reports/new.json --format md
+dark-eye reports compare reports/old.json reports/new.json --format md
 ```
 
-Garde le rapport, le hash de la cible, la version de r3con, les versions d’outils et les options utilisées.
+Garde le rapport, le hash de la cible, la version de dark-eye, les versions d’outils et les options utilisées.
 
 ## 22. CI et automatisation
 
@@ -674,7 +674,7 @@ Exemple de contrôle simple :
 
 ```bash
 set -o pipefail
-r3con scan ./src \
+dark-eye scan ./src \
   --profile source \
   --offline \
   --no-progress \
@@ -691,10 +691,10 @@ Analyse uniquement des cibles autorisées. Travaille dans une machine isolée po
 Protège les répertoires suivants :
 
 ```text
-~/.r3con/
-~/.r3con/cache/
-~/.r3con/jobs/
-~/.r3con_history
+~/.dark-eye/
+~/.dark-eye/cache/
+~/.dark-eye/jobs/
+~/.dark-eye_history
 ```
 
 Les rapports peuvent contenir du code, des secrets, des URLs internes, des adresses IP et des données personnelles. Définis une politique de conservation.
@@ -729,8 +729,8 @@ Une sévérité élevée ne signifie pas automatiquement que l’exploitation es
 ### Commande inconnue
 
 ```bash
-r3con --help
-r3con DOMAIN --help
+dark-eye --help
+dark-eye DOMAIN --help
 ```
 
 Vérifie que l’environnement virtuel est activé et que le projet est installé en mode éditable.
@@ -738,7 +738,7 @@ Vérifie que l’environnement virtuel est activé et que le projet est install�
 ### Outil absent
 
 ```bash
-r3con tools doctor --json-output
+dark-eye tools doctor --json-output
 ```
 
 Installe le profil Python ou l’outil système indiqué. Si un fallback existe, vérifie qu’il est indiqué dans le rapport.
@@ -748,7 +748,7 @@ Installe le profil Python ou l’outil système indiqué. Si un fallback existe,
 Réduis la cible ou augmente explicitement le délai :
 
 ```bash
-r3con runtime run --timeout 600 outil cible
+dark-eye runtime run --timeout 600 outil cible
 ```
 
 Un timeout doit rester documenté. Il ne faut pas supprimer les limites uniquement pour faire disparaître une erreur.
@@ -760,9 +760,9 @@ Le runner strict peut refuser une exécution si `unshare -n` n’est pas disponi
 ### Cache incohérent
 
 ```bash
-r3con cache verify
-r3con cache status
-r3con cache clear --yes
+dark-eye cache verify
+dark-eye cache status
+dark-eye cache clear --yes
 ```
 
 Après suppression, relance le scan.
@@ -774,8 +774,8 @@ Examine les statuts individuels et les avertissements. Vérifie les outils absen
 ### Couleurs absentes
 
 ```bash
-r3con --no-color --help
-R3CON_NO_COLOR=1 r3con interactive
+dark-eye --no-color --help
+DARK_EYE_NO_COLOR=1 dark-eye interactive
 ```
 
 La sortie non colorée est préférable pour les journaux et les pipelines CI.
@@ -809,7 +809,7 @@ git status --short
 
 ## Références externes
 
-[1]: https://github.com/nsaagent120-droid/r3con "Dépôt officiel r3con"
+[1]: https://github.com/Durrell-229/r3con "Dépôt officiel dark-eye"
 [2]: https://docs.python.org/3/library/venv.html "Documentation Python venv"
 [3]: https://docs.python.org/3/library/subprocess.html "Documentation Python subprocess"
 [4]: https://click.palletsprojects.com/ "Documentation Click"

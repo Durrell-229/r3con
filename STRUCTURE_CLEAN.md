@@ -1,11 +1,11 @@
-# r3con v6.0 Titan-Omega - Structure Propre & Nettoyage
+# dark-eye v6.0 Titan-Omega - Structure Propre & Nettoyage
 
 ## 🧹 Ménage Complet Effectué
 
 ### Avant (mess)
 - 135 fichiers Python avec doublons
 - `cli/main_legacy.py` 90KB monolithe backup
-- `r3con_core.py` 17KB legacy v4
+- `dark-eye_core.py` 17KB legacy v4
 - `layers/` 121KB architecture v4 inutilisée
 - `cli/config_cli.py` duplicate
 - `modules/cache/` vs `modules/performance/advanced_cache.py` doublon cache
@@ -18,7 +18,7 @@
 ### Après (clean)
 
 ```
-r3con/
+dark-eye/
 ├── cli/
 │   ├── main.py (150L) - lean root, enregistre 15 groupes
 │   └── groups/ (15 modules modulaires <300L)
@@ -97,8 +97,8 @@ __pycache__/, *.py[cod], *.egg-info/, dist/, build/, .venv/, venv/, etc.
 # IDE
 .idea/, .vscode/, *.swp, *~, .DS_Store
 
-# r3con specific
-*.log, r3con-runs/, fw_extracted/, .cache/, *.tmp
+# dark-eye specific
+*.log, dark-eye-runs/, fw_extracted/, .cache/, *.tmp
 .fuzzing/, .workspaces/
 
 # OS + archives
@@ -117,46 +117,46 @@ Thumbs.db, *.zip, *.tar.gz, etc.
 
 ```bash
 # Structure modulaire clean
-r3con --help  # 23 commandes
+dark-eye --help  # 23 commandes
 
 # Ta commande d'origine - toujours supportée + améliorée
-r3con analyze /home/pentagone/phase_1/lundi --profile auto --workspace auto
+dark-eye analyze /home/pentagone/phase_1/lundi --profile auto --workspace auto
 # → Legacy tmux auto: ouvre four-pane si profil binary/dynamic/firmware/network (compatibilité)
 
-r3con analyze /home/pentagone/phase_1/lundi --profile auto --ws auto
+dark-eye analyze /home/pentagone/phase_1/lundi --profile auto --ws auto
 # → Nouveau fédéré auto: génère workspace pentagone-phase_1-lundi depuis path, type bugbounty auto-détecté (car "pentagone"), analyse tous fichiers dossier (2 fichiers), sauvegarde cloisonnée
 
-r3con analyze-pro /home/pentagone/phase_1/lundi --profile auto --workspace auto
+dark-eye analyze-pro /home/pentagone/phase_1/lundi --profile auto --workspace auto
 # → Workspace auto: pentagone-phase_1-lundi (généré depuis dossier, pas fichier)
 # → Type: bugbounty | Profile: bugbounty | Isolation: private
 # → Tous 35+ outils disponibles, priorité checksec,r2,ghidra,strings,yara
 # → Sauvegarde auto targets/findings/artifacts + partage possible
 
 # Workspaces fédérés
-r3con workspace create my-ws --type binary --profile exploit --tags bof,rop
-r3con workspace list
-r3con workspace show my-ws
-r3con workspace info my-ws --tools  # tous outils par tâche
-r3con workspace add-target my-ws ./binary
-r3con workspace fork my-ws my-ws-exploit
-r3con workspace link my-ws other-ws --relation correlates_with --bidirectional
-r3con workspace share my-ws other-ws --items findings,targets
-r3con workspace graph
-r3con workspace graph --related my-ws --depth 2
-r3con workspace notes my-ws --add "Vuln BOF à 0x401234"
+dark-eye workspace create my-ws --type binary --profile exploit --tags bof,rop
+dark-eye workspace list
+dark-eye workspace show my-ws
+dark-eye workspace info my-ws --tools  # tous outils par tâche
+dark-eye workspace add-target my-ws ./binary
+dark-eye workspace fork my-ws my-ws-exploit
+dark-eye workspace link my-ws other-ws --relation correlates_with --bidirectional
+dark-eye workspace share my-ws other-ws --items findings,targets
+dark-eye workspace graph
+dark-eye workspace graph --related my-ws --depth 2
+dark-eye workspace notes my-ws --add "Vuln BOF à 0x401234"
 
 # Fuzzing Lab v6.0
-r3con fuzzing engines
-r3con fuzzing create my-camp ./binary --engine afl --workspace my-ws --corpus ./corpus
-r3con fuzzing corpus my-camp --generate 100 --strategy radamsa
-r3con fuzzing stats my-camp
-r3con fuzzing triage my-camp
+dark-eye fuzzing engines
+dark-eye fuzzing create my-camp ./binary --engine afl --workspace my-ws --corpus ./corpus
+dark-eye fuzzing corpus my-camp --generate 100 --strategy radamsa
+dark-eye fuzzing stats my-camp
+dark-eye fuzzing triage my-camp
 
 # Agent autonome + exploitation
-r3con agent plan ./binary
-r3con agent run ./binary --workspace my-ws --max-iterations 5
-r3con exploit rop ./binary
-r3con exploit template ./binary --type bof
+dark-eye agent plan ./binary
+dark-eye agent run ./binary --workspace my-ws --max-iterations 5
+dark-eye exploit rop ./binary
+dark-eye exploit template ./binary --type bof
 
 # Tests
 python -m pytest tests/ -q  # 26 passed

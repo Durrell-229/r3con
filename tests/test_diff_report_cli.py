@@ -47,7 +47,7 @@ def test_markdown_and_sarif_exports():
     assert "Ajoutés" in md and "Memory Corruption" in md
     sarif = json.loads(to_sarif(envelope))
     assert sarif["version"] == "2.1.0"
-    assert sarif["runs"][0]["tool"]["driver"]["name"] == "r3con diff"
+    assert sarif["runs"][0]["tool"]["driver"]["name"] == "dark-eye diff"
 
 
 def make_elf(extra=b"") -> bytes:

@@ -1,5 +1,5 @@
 """
-r3con - Binary Parser v2
+dark-eye - Binary Parser v2
 Parser ELF/PE/MachO amélioré.
 Nouvelles capacités:
   - Détection complète des métadonnées

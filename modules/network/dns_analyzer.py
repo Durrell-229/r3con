@@ -1,5 +1,5 @@
 """
-r3con v6.2 - DNS Analyzer PRO
+dark-eye v6.2 - DNS Analyzer PRO
 DNS tunneling, DGA, exfil, suspicious queries
 """
 from __future__ import annotations

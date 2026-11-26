@@ -1,5 +1,5 @@
 """
-r3con - AST Frontend (C)
+dark-eye - AST Frontend (C)
 Parseur AST réel pour C via tree-sitter, avec repli automatique si
 tree-sitter / tree-sitter-c ne sont pas installés (le reste du pipeline
 continue de fonctionner en mode regex, comme pour lief/capstone).

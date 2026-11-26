@@ -1,5 +1,5 @@
 """
-r3con v7.0 - Docker & Cloud Analyzer PRO
+dark-eye v7.0 - Docker & Cloud Analyzer PRO
 Dockerfile, docker-compose, K8s, Terraform, Cloud misconfig
 """
 from __future__ import annotations

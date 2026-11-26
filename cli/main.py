@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-r3con v7.x Titan-Omega - Modular CLI PRO
+dark-eye v7.x Titan-Omega - Modular CLI PRO
 Lean main.py that imports groups - efficace, utile, puissant
 
 Structure v6.0 (clean):
@@ -21,6 +21,7 @@ Structure v6.0 (clean):
     agent.py       -> agent autonome OODA
     exploit.py      -> ROP + templates
     interactive.py  -> r2/gdb/session/plugins/interactive
+    redteam.py     -> engagement scope, recon, web attack surface, payloads, ATT&CK, OPSEC, reports
 
 Core analysis, reporting, cache and runtime groups are imported below to keep
 command registration explicit and backwards compatible.
@@ -42,8 +43,8 @@ except ImportError:
     _missing.append("rich")
 
 if _missing:
-    print(f"[r3con] Missing dependencies: {', '.join(_missing)}")
-    print(f"[r3con] Install with: pip install {' '.join(_missing)}")
+    print(f"[dark-eye] Missing dependencies: {', '.join(_missing)}")
+    print(f"[dark-eye] Install with: pip install {' '.join(_missing)}")
     sys.exit(1)
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -85,19 +86,20 @@ from cli.groups.power import scan_command, doctor_command, reports_group, compar
 from cli.groups.interactive import r2_command, gdb_command, session_cmd, plugins_group, interactive_mode
 from cli.groups.runtime import runtime_group
 from cli.groups.cache import cache_group
+from cli.groups.redteam import redteam as redteam_group
 
 
 @click.group(invoke_without_command=True)
 @click.version_option(version=VERSION)
 @click.option("--no-banner", is_flag=True)
-@click.option("--theme", type=click.Choice(["matrix", "cyber", "amber", "mono"]), default=None, help="Terminal color theme")
+@click.option("--theme", type=click.Choice(["matrix", "cyber", "amber", "mono", "crimson"]), default=None, help="Terminal color theme")
 @click.option("--no-color", is_flag=True, help="Disable ANSI colors for logs and CI")
 @click.pass_context
 def cli(ctx, no_banner, theme, no_color):
-    """r3con — Binary · APK · Firmware · Kernel Security Research Tool (PRO modular)"""
+    """dark-eye — Red Team · Binary · APK · Firmware · Kernel Security Research Tool (PRO modular)"""
     ctx.ensure_object(dict)
     if no_color:
-        os.environ["R3CON_NO_COLOR"] = "1"
+        os.environ["DARK_EYE_NO_COLOR"] = "1"
     if theme or no_color:
         apply_theme(theme)
     ctx.obj["ai"] = AIEngine()
@@ -106,9 +108,9 @@ def cli(ctx, no_banner, theme, no_color):
         print_banner(boot=False)
     elif ctx.invoked_subcommand is None:
         print_banner(boot=False)
-        console.print("  Run [cyan]r3con --help[/] to see all commands.\n"
-                      "  Run [cyan]r3con interactive[/] for AI shell.\n"
-                      "  [dim]PRO: r3con analyze-pro --profile full ./binary --chain[/]\n")
+        console.print("  Run [cyan]dark-eye --help[/] to see all commands.\n"
+                      "  Run [cyan]dark-eye interactive[/] for AI shell.\n"
+                      "  [dim]PRO: dark-eye analyze-pro --profile full ./binary --chain[/]\n")
 
 
 for command in (
@@ -119,7 +121,7 @@ for command in (
     reports_group, compare_command, explain_command, summarize_command,
     ask_command, analyze_command, analyze_pro_command, benchmark_command,
     correlate_command, diff_command, r2_command, gdb_command, session_cmd,
-    interactive_mode, runtime_group, cache_group,
+    interactive_mode, runtime_group, cache_group, redteam_group,
 ):
     cli.add_command(command)
 

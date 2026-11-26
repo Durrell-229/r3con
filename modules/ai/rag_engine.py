@@ -1,5 +1,5 @@
 """
-r3con v7.0 - AI RAG Engine PRO
+dark-eye v7.0 - AI RAG Engine PRO
 RAG over knowledge graph + findings + embeddings
 """
 from __future__ import annotations

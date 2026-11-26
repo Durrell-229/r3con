@@ -51,9 +51,9 @@ def correlate(firmware_path: str, pcap_path: str, max_mb: int = 256) -> Dict[str
     """Correlate firmware strings with PCAP IOCs - FIXED efficient, limited."""
 
     if not _validate_path(firmware_path, MAX_FW_SIZE):
-        return make_result(Status.INVALID, engine="r3con.correlation", error="invalid_firmware_path")
+        return make_result(Status.INVALID, engine="dark-eye.correlation", error="invalid_firmware_path")
     if not _validate_path(pcap_path, MAX_PCAP_SIZE):
-        return make_result(Status.INVALID, engine="r3con.correlation", error="invalid_pcap_path")
+        return make_result(Status.INVALID, engine="dark-eye.correlation", error="invalid_pcap_path")
 
     if not isinstance(max_mb, int) or max_mb < 1 or max_mb > 1024:
         max_mb = 256
@@ -64,7 +64,7 @@ def correlate(firmware_path: str, pcap_path: str, max_mb: int = 256) -> Dict[str
     try:
         analyzer = FirmwareAnalyzer(str(fw))
         if not analyzer.load():
-            return make_result(Status.ERROR, engine="r3con.correlation", error="firmware_load_failed")
+            return make_result(Status.ERROR, engine="dark-eye.correlation", error="firmware_load_failed")
 
         fw_strings = analyzer.extract_strings()
         # Limit strings
@@ -90,7 +90,7 @@ def correlate(firmware_path: str, pcap_path: str, max_mb: int = 256) -> Dict[str
 
         network = ProtocolAnalyzer(str(pc), max_bytes=max_mb * 1024 * 1024).analyze()
         if network.get("status") != "ok":
-            return make_result(Status.PARTIAL, engine="r3con.correlation", error="pcap_analysis_failed",
+            return make_result(Status.PARTIAL, engine="dark-eye.correlation", error="pcap_analysis_failed",
                                observations={"network": network})
 
         iocs = network.get("iocs", {})
@@ -119,7 +119,7 @@ def correlate(firmware_path: str, pcap_path: str, max_mb: int = 256) -> Dict[str
                         "source": "firmware_strings_and_pcap_iocs"
                     })
 
-        return make_result(Status.OK, engine="r3con.correlation", observations={
+        return make_result(Status.OK, engine="dark-eye.correlation", observations={
             "firmware": {"path": str(fw), "string_count": len(fw_strings)},
             "pcap": {"path": str(pc), "ioc_counts": {k: len(v) if isinstance(v, (list, set)) else 0 for k, v in iocs.items()}},
             "matches": matches[:MAX_MATCHES],
@@ -128,4 +128,4 @@ def correlate(firmware_path: str, pcap_path: str, max_mb: int = 256) -> Dict[str
         })
 
     except Exception as exc:
-        return make_result(Status.ERROR, engine="r3con.correlation", error=str(exc)[:500])
+        return make_result(Status.ERROR, engine="dark-eye.correlation", error=str(exc)[:500])

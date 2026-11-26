@@ -1,5 +1,5 @@
 """
-r3con v7.0 - Container Image Scanner PRO
+dark-eye v7.0 - Container Image Scanner PRO
 Docker image layer analysis, secret scanning, vuln detection
 """
 from __future__ import annotations

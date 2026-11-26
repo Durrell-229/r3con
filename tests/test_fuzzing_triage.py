@@ -122,7 +122,7 @@ def test_cli_fuzzing_export_findings_and_plan(tmp_path, monkeypatch):
     env = {"HOME": str(tmp_path)}
     import os as _os
     for k in list(_os.environ):
-        if k.startswith("R3CON_"):
+        if k.startswith("DARK_EYE_"):
             env[k] = _os.environ[k]
     victim = tmp_path / "victim"
     victim.write_bytes(b"\x7fELF\x02\x01\x01\x00" + b"\x00" * 40)

@@ -1,5 +1,5 @@
 """
-r3con v7.2 - Source Scanner compatibility shim
+dark-eye v7.2 - Source Scanner compatibility shim
 Re-exports static_analyzer + secret_scanner
 """
 from .static_analyzer import StaticAnalyzer

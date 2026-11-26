@@ -1,5 +1,5 @@
 """
-r3con - Local AI Client
+dark-eye - Local AI Client
 Communicate with local AI models (Ollama, LM Studio, vLLM, etc.)
 without requiring API keys or external services.
 """

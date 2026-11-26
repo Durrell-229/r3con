@@ -6,7 +6,7 @@ import pytest
 
 from modules.orchestration.orchestrator import Orchestrator
 
-# Avant : fixtures attendues dans /home/ubuntu/r3con_audit/ (non fournies
+# Avant : fixtures attendues dans /home/ubuntu/dark-eye_audit/ (non fournies
 # dans l'archive), avec les assertions executees au niveau du MODULE plutot
 # que dans une fonction de test. Corrige : les fixtures sont generees dans
 # un repertoire temporaire au moment du test, donc portable partout.

@@ -1,5 +1,5 @@
 """
-r3con v6.1 - Call Graph PRO renforcé
+dark-eye v6.1 - Call Graph PRO renforcé
 Graphe d'appels + intégration pipeline + visualisation
 """
 from __future__ import annotations

@@ -1,5 +1,5 @@
 """
-r3con - Multi-AI Manager
+dark-eye - Multi-AI Manager
 Communicate with multiple local AI models simultaneously without any API keys.
 Send analysis results to multiple AI backends and aggregate responses.
 """

@@ -74,7 +74,7 @@ def test_tool_unsupported_status_shape(tmp_path):
 
 
 def test_cli_scan_with_plan_and_fail_on(tmp_path):
-    env = {k: v for k, v in os.environ.items() if not k.startswith("R3CON_")}
+    env = {k: v for k, v in os.environ.items() if not k.startswith("DARK_EYE_")}
     env["HOME"] = str(tmp_path)
     target = tmp_path / "vuln.c"
     target.write_text(
@@ -96,7 +96,7 @@ def test_cli_scan_with_plan_and_fail_on(tmp_path):
                        catch_exceptions=False)
     assert r2.exit_code == 0, r2.output
     payload = json.loads(out.read_text())
-    assert payload["report_meta"]["r3con_version"]
+    assert payload["report_meta"]["dark-eye_version"]
     assert payload["report_meta"]["generated_utc"]
     assert "scan_meta" in payload
 
@@ -106,7 +106,7 @@ def test_cli_scan_with_plan_and_fail_on(tmp_path):
 
 
 def test_cli_scan_directory_resume_flow(tmp_path):
-    env = {k: v for k, v in os.environ.items() if not k.startswith("R3CON_")}
+    env = {k: v for k, v in os.environ.items() if not k.startswith("DARK_EYE_")}
     env["HOME"] = str(tmp_path)
     d = tmp_path / "src"
     d.mkdir()
@@ -145,7 +145,7 @@ def test_task_cache_oversized_result_skipped(tmp_path):
 
 def test_offline_killswitch_blocks_remote_lookups(tmp_path, monkeypatch):
     import urllib.request
-    monkeypatch.setenv("R3CON_OFFLINE", "1")
+    monkeypatch.setenv("DARK_EYE_OFFLINE", "1")
 
     def _boom(*a, **k):
         raise AssertionError("requête réseau tentée en mode offline")

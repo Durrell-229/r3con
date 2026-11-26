@@ -1,5 +1,5 @@
 """Triage de fuzzing sans dépendance externe : corpus, clusters de crashs,
-statistiques et export vers le contrat Finding r3con.
+statistiques et export vers le contrat Finding dark-eye.
 
 Conçu pour AFL++/honggfuzz/libFuzzer (arborescences ``crashes/``,
 ``queue/``, ``fuzzer_stats``) mais fonctionne aussi sur des dossiers
@@ -173,7 +173,7 @@ def detect_resume(output_dir: str | Path) -> dict[str, Any]:
 
 def crashes_to_findings(clusters: list[dict[str, Any]], target: str, *, tool: str = "afl++",
                         campaign: str = "") -> list[dict[str, Any]]:
-    """Convertit des clusters de crashs en findings du contrat r3con."""
+    """Convertit des clusters de crashs en findings du contrat dark-eye."""
     findings = []
     for cluster in clusters:
         signal = cluster.get("signal", "unknown")

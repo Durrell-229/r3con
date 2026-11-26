@@ -1,4 +1,4 @@
-# r3con v4.3.0 - Requirements
+# dark-eye v4.3.0 - Requirements
 # ─────────────────────────────────────────
 
 # CORE (required)
